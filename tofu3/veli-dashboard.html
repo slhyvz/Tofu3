@@ -1,0 +1,1725 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Veli Dashboard - Tofu</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Notification System -->
+  <link rel="stylesheet" href="static/css/notifications.css">
+  <script src="static/js/notifications.js"></script>
+  <!-- Panda Logo System -->
+  <script src="static/js/panda-logo.js"></script>
+  <!-- Lottie CDN -->
+  <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-gradient-to-br from-purple-50 via-pink-50 to-orange-50 min-h-screen">
+  
+  <!-- Navbar -->
+  <nav class="w-full bg-white sticky top-0 z-50 shadow-sm">
+    <div class="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
+      <a href="index.html" class="flex items-center space-x-3 hover:opacity-80 transition">
+        <div class="relative">
+          <div class="w-12 h-12 bg-purple-500 rounded-full flex items-center justify-center">
+            <span class="text-2xl">🦉</span>
+          </div>
+          <div class="absolute -top-1 -right-1 w-6 h-6 bg-yellow-400 rounded-full flex items-center justify-center text-xs font-bold">
+            4
+          </div>
+        </div>
+        <span class="text-2xl font-bold text-purple-600">Tofu</span>
+      </a>
+      
+      <div class="flex items-center space-x-6">
+        <div class="flex items-center space-x-2">
+          <span id="connectedChildren" class="bg-purple-500 text-white px-3 py-1 rounded-full text-sm font-bold">2 Çocuk</span>
+          <span id="successRate" class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-bold">85% Başarı</span>
+        </div>
+        <div class="flex items-center space-x-4">
+          <button id="notificationsBtn" class="text-gray-600 hover:text-purple-600 transition">
+            🔔
+          </button>
+          <div class="flex items-center space-x-2">
+            <div id="userAvatar" class="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center text-white font-bold">
+              👨‍👩‍👧‍👦
+            </div>
+            <span id="userName" class="text-gray-700 font-medium">Veli</span>
+            <button id="logoutBtn" class="text-red-500 hover:text-red-700 transition">Çıkış</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Ana İçerik -->
+  <div class="max-w-7xl mx-auto px-6 py-8">
+    
+    <!-- Hoş Geldin Mesajı -->
+    <div class="bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-3xl p-8 mb-8">
+      <div class="flex items-center justify-between">
+        <div>
+          <h1 class="text-3xl font-bold mb-2">Hoş geldin, <span id="welcomeName">Veli</span>! 👋</h1>
+          <p class="text-purple-100 text-lg">Çocuklarınızın öğrenme yolculuğunu takip edin!</p>
+        </div>
+        <div class="text-right">
+          <div class="text-2xl font-bold mb-1">Bugünkü Aktiviteler</div>
+          <div class="text-4xl font-bold">8</div>
+          <div class="text-purple-100">Görev Tamamlandı</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- İstatistikler -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+      <div class="bg-white rounded-2xl p-6 shadow-lg">
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="text-2xl font-bold text-gray-900" id="totalChildren">2</div>
+            <div class="text-gray-600">Bağlı Çocuk</div>
+          </div>
+          <div class="w-12 h-12 bg-purple-500 rounded-full flex items-center justify-center text-2xl">
+            👶
+          </div>
+        </div>
+      </div>
+      
+      <div class="bg-white rounded-2xl p-6 shadow-lg">
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="text-2xl font-bold text-gray-900" id="avgProgress">87%</div>
+            <div class="text-gray-600">Ortalama İlerleme</div>
+          </div>
+          <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center text-2xl">
+            📊
+          </div>
+        </div>
+      </div>
+      
+      <div class="bg-white rounded-2xl p-6 shadow-lg">
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="text-2xl font-bold text-gray-900" id="totalPoints">2,450</div>
+            <div class="text-gray-600">Toplam Puan</div>
+          </div>
+          <div class="w-12 h-12 bg-yellow-500 rounded-full flex items-center justify-center text-2xl">
+            ⭐
+          </div>
+        </div>
+      </div>
+      
+      <div class="bg-white rounded-2xl p-6 shadow-lg">
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="text-2xl font-bold text-gray-900" id="totalBadges">18</div>
+            <div class="text-gray-600">Toplam Rozet</div>
+          </div>
+          <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center text-2xl">
+            🎖️
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ana Bölümler -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      
+      <!-- Sol: Çocuk Takibi ve İlerleme -->
+      <div class="lg:col-span-2 space-y-8">
+        
+        <!-- Çocuklarım -->
+        <div class="bg-white rounded-3xl p-8 shadow-lg">
+          <div class="flex items-center justify-between mb-6">
+            <h2 class="text-2xl font-bold text-gray-900">👶 Çocuklarım</h2>
+            <button onclick="openAddChildModal()" class="bg-green-500 text-white px-4 py-2 rounded-xl font-bold hover:bg-green-600 transition flex items-center">
+              <span class="mr-2">➕</span>
+              Çocuk Ekle
+            </button>
+          </div>
+          <div id="childrenList" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Çocuklar buraya dinamik olarak yüklenecek -->
+          </div>
+        </div>
+
+        <!-- Günlük Aktiviteler -->
+        <div class="bg-white rounded-3xl p-8 shadow-lg">
+          <h2 class="text-2xl font-bold text-gray-900 mb-6">📋 Günlük Aktiviteler</h2>
+          <div class="space-y-4">
+            <div class="flex items-center justify-between p-4 bg-green-50 rounded-xl">
+              <div class="flex items-center space-x-4">
+                <div class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center text-white">
+                  ✅
+                </div>
+                <div>
+                  <div class="font-semibold text-gray-900">Ahmet - Matematik</div>
+                  <div class="text-sm text-gray-600">Toplama işlemleri tamamlandı</div>
+                </div>
+              </div>
+              <div class="text-green-600 font-bold">+50 Puan</div>
+            </div>
+            
+            <div class="flex items-center justify-between p-4 bg-blue-50 rounded-xl">
+              <div class="flex items-center space-x-4">
+                <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center text-white">
+                  ✅
+                </div>
+                <div>
+                  <div class="font-semibold text-gray-900">Elif - Türkçe</div>
+                  <div class="text-sm text-gray-600">Okuma anlama görevi</div>
+                </div>
+              </div>
+              <div class="text-blue-600 font-bold">+40 Puan</div>
+            </div>
+            
+            <div class="flex items-center justify-between p-4 bg-purple-50 rounded-xl">
+              <div class="flex items-center space-x-4">
+                <div class="w-10 h-10 bg-purple-500 rounded-full flex items-center justify-center text-white">
+                  🔄
+                </div>
+                <div>
+                  <div class="font-semibold text-gray-900">Ahmet - Fen Bilgisi</div>
+                  <div class="text-sm text-gray-600">Deney yapma görevi devam ediyor</div>
+                </div>
+              </div>
+              <button class="bg-purple-500 text-white px-4 py-2 rounded-full text-sm font-bold hover:bg-purple-600 transition">
+                Takip Et
+              </button>
+            </div>
+            
+            <div class="flex items-center justify-between p-4 bg-yellow-50 rounded-xl">
+              <div class="flex items-center space-x-4">
+                <div class="w-10 h-10 bg-yellow-500 rounded-full flex items-center justify-center text-white">
+                  🏆
+                </div>
+                <div>
+                  <div class="font-semibold text-gray-900">Elif - Yeni Rozet!</div>
+                  <div class="text-sm text-gray-600">"Kitap Kurdu" rozeti kazandı</div>
+                </div>
+              </div>
+              <div class="text-yellow-600 font-bold">🎖️</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- İlerleme Grafiği -->
+        <div class="bg-white rounded-3xl p-8 shadow-lg">
+          <h2 class="text-2xl font-bold text-gray-900 mb-6">📈 Haftalık İlerleme</h2>
+          <canvas id="familyProgressChart" width="400" height="200"></canvas>
+        </div>
+      </div>
+
+      <!-- Sağ: İletişim ve Araçlar -->
+      <div class="space-y-8">
+        
+        <!-- Öğretmen İletişimi -->
+        <div class="bg-white rounded-3xl p-6 shadow-lg">
+          <h2 class="text-xl font-bold text-gray-900 mb-4">👨‍🏫 Öğretmen İletişimi</h2>
+          <div class="space-y-3">
+            <div class="flex items-center justify-between p-3 bg-blue-50 rounded-xl cursor-pointer hover:bg-blue-100 transition" onclick="openMessageModal('ayse')">
+              <div class="flex items-center space-x-3">
+                <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center text-white text-sm">
+                  👨‍🏫
+                </div>
+                <div>
+                  <div class="font-semibold text-gray-900">Ayşe Öğretmen</div>
+                  <div class="text-sm text-gray-600">3-A Sınıf Öğretmeni</div>
+                </div>
+              </div>
+              <div class="flex items-center space-x-2">
+                <span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs">Çevrimiçi</span>
+                <span class="bg-red-100 text-red-800 px-2 py-1 rounded-full text-xs text-xs">2 yeni</span>
+              </div>
+            </div>
+            
+            <div class="flex items-center justify-between p-3 bg-green-50 rounded-xl cursor-pointer hover:bg-green-100 transition" onclick="openMessageModal('fatma')">
+              <div class="flex items-center space-x-3">
+                <div class="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center text-white text-sm">
+                  👩‍🏫
+                </div>
+                <div>
+                  <div class="font-semibold text-gray-900">Fatma Öğretmen</div>
+                  <div class="text-sm text-gray-600">4-B Sınıf Öğretmeni</div>
+                </div>
+              </div>
+              <div class="flex items-center space-x-2">
+                <span class="bg-gray-100 text-gray-800 px-2 py-1 rounded-full text-xs">Çevrimdışı</span>
+                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-xs text-xs">1 yeni</span>
+              </div>
+            </div>
+            
+            <div class="flex items-center justify-between p-3 bg-purple-50 rounded-xl cursor-pointer hover:bg-purple-100 transition" onclick="openMessageModal('mehmet')">
+              <div class="flex items-center space-x-3">
+                <div class="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center text-white text-sm">
+                  👨‍🏫
+                </div>
+                <div>
+                  <div class="font-semibold text-gray-900">Mehmet Öğretmen</div>
+                  <div class="text-sm text-gray-600">Fen Bilgisi Öğretmeni</div>
+                </div>
+              </div>
+              <div class="flex items-center space-x-2">
+                <span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs">Çevrimiçi</span>
+              </div>
+            </div>
+          </div>
+          <button onclick="openMessageModal('new')" class="w-full bg-purple-500 text-white py-2 rounded-xl font-bold hover:bg-purple-600 transition mt-4">
+            Yeni Mesaj Gönder
+          </button>
+        </div>
+
+        <!-- Aile Aktiviteleri -->
+        <div class="bg-white rounded-3xl p-6 shadow-lg">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-xl font-bold text-gray-900">🏠 Aile Aktiviteleri</h2>
+            <button onclick="openFamilyActivitiesModal()" class="text-purple-600 hover:text-purple-700 text-sm font-semibold">
+              Tümünü Gör →
+            </button>
+          </div>
+          
+          <!-- Aktif Aktiviteler -->
+          <div class="space-y-3 mb-4">
+            <div class="bg-gradient-to-r from-purple-100 to-pink-100 rounded-xl p-4 border-l-4 border-purple-500">
+              <div class="flex items-center justify-between mb-2">
+                <div class="flex items-center space-x-3">
+                  <div class="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center text-white">
+                    🎮
+                  </div>
+                  <div>
+                    <div class="font-semibold text-gray-900">Aile Matematik Oyunu</div>
+                    <div class="text-xs text-gray-600">Günlük görev • 15 dakika</div>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <div class="text-sm font-bold text-purple-600">+25 puan</div>
+                  <div class="text-xs text-gray-500">3/5 tamamlandı</div>
+                </div>
+              </div>
+              <div class="w-full bg-gray-200 rounded-full h-2 mb-3">
+                <div class="bg-purple-500 h-2 rounded-full" style="width: 60%"></div>
+              </div>
+              <button onclick="startFamilyGame('math')" class="w-full bg-purple-500 text-white py-2 rounded-lg text-sm font-bold hover:bg-purple-600 transition">
+                Devam Et
+              </button>
+            </div>
+            
+            <div class="bg-gradient-to-r from-green-100 to-blue-100 rounded-xl p-4 border-l-4 border-green-500">
+              <div class="flex items-center justify-between mb-2">
+                <div class="flex items-center space-x-3">
+                  <div class="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center text-white">
+                    📚
+                  </div>
+                  <div>
+                    <div class="font-semibold text-gray-900">Aile Okuma Saati</div>
+                    <div class="text-xs text-gray-600">Günlük görev • 20 dakika</div>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <div class="text-sm font-bold text-green-600">+30 puan</div>
+                  <div class="text-xs text-gray-500">Bugün tamamlanmadı</div>
+                </div>
+              </div>
+              <div class="w-full bg-gray-200 rounded-full h-2 mb-3">
+                <div class="bg-green-500 h-2 rounded-full" style="width: 0%"></div>
+              </div>
+              <button onclick="startFamilyActivity('reading')" class="w-full bg-green-500 text-white py-2 rounded-lg text-sm font-bold hover:bg-green-600 transition">
+                Başla
+              </button>
+            </div>
+            
+            <div class="bg-gradient-to-r from-orange-100 to-red-100 rounded-xl p-4 border-l-4 border-orange-500">
+              <div class="flex items-center justify-between mb-2">
+                <div class="flex items-center space-x-3">
+                  <div class="w-8 h-8 bg-orange-500 rounded-full flex items-center justify-center text-white">
+                    🧩
+                  </div>
+                  <div>
+                    <div class="font-semibold text-gray-900">Aile Bulmaca Saati</div>
+                    <div class="text-xs text-gray-600">Haftalık görev • 30 dakika</div>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <div class="text-sm font-bold text-orange-600">+50 puan</div>
+                  <div class="text-xs text-gray-500">Bu hafta tamamlanmadı</div>
+                </div>
+              </div>
+              <div class="w-full bg-gray-200 rounded-full h-2 mb-3">
+                <div class="bg-orange-500 h-2 rounded-full" style="width: 0%"></div>
+              </div>
+              <button onclick="startFamilyActivity('puzzle')" class="w-full bg-orange-500 text-white py-2 rounded-lg text-sm font-bold hover:bg-orange-600 transition">
+                Başla
+              </button>
+            </div>
+          </div>
+          
+          <!-- Hızlı Aktiviteler -->
+          <div class="grid grid-cols-2 gap-3">
+            <button onclick="startQuickActivity('quiz')" class="bg-blue-50 hover:bg-blue-100 p-3 rounded-xl text-center transition">
+              <div class="text-2xl mb-1">🎯</div>
+              <div class="text-sm font-semibold text-gray-900">Hızlı Quiz</div>
+              <div class="text-xs text-gray-600">5 dakika</div>
+            </button>
+            <button onclick="startQuickActivity('drawing')" class="bg-pink-50 hover:bg-pink-100 p-3 rounded-xl text-center transition">
+              <div class="text-2xl mb-1">🎨</div>
+              <div class="text-sm font-semibold text-gray-900">Resim Çizme</div>
+              <div class="text-xs text-gray-600">10 dakika</div>
+            </button>
+            <button onclick="startQuickActivity('story')" class="bg-yellow-50 hover:bg-yellow-100 p-3 rounded-xl text-center transition">
+              <div class="text-2xl mb-1">📖</div>
+              <div class="text-sm font-semibold text-gray-900">Hikaye Anlatma</div>
+              <div class="text-xs text-gray-600">15 dakika</div>
+            </button>
+            <button onclick="startQuickActivity('science')" class="bg-green-50 hover:bg-green-100 p-3 rounded-xl text-center transition">
+              <div class="text-2xl mb-1">🔬</div>
+              <div class="text-sm font-semibold text-gray-900">Bilim Deneyi</div>
+              <div class="text-xs text-gray-600">20 dakika</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Bildirimler -->
+        <div class="bg-white rounded-3xl p-6 shadow-lg">
+          <h2 class="text-xl font-bold text-gray-900 mb-4">🔔 Bildirimler</h2>
+          <div class="space-y-3">
+            <div class="flex items-start space-x-3 p-3 bg-yellow-50 rounded-xl">
+              <div class="w-6 h-6 bg-yellow-500 rounded-full flex items-center justify-center text-white text-xs">
+                ⭐
+              </div>
+              <div>
+                <div class="font-semibold text-gray-900">Ahmet yeni seviyeye ulaştı!</div>
+                <div class="text-sm text-gray-600">2 saat önce</div>
+              </div>
+            </div>
+            
+            <div class="flex items-start space-x-3 p-3 bg-green-50 rounded-xl">
+              <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center text-white text-xs">
+                📊
+              </div>
+              <div>
+                <div class="font-semibold text-gray-900">Haftalık rapor hazır</div>
+                <div class="text-sm text-gray-600">1 gün önce</div>
+              </div>
+            </div>
+            
+            <div class="flex items-start space-x-3 p-3 bg-blue-50 rounded-xl">
+              <div class="w-6 h-6 bg-blue-500 rounded-full flex items-center justify-center text-white text-xs">
+                💬
+              </div>
+              <div>
+                <div class="font-semibold text-gray-900">Öğretmen mesajı</div>
+                <div class="text-sm text-gray-600">2 gün önce</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hızlı İşlemler -->
+        <div class="bg-gradient-to-br from-purple-500 to-pink-500 text-white rounded-3xl p-6">
+          <h2 class="text-xl font-bold mb-4">⚡ Hızlı İşlemler</h2>
+          <div class="space-y-3">
+            <button onclick="openProfileModal()" class="w-full bg-white text-purple-600 p-3 rounded-xl font-bold hover:bg-gray-100 transition flex items-center justify-center">
+              <span class="mr-2">👤</span>
+              Profil Düzenle
+            </button>
+            <button onclick="openAddChildModal()" class="w-full bg-white text-purple-600 p-3 rounded-xl font-bold hover:bg-gray-100 transition flex items-center justify-center">
+              <span class="mr-2">➕</span>
+              Çocuk Ekle
+            </button>
+            <button class="w-full bg-white text-purple-600 p-3 rounded-xl font-bold hover:bg-gray-100 transition flex items-center justify-center">
+              <span class="mr-2">📊</span>
+              Rapor Görüntüle
+            </button>
+            <button class="w-full bg-white text-purple-600 p-3 rounded-xl font-bold hover:bg-gray-100 transition flex items-center justify-center">
+              <span class="mr-2">💬</span>
+              Öğretmenle Görüş
+            </button>
+            <button class="w-full bg-white text-purple-600 p-3 rounded-xl font-bold hover:bg-gray-100 transition flex items-center justify-center">
+              <span class="mr-2">🎮</span>
+              Aile Oyunu
+            </button>
+            <button class="w-full bg-white text-purple-600 p-3 rounded-xl font-bold hover:bg-gray-100 transition flex items-center justify-center">
+              <span class="mr-2">📅</span>
+              Etkinlik Planla
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Profil Düzenleme Modalı -->
+  <div id="profileModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+      <!-- Modal Header -->
+      <div class="p-6 border-b border-gray-200">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 bg-purple-500 rounded-full flex items-center justify-center">
+              <span class="text-xl">👤</span>
+            </div>
+            <div>
+              <h2 class="text-2xl font-bold text-gray-900">Profil Düzenle</h2>
+              <p class="text-gray-600">Kişisel bilgilerinizi güncelleyin</p>
+            </div>
+          </div>
+          <button onclick="closeProfileModal()" class="text-gray-400 hover:text-gray-600 text-2xl">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal Content -->
+      <div class="p-6">
+        <form id="profileForm" class="space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Ad</label>
+              <input type="text" id="profileFirstName" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent" required>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Soyad</label>
+              <input type="text" id="profileLastName" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent" required>
+            </div>
+          </div>
+          
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+            <input type="email" id="profileEmail" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent" required>
+          </div>
+          
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Telefon</label>
+            <input type="tel" id="profilePhone" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+          </div>
+          
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Adres</label>
+            <textarea id="profileAddress" rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent"></textarea>
+          </div>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Çocuk Sayısı</label>
+              <input type="number" id="profileChildrenCount" min="1" max="10" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Tercih Ettiğiniz İletişim</label>
+              <select id="profileContactPreference" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                <option value="email">Email</option>
+                <option value="phone">Telefon</option>
+                <option value="sms">SMS</option>
+              </select>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="p-6 border-t border-gray-200 flex justify-end space-x-4">
+        <button onclick="closeProfileModal()" class="px-6 py-3 border border-gray-300 text-gray-700 rounded-xl font-bold hover:bg-gray-50 transition">
+          İptal
+        </button>
+        <button onclick="saveProfile()" class="px-6 py-3 bg-purple-500 text-white rounded-xl font-bold hover:bg-purple-600 transition">
+          Kaydet
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Çocuk Ekleme Modalı -->
+  <div id="addChildModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+      <!-- Modal Header -->
+      <div class="p-6 border-b border-gray-200">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center">
+              <span class="text-xl">➕</span>
+            </div>
+            <div>
+              <h2 class="text-2xl font-bold text-gray-900">Çocuk Ekle</h2>
+              <p class="text-gray-600">Yeni çocuğunuzu sisteme ekleyin</p>
+            </div>
+          </div>
+          <button onclick="closeAddChildModal()" class="text-gray-400 hover:text-gray-600 text-2xl">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal Content -->
+      <div class="p-6">
+        <form id="addChildForm" class="space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Çocuğun Adı</label>
+              <input type="text" id="childFirstName" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-transparent" required>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Çocuğun Soyadı</label>
+              <input type="text" id="childLastName" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-transparent" required>
+            </div>
+          </div>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Doğum Tarihi</label>
+              <input type="date" id="childBirthDate" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-transparent" required>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Cinsiyet</label>
+              <select id="childGender" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-transparent" required>
+                <option value="">Seçiniz</option>
+                <option value="male">Erkek</option>
+                <option value="female">Kız</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Sınıf</label>
+              <select id="childGrade" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-transparent" required>
+                <option value="">Seçiniz</option>
+                <option value="1">1. Sınıf</option>
+                <option value="2">2. Sınıf</option>
+                <option value="3">3. Sınıf</option>
+                <option value="4">4. Sınıf</option>
+                <option value="5">5. Sınıf</option>
+                <option value="6">6. Sınıf</option>
+                <option value="7">7. Sınıf</option>
+                <option value="8">8. Sınıf</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Okul</label>
+              <input type="text" id="childSchool" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-transparent">
+            </div>
+          </div>
+          
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">İlgi Alanları</label>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="flex items-center space-x-2">
+                <input type="checkbox" value="matematik" class="rounded text-green-500 focus:ring-green-500">
+                <span class="text-sm">Matematik</span>
+              </label>
+              <label class="flex items-center space-x-2">
+                <input type="checkbox" value="fen" class="rounded text-green-500 focus:ring-green-500">
+                <span class="text-sm">Fen Bilgisi</span>
+              </label>
+              <label class="flex items-center space-x-2">
+                <input type="checkbox" value="turkce" class="rounded text-green-500 focus:ring-green-500">
+                <span class="text-sm">Türkçe</span>
+              </label>
+              <label class="flex items-center space-x-2">
+                <input type="checkbox" value="sosyal" class="rounded text-green-500 focus:ring-green-500">
+                <span class="text-sm">Sosyal Bilgiler</span>
+              </label>
+              <label class="flex items-center space-x-2">
+                <input type="checkbox" value="ingilizce" class="rounded text-green-500 focus:ring-green-500">
+                <span class="text-sm">İngilizce</span>
+              </label>
+              <label class="flex items-center space-x-2">
+                <input type="checkbox" value="sanat" class="rounded text-green-500 focus:ring-green-500">
+                <span class="text-sm">Sanat</span>
+              </label>
+            </div>
+          </div>
+          
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Özel Notlar</label>
+            <textarea id="childNotes" rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-transparent" placeholder="Çocuğunuz hakkında özel bilgiler..."></textarea>
+          </div>
+        </form>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="p-6 border-t border-gray-200 flex justify-end space-x-4">
+        <button onclick="closeAddChildModal()" class="px-6 py-3 border border-gray-300 text-gray-700 rounded-xl font-bold hover:bg-gray-50 transition">
+          İptal
+        </button>
+        <button onclick="saveChild()" class="px-6 py-3 bg-green-500 text-white rounded-xl font-bold hover:bg-green-600 transition">
+          Ekle
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Aile Aktiviteleri Modalı -->
+  <div id="familyActivitiesModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+      <!-- Modal Header -->
+      <div class="p-6 border-b border-gray-200">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center space-x-3">
+            <div class="w-12 h-12 bg-purple-500 rounded-full flex items-center justify-center">
+              <span class="text-2xl">🏠</span>
+            </div>
+            <div>
+              <h2 class="text-2xl font-bold text-gray-900">Aile Aktiviteleri</h2>
+              <p class="text-gray-600">Birlikte öğrenin, birlikte eğlenin!</p>
+            </div>
+          </div>
+          <button onclick="closeFamilyActivitiesModal()" class="text-gray-400 hover:text-gray-600 text-2xl">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal Content -->
+      <div class="p-6">
+        <!-- Kategoriler -->
+        <div class="flex space-x-4 mb-6 overflow-x-auto">
+          <button onclick="filterActivities('all')" class="filter-btn active bg-purple-500 text-white px-4 py-2 rounded-full text-sm font-bold whitespace-nowrap">
+            Tümü
+          </button>
+          <button onclick="filterActivities('daily')" class="filter-btn bg-gray-200 text-gray-700 px-4 py-2 rounded-full text-sm font-bold whitespace-nowrap">
+            Günlük
+          </button>
+          <button onclick="filterActivities('weekly')" class="filter-btn bg-gray-200 text-gray-700 px-4 py-2 rounded-full text-sm font-bold whitespace-nowrap">
+            Haftalık
+          </button>
+          <button onclick="filterActivities('quick')" class="filter-btn bg-gray-200 text-gray-700 px-4 py-2 rounded-full text-sm font-bold whitespace-nowrap">
+            Hızlı
+          </button>
+        </div>
+
+        <!-- Aktiviteler Grid -->
+        <div id="activitiesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Matematik Oyunu -->
+          <div class="activity-card daily bg-gradient-to-br from-purple-50 to-pink-50 rounded-2xl p-6 border-2 border-purple-200 hover:border-purple-400 transition-all duration-300">
+            <div class="text-center mb-4">
+              <div class="w-16 h-16 bg-purple-500 rounded-full flex items-center justify-center text-white text-2xl mx-auto mb-3">
+                🎮
+              </div>
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Aile Matematik Oyunu</h3>
+              <p class="text-sm text-gray-600 mb-3">Toplama, çıkarma, çarpma işlemleri ile eğlenceli matematik!</p>
+              <div class="flex items-center justify-center space-x-4 text-sm">
+                <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded-full">15 dk</span>
+                <span class="bg-green-100 text-green-800 px-2 py-1 rounded-full">+25 puan</span>
+              </div>
+            </div>
+            <button onclick="startFamilyGame('math')" class="w-full bg-purple-500 text-white py-3 rounded-xl font-bold hover:bg-purple-600 transition">
+              Başla
+            </button>
+          </div>
+
+          <!-- Okuma Saati -->
+          <div class="activity-card daily bg-gradient-to-br from-green-50 to-blue-50 rounded-2xl p-6 border-2 border-green-200 hover:border-green-400 transition-all duration-300">
+            <div class="text-center mb-4">
+              <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center text-white text-2xl mx-auto mb-3">
+                📚
+              </div>
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Aile Okuma Saati</h3>
+              <p class="text-sm text-gray-600 mb-3">Birlikte kitap okuyun ve hikayeler paylaşın!</p>
+              <div class="flex items-center justify-center space-x-4 text-sm">
+                <span class="bg-green-100 text-green-800 px-2 py-1 rounded-full">20 dk</span>
+                <span class="bg-green-100 text-green-800 px-2 py-1 rounded-full">+30 puan</span>
+              </div>
+            </div>
+            <button onclick="startFamilyActivity('reading')" class="w-full bg-green-500 text-white py-3 rounded-xl font-bold hover:bg-green-600 transition">
+              Başla
+            </button>
+          </div>
+
+          <!-- Bulmaca Saati -->
+          <div class="activity-card weekly bg-gradient-to-br from-orange-50 to-red-50 rounded-2xl p-6 border-2 border-orange-200 hover:border-orange-400 transition-all duration-300">
+            <div class="text-center mb-4">
+              <div class="w-16 h-16 bg-orange-500 rounded-full flex items-center justify-center text-white text-2xl mx-auto mb-3">
+                🧩
+              </div>
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Aile Bulmaca Saati</h3>
+              <p class="text-sm text-gray-600 mb-3">Kelime bulmacaları ve mantık oyunları!</p>
+              <div class="flex items-center justify-center space-x-4 text-sm">
+                <span class="bg-orange-100 text-orange-800 px-2 py-1 rounded-full">30 dk</span>
+                <span class="bg-green-100 text-green-800 px-2 py-1 rounded-full">+50 puan</span>
+              </div>
+            </div>
+            <button onclick="startFamilyActivity('puzzle')" class="w-full bg-orange-500 text-white py-3 rounded-xl font-bold hover:bg-orange-600 transition">
+              Başla
+            </button>
+          </div>
+
+          <!-- Hızlı Quiz -->
+          <div class="activity-card quick bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl p-6 border-2 border-blue-200 hover:border-blue-400 transition-all duration-300">
+            <div class="text-center mb-4">
+              <div class="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center text-white text-2xl mx-auto mb-3">
+                🎯
+              </div>
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Hızlı Quiz</h3>
+              <p class="text-sm text-gray-600 mb-3">5 dakikada bilgi yarışması!</p>
+              <div class="flex items-center justify-center space-x-4 text-sm">
+                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded-full">5 dk</span>
+                <span class="bg-green-100 text-green-800 px-2 py-1 rounded-full">+15 puan</span>
+              </div>
+            </div>
+            <button onclick="startQuickActivity('quiz')" class="w-full bg-blue-500 text-white py-3 rounded-xl font-bold hover:bg-blue-600 transition">
+              Başla
+            </button>
+          </div>
+
+          <!-- Resim Çizme -->
+          <div class="activity-card quick bg-gradient-to-br from-pink-50 to-rose-50 rounded-2xl p-6 border-2 border-pink-200 hover:border-pink-400 transition-all duration-300">
+            <div class="text-center mb-4">
+              <div class="w-16 h-16 bg-pink-500 rounded-full flex items-center justify-center text-white text-2xl mx-auto mb-3">
+                🎨
+              </div>
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Resim Çizme</h3>
+              <p class="text-sm text-gray-600 mb-3">Birlikte resim çizin ve yaratıcılığınızı geliştirin!</p>
+              <div class="flex items-center justify-center space-x-4 text-sm">
+                <span class="bg-pink-100 text-pink-800 px-2 py-1 rounded-full">10 dk</span>
+                <span class="bg-green-100 text-green-800 px-2 py-1 rounded-full">+20 puan</span>
+              </div>
+            </div>
+            <button onclick="startQuickActivity('drawing')" class="w-full bg-pink-500 text-white py-3 rounded-xl font-bold hover:bg-pink-600 transition">
+              Başla
+            </button>
+          </div>
+
+          <!-- Hikaye Anlatma -->
+          <div class="activity-card quick bg-gradient-to-br from-yellow-50 to-amber-50 rounded-2xl p-6 border-2 border-yellow-200 hover:border-yellow-400 transition-all duration-300">
+            <div class="text-center mb-4">
+              <div class="w-16 h-16 bg-yellow-500 rounded-full flex items-center justify-center text-white text-2xl mx-auto mb-3">
+                📖
+              </div>
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Hikaye Anlatma</h3>
+              <p class="text-sm text-gray-600 mb-3">Sırayla hikaye anlatın ve hayal gücünüzü geliştirin!</p>
+              <div class="flex items-center justify-center space-x-4 text-sm">
+                <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded-full">15 dk</span>
+                <span class="bg-green-100 text-green-800 px-2 py-1 rounded-full">+25 puan</span>
+              </div>
+            </div>
+            <button onclick="startQuickActivity('story')" class="w-full bg-yellow-500 text-white py-3 rounded-xl font-bold hover:bg-yellow-600 transition">
+              Başla
+            </button>
+          </div>
+
+          <!-- Bilim Deneyi -->
+          <div class="activity-card quick bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl p-6 border-2 border-green-200 hover:border-green-400 transition-all duration-300">
+            <div class="text-center mb-4">
+              <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center text-white text-2xl mx-auto mb-3">
+                🔬
+              </div>
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Bilim Deneyi</h3>
+              <p class="text-sm text-gray-600 mb-3">Evde yapabileceğiniz basit bilim deneyleri!</p>
+              <div class="flex items-center justify-center space-x-4 text-sm">
+                <span class="bg-green-100 text-green-800 px-2 py-1 rounded-full">20 dk</span>
+                <span class="bg-green-100 text-green-800 px-2 py-1 rounded-full">+35 puan</span>
+              </div>
+            </div>
+            <button onclick="startQuickActivity('science')" class="w-full bg-green-500 text-white py-3 rounded-xl font-bold hover:bg-green-600 transition">
+              Başla
+            </button>
+          </div>
+
+          <!-- Müzik Saati -->
+          <div class="activity-card weekly bg-gradient-to-br from-indigo-50 to-purple-50 rounded-2xl p-6 border-2 border-indigo-200 hover:border-indigo-400 transition-all duration-300">
+            <div class="text-center mb-4">
+              <div class="w-16 h-16 bg-indigo-500 rounded-full flex items-center justify-center text-white text-2xl mx-auto mb-3">
+                🎵
+              </div>
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Müzik Saati</h3>
+              <p class="text-sm text-gray-600 mb-3">Birlikte şarkı söyleyin ve müzik yapın!</p>
+              <div class="flex items-center justify-center space-x-4 text-sm">
+                <span class="bg-indigo-100 text-indigo-800 px-2 py-1 rounded-full">25 dk</span>
+                <span class="bg-green-100 text-green-800 px-2 py-1 rounded-full">+40 puan</span>
+              </div>
+            </div>
+            <button onclick="startFamilyActivity('music')" class="w-full bg-indigo-500 text-white py-3 rounded-xl font-bold hover:bg-indigo-600 transition">
+              Başla
+            </button>
+          </div>
+
+          <!-- Spor Saati -->
+          <div class="activity-card daily bg-gradient-to-br from-red-50 to-pink-50 rounded-2xl p-6 border-2 border-red-200 hover:border-red-400 transition-all duration-300">
+            <div class="text-center mb-4">
+              <div class="w-16 h-16 bg-red-500 rounded-full flex items-center justify-center text-white text-2xl mx-auto mb-3">
+                🏃‍♂️
+              </div>
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Aile Spor Saati</h3>
+              <p class="text-sm text-gray-600 mb-3">Birlikte egzersiz yapın ve sağlıklı kalın!</p>
+              <div class="flex items-center justify-center space-x-4 text-sm">
+                <span class="bg-red-100 text-red-800 px-2 py-1 rounded-full">30 dk</span>
+                <span class="bg-green-100 text-green-800 px-2 py-1 rounded-full">+45 puan</span>
+              </div>
+            </div>
+            <button onclick="startFamilyActivity('sport')" class="w-full bg-red-500 text-white py-3 rounded-xl font-bold hover:bg-red-600 transition">
+              Başla
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mesaj Modalı -->
+  <div id="messageModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+      <!-- Modal Header -->
+      <div class="p-6 border-b border-gray-200">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center">
+              <span class="text-xl">💬</span>
+            </div>
+            <div>
+              <h2 class="text-2xl font-bold text-gray-900" id="messageModalTitle">Mesaj Gönder</h2>
+              <p class="text-gray-600" id="messageModalSubtitle">Öğretmenle iletişime geçin</p>
+            </div>
+          </div>
+          <button onclick="closeMessageModal()" class="text-gray-400 hover:text-gray-600 text-2xl">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal Content -->
+      <div class="p-6">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Sol: Mesaj Geçmişi -->
+          <div class="lg:col-span-1">
+            <h3 class="text-lg font-bold text-gray-900 mb-4">Mesaj Geçmişi</h3>
+            <div id="messageHistory" class="space-y-3 max-h-96 overflow-y-auto">
+              <!-- Mesajlar buraya dinamik olarak yüklenecek -->
+            </div>
+          </div>
+
+          <!-- Sağ: Mesaj Yazma -->
+          <div class="lg:col-span-2">
+            <div class="bg-gray-50 rounded-xl p-4 mb-4">
+              <h3 class="text-lg font-bold text-gray-900 mb-3">Yeni Mesaj</h3>
+              <form id="messageForm" class="space-y-4">
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Konu</label>
+                  <input type="text" id="messageSubject" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Mesaj konusunu girin..." required>
+                </div>
+                
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Mesaj</label>
+                  <textarea id="messageContent" rows="6" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Mesajınızı yazın..." required></textarea>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                  <label class="flex items-center space-x-2">
+                    <input type="checkbox" id="messageUrgent" class="rounded text-blue-500 focus:ring-blue-500">
+                    <span class="text-sm text-gray-700">Acil</span>
+                  </label>
+                  <label class="flex items-center space-x-2">
+                    <input type="checkbox" id="messageReply" class="rounded text-blue-500 focus:ring-blue-500">
+                    <span class="text-sm text-gray-700">Yanıt bekliyorum</span>
+                  </label>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="p-6 border-t border-gray-200 flex justify-end space-x-4">
+        <button onclick="closeMessageModal()" class="px-6 py-3 border border-gray-300 text-gray-700 rounded-xl font-bold hover:bg-gray-50 transition">
+          İptal
+        </button>
+        <button onclick="sendMessage()" class="px-6 py-3 bg-blue-500 text-white rounded-xl font-bold hover:bg-blue-600 transition">
+          Gönder
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- API Service -->
+  <script src="static/js/api.js"></script>
+
+  <script>
+    // Basit ve güvenilir dashboard
+    document.addEventListener('DOMContentLoaded', function() {
+      console.log('Dashboard yükleniyor...');
+      
+      // Direkt demo veli oluştur
+      const demoParent = {
+        id: 3,
+        email: 'parent@example.com',
+        first_name: 'Test',
+        last_name: 'Veli',
+        user_type: 'parent',
+        password: 'test123',
+        children_count: 2,
+        created_at: new Date().toISOString()
+      };
+      
+      // LocalStorage'a kaydet
+      localStorage.setItem('currentUser', JSON.stringify(demoParent));
+      
+      // API'yi güncelle
+      if (typeof api !== 'undefined') {
+        api.currentUser = demoParent;
+      }
+      
+      // Dashboard'u yükle
+      loadDashboardData(demoParent);
+      
+      console.log('Dashboard hazır!');
+    });
+
+    // Dashboard verilerini yükle
+    function loadDashboardData(user) {
+      // Kullanıcı bilgilerini güncelle
+      document.getElementById('userName').textContent = `${user.first_name} ${user.last_name}`;
+      document.getElementById('welcomeName').textContent = user.first_name;
+      document.getElementById('userAvatar').textContent = '👨‍👩‍👧‍👦';
+      
+      // İstatistikleri güncelle
+      document.getElementById('connectedChildren').textContent = '2 Çocuk';
+      document.getElementById('successRate').textContent = '85% Başarı';
+      document.getElementById('totalChildren').textContent = '2';
+      document.getElementById('avgProgress').textContent = '87%';
+      document.getElementById('totalPoints').textContent = '2,450';
+      document.getElementById('totalBadges').textContent = '18';
+      
+      // Çocukları yükle
+      loadChildren();
+      
+      // Grafikleri oluştur
+      createCharts();
+    }
+
+    // Çocukları yükle
+    function loadChildren() {
+      const childrenList = document.getElementById('childrenList');
+      
+      // LocalStorage'dan çocukları al
+      const savedChildren = JSON.parse(localStorage.getItem('parentChildren') || '[]');
+      
+      // Demo çocuklar (eğer hiç çocuk yoksa)
+      let allChildren = savedChildren;
+      if (allChildren.length === 0) {
+        allChildren = [
+          {
+            id: 1,
+            first_name: 'Ahmet',
+            last_name: 'Yılmaz',
+            grade: 3,
+            gender: 'male',
+            points: 1250,
+            level: 5,
+            progress: 75,
+            birth_date: '2018-03-15',
+            school: 'Atatürk İlkokulu',
+            interests: ['Matematik', 'Fen Bilgisi'],
+            notes: 'Matematik konularında çok başarılı'
+          },
+          {
+            id: 2,
+            first_name: 'Elif',
+            last_name: 'Yılmaz',
+            grade: 4,
+            gender: 'female',
+            points: 1200,
+            level: 4,
+            progress: 80,
+            birth_date: '2017-08-22',
+            school: 'Atatürk İlkokulu',
+            interests: ['Türkçe', 'Sosyal Bilgiler'],
+            notes: 'Okuma konusunda çok gelişme gösteriyor'
+          }
+        ];
+        localStorage.setItem('parentChildren', JSON.stringify(allChildren));
+      }
+      
+      childrenList.innerHTML = '';
+      
+      if (allChildren.length === 0) {
+        childrenList.innerHTML = `
+          <div class="col-span-2 text-center py-12">
+            <div class="text-6xl mb-4">👶</div>
+            <h3 class="text-xl font-bold text-gray-900 mb-2">Henüz çocuk eklenmemiş</h3>
+            <p class="text-gray-600 mb-6">İlk çocuğunuzu ekleyerek takip etmeye başlayın!</p>
+            <button onclick="openAddChildModal()" class="bg-green-500 text-white px-6 py-3 rounded-xl font-bold hover:bg-green-600 transition">
+              İlk Çocuğu Ekle
+            </button>
+          </div>
+        `;
+        return;
+      }
+      
+      allChildren.forEach((child, index) => {
+        const colors = ['green', 'blue', 'purple', 'pink', 'yellow', 'indigo'];
+        const color = colors[index % colors.length];
+        const emoji = child.gender === 'female' ? '👧' : '👦';
+        
+        childrenList.innerHTML += `
+          <div class="bg-gradient-to-br from-${color}-50 to-${color}-100 rounded-2xl p-6 border-2 border-${color}-200">
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex items-center space-x-3">
+                <div class="w-12 h-12 bg-${color}-500 rounded-full flex items-center justify-center text-white text-xl">
+                  ${emoji}
+                </div>
+                <div>
+                  <h3 class="text-lg font-bold text-gray-900">${child.first_name} ${child.last_name}</h3>
+                  <p class="text-gray-600">${child.grade}. Sınıf</p>
+                </div>
+              </div>
+              <span class="bg-${color}-500 text-white px-2 py-1 rounded-full text-xs">Aktif</span>
+            </div>
+            <div class="space-y-3 mb-4">
+              <div class="flex justify-between text-sm">
+                <span class="text-gray-600">Seviye:</span>
+                <span class="font-semibold">${child.level}</span>
+              </div>
+              <div class="flex justify-between text-sm">
+                <span class="text-gray-600">Puan:</span>
+                <span class="font-semibold text-${color}-600">${child.points.toLocaleString()}</span>
+              </div>
+              <div class="flex justify-between text-sm">
+                <span class="text-gray-600">İlerleme:</span>
+                <span class="font-semibold text-${color}-600">${child.progress}%</span>
+              </div>
+              <div class="w-full bg-gray-200 rounded-full h-2">
+                <div class="bg-${color}-500 h-2 rounded-full" style="width: ${child.progress}%"></div>
+              </div>
+            </div>
+            <button onclick="viewChildDetails(${child.id})" class="w-full bg-${color}-500 text-white py-2 rounded-xl text-sm font-bold hover:bg-${color}-600 transition">
+              Detayları Görüntüle
+            </button>
+          </div>
+        `;
+      });
+    }
+
+    // Grafikleri oluştur
+    function createCharts() {
+      try {
+        const ctx = document.getElementById('familyProgressChart');
+        if (ctx && typeof Chart !== 'undefined') {
+          new Chart(ctx.getContext('2d'), {
+            type: 'line',
+            data: {
+              labels: ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'],
+              datasets: [{
+                label: 'Ahmet',
+                data: [120, 150, 180, 200, 160, 140, 180],
+                borderColor: 'rgb(34, 197, 94)',
+                backgroundColor: 'rgba(34, 197, 94, 0.1)',
+                tension: 0.4,
+                fill: false
+              }, {
+                label: 'Elif',
+                data: [100, 130, 160, 180, 150, 120, 160],
+                borderColor: 'rgb(59, 130, 246)',
+                backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                tension: 0.4,
+                fill: false
+              }]
+            },
+            options: {
+              responsive: true,
+              plugins: {
+                legend: {
+                  display: true,
+                  position: 'top'
+                }
+              },
+              scales: {
+                y: {
+                  beginAtZero: true,
+                  max: 250
+                }
+              }
+            }
+          });
+        }
+      } catch (error) {
+        console.error('Grafik oluşturma hatası:', error);
+      }
+    }
+
+    // Modal fonksiyonları
+    function openProfileModal() {
+      document.getElementById('profileModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProfileModal() {
+      document.getElementById('profileModal').classList.add('hidden');
+      document.body.style.overflow = 'auto';
+    }
+
+    function openAddChildModal() {
+      document.getElementById('addChildModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeAddChildModal() {
+      document.getElementById('addChildModal').classList.add('hidden');
+      document.body.style.overflow = 'auto';
+    }
+
+    // Mesaj modal fonksiyonları
+    let currentTeacher = null;
+
+    function openMessageModal(teacherId) {
+      currentTeacher = teacherId;
+      document.getElementById('messageModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      
+      // Öğretmen bilgilerini ayarla
+      const teacherInfo = getTeacherInfo(teacherId);
+      document.getElementById('messageModalTitle').textContent = `${teacherInfo.name} ile Mesajlaş`;
+      document.getElementById('messageModalSubtitle').textContent = teacherInfo.subject;
+      
+      // Mesaj geçmişini yükle
+      loadMessageHistory(teacherId);
+      
+      // Formu temizle
+      document.getElementById('messageForm').reset();
+    }
+
+    function closeMessageModal() {
+      document.getElementById('messageModal').classList.add('hidden');
+      document.body.style.overflow = 'auto';
+      currentTeacher = null;
+    }
+
+    function getTeacherInfo(teacherId) {
+      const teachers = {
+        'ayse': { name: 'Ayşe Öğretmen', subject: '3-A Sınıf Öğretmeni', color: 'blue' },
+        'fatma': { name: 'Fatma Öğretmen', subject: '4-B Sınıf Öğretmeni', color: 'green' },
+        'mehmet': { name: 'Mehmet Öğretmen', subject: 'Fen Bilgisi Öğretmeni', color: 'purple' },
+        'new': { name: 'Yeni Mesaj', subject: 'Öğretmen seçin', color: 'gray' }
+      };
+      return teachers[teacherId] || { name: 'Öğretmen', subject: 'Öğretmen', color: 'gray' };
+    }
+
+    function loadMessageHistory(teacherId) {
+      const messageHistory = document.getElementById('messageHistory');
+      
+      // Demo mesajlar
+      const demoMessages = [
+        {
+          sender: 'teacher',
+          subject: 'Ahmet\'in İlerlemesi',
+          content: 'Merhaba! Ahmet son zamanlarda matematik derslerinde çok iyi ilerleme gösteriyor.',
+          date: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString(),
+          urgent: false
+        },
+        {
+          sender: 'parent',
+          subject: 'Ahmet\'in Ödev Durumu',
+          content: 'Merhaba Ayşe öğretmenim! Ahmet bu hafta ödevlerini düzenli yapıyor mu?',
+          date: new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString(),
+          urgent: false
+        }
+      ];
+      
+      messageHistory.innerHTML = '';
+      
+      demoMessages.forEach(message => {
+        const isOutgoing = message.sender === 'parent';
+        const bgColor = isOutgoing ? 'bg-blue-100' : 'bg-gray-100';
+        const textAlign = isOutgoing ? 'text-right' : 'text-left';
+        
+        messageHistory.innerHTML += `
+          <div class="${bgColor} rounded-xl p-3 ${textAlign}">
+            <div class="text-sm font-semibold text-gray-900">${message.subject}</div>
+            <div class="text-sm text-gray-600 mt-1">${message.content}</div>
+            <div class="text-xs text-gray-500 mt-2">${formatDate(message.date)}</div>
+          </div>
+        `;
+      });
+      
+      messageHistory.scrollTop = messageHistory.scrollHeight;
+    }
+
+    function formatDate(dateString) {
+      const date = new Date(dateString);
+      const now = new Date();
+      const diff = now - date;
+      const minutes = Math.floor(diff / 60000);
+      const hours = Math.floor(diff / 3600000);
+      const days = Math.floor(diff / 86400000);
+      
+      if (minutes < 60) return `${minutes} dakika önce`;
+      if (hours < 24) return `${hours} saat önce`;
+      if (days < 7) return `${days} gün önce`;
+      return date.toLocaleDateString('tr-TR');
+    }
+
+    function sendMessage() {
+      const subject = document.getElementById('messageSubject').value;
+      const content = document.getElementById('messageContent').value;
+      
+      if (!subject || !content) {
+        window.notifications.show('Lütfen konu ve mesaj alanlarını doldurun!', 'error');
+        return;
+      }
+      
+      window.notifications.show('Mesaj başarıyla gönderildi!', 'success');
+      closeMessageModal();
+    }
+
+    // Çocuk detaylarını görüntüle
+    function viewChildDetails(studentId) {
+      const children = JSON.parse(localStorage.getItem('parentChildren') || '[]');
+      const child = children.find(c => c.id === studentId);
+      
+      if (child) {
+        const emoji = child.gender === 'female' ? '👧' : '👦';
+        const genderText = child.gender === 'female' ? 'Kız' : 'Erkek';
+        const birthDate = new Date(child.birth_date).toLocaleDateString('tr-TR');
+        
+        const detailsHTML = `
+          <div class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+            <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+              <div class="p-6 border-b border-gray-200">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center space-x-3">
+                    <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center text-white text-2xl">
+                      ${emoji}
+                    </div>
+                    <div>
+                      <h2 class="text-2xl font-bold text-gray-900">${child.first_name} ${child.last_name}</h2>
+                      <p class="text-gray-600">${child.grade}. Sınıf Öğrencisi</p>
+                    </div>
+                  </div>
+                  <button onclick="closeChildDetails()" class="text-gray-400 hover:text-gray-600 text-2xl">
+                    ✕
+                  </button>
+                </div>
+              </div>
+              
+              <div class="p-6 space-y-6">
+                <!-- Temel Bilgiler -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div class="bg-gray-50 rounded-xl p-4">
+                    <h3 class="text-lg font-bold text-gray-900 mb-3">📋 Temel Bilgiler</h3>
+                    <div class="space-y-2 text-sm">
+                      <div class="flex justify-between">
+                        <span class="text-gray-600">Ad Soyad:</span>
+                        <span class="font-semibold">${child.first_name} ${child.last_name}</span>
+                      </div>
+                      <div class="flex justify-between">
+                        <span class="text-gray-600">Cinsiyet:</span>
+                        <span class="font-semibold">${genderText}</span>
+                      </div>
+                      <div class="flex justify-between">
+                        <span class="text-gray-600">Doğum Tarihi:</span>
+                        <span class="font-semibold">${birthDate}</span>
+                      </div>
+                      <div class="flex justify-between">
+                        <span class="text-gray-600">Sınıf:</span>
+                        <span class="font-semibold">${child.grade}. Sınıf</span>
+                      </div>
+                      <div class="flex justify-between">
+                        <span class="text-gray-600">Okul:</span>
+                        <span class="font-semibold">${child.school}</span>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div class="bg-blue-50 rounded-xl p-4">
+                    <h3 class="text-lg font-bold text-gray-900 mb-3">📊 Akademik Durum</h3>
+                    <div class="space-y-2 text-sm">
+                      <div class="flex justify-between">
+                        <span class="text-gray-600">Seviye:</span>
+                        <span class="font-semibold text-blue-600">${child.level}</span>
+                      </div>
+                      <div class="flex justify-between">
+                        <span class="text-gray-600">Toplam Puan:</span>
+                        <span class="font-semibold text-blue-600">${child.points.toLocaleString()}</span>
+                      </div>
+                      <div class="flex justify-between">
+                        <span class="text-gray-600">İlerleme:</span>
+                        <span class="font-semibold text-blue-600">${child.progress}%</span>
+                      </div>
+                      <div class="w-full bg-gray-200 rounded-full h-2 mt-2">
+                        <div class="bg-blue-500 h-2 rounded-full" style="width: ${child.progress}%"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                <!-- İlgi Alanları -->
+                <div class="bg-purple-50 rounded-xl p-4">
+                  <h3 class="text-lg font-bold text-gray-900 mb-3">🎯 İlgi Alanları</h3>
+                  <div class="flex flex-wrap gap-2">
+                    ${child.interests.map(interest => `
+                      <span class="bg-purple-500 text-white px-3 py-1 rounded-full text-sm font-medium">
+                        ${interest}
+                      </span>
+                    `).join('')}
+                  </div>
+                </div>
+                
+                <!-- Notlar -->
+                ${child.notes ? `
+                  <div class="bg-yellow-50 rounded-xl p-4">
+                    <h3 class="text-lg font-bold text-gray-900 mb-3">📝 Notlar</h3>
+                    <p class="text-gray-700">${child.notes}</p>
+                  </div>
+                ` : ''}
+                
+                <!-- Hızlı İşlemler -->
+                <div class="bg-green-50 rounded-xl p-4">
+                  <h3 class="text-lg font-bold text-gray-900 mb-3">⚡ Hızlı İşlemler</h3>
+                  <div class="grid grid-cols-2 gap-3">
+                    <button onclick="editChild(${child.id})" class="bg-green-500 text-white py-2 px-4 rounded-lg text-sm font-bold hover:bg-green-600 transition">
+                      Düzenle
+                    </button>
+                    <button onclick="viewChildProgress(${child.id})" class="bg-blue-500 text-white py-2 px-4 rounded-lg text-sm font-bold hover:bg-blue-600 transition">
+                      İlerleme Raporu
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        
+        // Modal'ı sayfaya ekle
+        const modalContainer = document.createElement('div');
+        modalContainer.id = 'childDetailsModal';
+        modalContainer.innerHTML = detailsHTML;
+        document.body.appendChild(modalContainer);
+      }
+    }
+
+    // Çocuk detay modalını kapat
+    function closeChildDetails() {
+      const modal = document.getElementById('childDetailsModal');
+      if (modal) {
+        modal.remove();
+      }
+    }
+
+    // Çocuk düzenle
+    function editChild(childId) {
+      window.notifications.show('Çocuk düzenleme özelliği yakında eklenecek!', 'info');
+    }
+
+    // Çocuk ilerleme raporu
+    function viewChildProgress(childId) {
+      window.notifications.show('İlerleme raporu yakında eklenecek!', 'info');
+    }
+
+    // Çocuk kaydet
+    function saveChild() {
+      const firstName = document.getElementById('childFirstName').value;
+      const lastName = document.getElementById('childLastName').value;
+      const birthDate = document.getElementById('childBirthDate').value;
+      const gender = document.getElementById('childGender').value;
+      const grade = parseInt(document.getElementById('childGrade').value);
+      const school = document.getElementById('childSchool').value;
+      const notes = document.getElementById('childNotes').value;
+      
+      // İlgi alanlarını al
+      const interests = [];
+      const interestCheckboxes = document.querySelectorAll('input[name="interests"]:checked');
+      interestCheckboxes.forEach(checkbox => {
+        interests.push(checkbox.value);
+      });
+      
+      if (!firstName || !lastName || !birthDate || !gender || !grade || !school) {
+        window.notifications.show('Lütfen tüm zorunlu alanları doldurun!', 'error');
+        return;
+      }
+      
+      // Yeni çocuk oluştur
+      const newChild = {
+        id: Date.now(),
+        first_name: firstName,
+        last_name: lastName,
+        birth_date: birthDate,
+        gender: gender,
+        grade: grade,
+        school: school,
+        interests: interests,
+        notes: notes,
+        points: 0,
+        level: 1,
+        progress: 0
+      };
+      
+      // Mevcut çocukları al ve yenisini ekle
+      const children = JSON.parse(localStorage.getItem('parentChildren') || '[]');
+      children.push(newChild);
+      localStorage.setItem('parentChildren', JSON.stringify(children));
+      
+      // Modal'ı kapat
+      closeAddChildModal();
+      
+      // Çocukları yeniden yükle
+      loadChildren();
+      
+      // Başarı mesajı
+      window.notifications.show(`${firstName} ${lastName} başarıyla eklendi!`, 'success');
+    }
+
+    // Profil kaydet
+    function saveProfile() {
+      window.notifications.show('Profil başarıyla güncellendi!', 'success');
+      closeProfileModal();
+    }
+
+    // Aile Aktiviteleri Modal Fonksiyonları
+    function openFamilyActivitiesModal() {
+      document.getElementById('familyActivitiesModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeFamilyActivitiesModal() {
+      document.getElementById('familyActivitiesModal').classList.add('hidden');
+      document.body.style.overflow = 'auto';
+    }
+
+    // Aktivite filtreleme
+    function filterActivities(category) {
+      const buttons = document.querySelectorAll('.filter-btn');
+      const cards = document.querySelectorAll('.activity-card');
+      
+      // Buton stillerini güncelle
+      buttons.forEach(btn => {
+        btn.classList.remove('active', 'bg-purple-500', 'text-white');
+        btn.classList.add('bg-gray-200', 'text-gray-700');
+      });
+      
+      event.target.classList.remove('bg-gray-200', 'text-gray-700');
+      event.target.classList.add('active', 'bg-purple-500', 'text-white');
+      
+      // Kartları filtrele
+      cards.forEach(card => {
+        if (category === 'all' || card.classList.contains(category)) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // Aile oyunu başlat
+    function startFamilyGame(type) {
+      const games = {
+        math: {
+          title: 'Aile Matematik Oyunu',
+          description: 'Toplama, çıkarma, çarpma işlemleri ile eğlenceli matematik!',
+          questions: [
+            { question: '5 + 7 = ?', answer: 12, options: [10, 11, 12, 13] },
+            { question: '15 - 8 = ?', answer: 7, options: [5, 6, 7, 8] },
+            { question: '4 x 6 = ?', answer: 24, options: [20, 22, 24, 26] },
+            { question: '20 ÷ 4 = ?', answer: 5, options: [4, 5, 6, 8] },
+            { question: '9 + 3 + 7 = ?', answer: 19, options: [17, 18, 19, 20] }
+          ]
+        }
+      };
+      
+      const game = games[type];
+      if (game) {
+        startMathGame(game);
+      }
+    }
+
+    // Matematik oyunu
+    function startMathGame(game) {
+      let currentQuestion = 0;
+      let score = 0;
+      
+      function showQuestion() {
+        if (currentQuestion >= game.questions.length) {
+          // Oyun bitti
+          const percentage = Math.round((score / game.questions.length) * 100);
+          const points = Math.round((score / game.questions.length) * 25);
+          
+          window.notifications.show(`🎉 Oyun tamamlandı!\n\nDoğru cevaplar: ${score}/${game.questions.length}\nBaşarı oranı: %${percentage}\nKazanılan puan: ${points}`, 'success');
+          
+          // Puanları kaydet
+          saveFamilyPoints(points);
+          return;
+        }
+        
+        const q = game.questions[currentQuestion];
+        const options = q.options.sort(() => Math.random() - 0.5);
+        
+        const answer = prompt(`${game.title}\n\nSoru ${currentQuestion + 1}/${game.questions.length}\n\n${q.question}\n\nSeçenekler:\n1. ${options[0]}\n2. ${options[1]}\n3. ${options[2]}\n4. ${options[3]}\n\nCevabınızı yazın (1-4):`);
+        
+        const selectedAnswer = parseInt(answer);
+        if (selectedAnswer >= 1 && selectedAnswer <= 4) {
+          const selectedValue = options[selectedAnswer - 1];
+          if (selectedValue === q.answer) {
+            score++;
+            window.notifications.show('✅ Doğru cevap!', 'success');
+          } else {
+            window.notifications.show(`❌ Yanlış cevap! Doğru cevap: ${q.answer}`, 'error');
+          }
+        }
+        
+        currentQuestion++;
+        showQuestion();
+      }
+      
+      showQuestion();
+    }
+
+    // Aile aktivitesi başlat
+    function startFamilyActivity(type) {
+      const activities = {
+        reading: {
+          title: 'Aile Okuma Saati',
+          description: 'Birlikte kitap okuyun ve hikayeler paylaşın!',
+          duration: 20,
+          points: 30
+        },
+        puzzle: {
+          title: 'Aile Bulmaca Saati',
+          description: 'Kelime bulmacaları ve mantık oyunları!',
+          duration: 30,
+          points: 50
+        },
+        music: {
+          title: 'Müzik Saati',
+          description: 'Birlikte şarkı söyleyin ve müzik yapın!',
+          duration: 25,
+          points: 40
+        },
+        sport: {
+          title: 'Aile Spor Saati',
+          description: 'Birlikte egzersiz yapın ve sağlıklı kalın!',
+          duration: 30,
+          points: 45
+        }
+      };
+      
+      const activity = activities[type];
+      if (activity) {
+        const confirmed = confirm(`${activity.title}\n\n${activity.description}\n\nSüre: ${activity.duration} dakika\nKazanılacak puan: ${activity.points}\n\nBaşlamak istiyor musunuz?`);
+        
+        if (confirmed) {
+          // Timer başlat
+          startActivityTimer(activity);
+        }
+      }
+    }
+
+    // Hızlı aktivite başlat
+    function startQuickActivity(type) {
+      const activities = {
+        quiz: {
+          title: 'Hızlı Quiz',
+          description: '5 dakikada bilgi yarışması!',
+          duration: 5,
+          points: 15
+        },
+        drawing: {
+          title: 'Resim Çizme',
+          description: 'Birlikte resim çizin ve yaratıcılığınızı geliştirin!',
+          duration: 10,
+          points: 20
+        },
+        story: {
+          title: 'Hikaye Anlatma',
+          description: 'Sırayla hikaye anlatın ve hayal gücünüzü geliştirin!',
+          duration: 15,
+          points: 25
+        },
+        science: {
+          title: 'Bilim Deneyi',
+          description: 'Evde yapabileceğiniz basit bilim deneyleri!',
+          duration: 20,
+          points: 35
+        }
+      };
+      
+      const activity = activities[type];
+      if (activity) {
+        if (type === 'drawing') {
+          // Resim çizme oyununa yönlendir
+          const confirmed = confirm(`${activity.title}\n\n${activity.description}\n\nSüre: ${activity.duration} dakika\nKazanılacak puan: ${activity.points}\n\nBoyama oyununu başlatmak istiyor musunuz?`);
+          
+          if (confirmed) {
+            window.location.href = 'drawing-game.html';
+          }
+        } else if (type === 'story') {
+          // Hikaye kitaplığına yönlendir
+          const confirmed = confirm(`${activity.title}\n\n${activity.description}\n\nSüre: ${activity.duration} dakika\nKazanılacak puan: ${activity.points}\n\nHikaye kitaplığını açmak istiyor musunuz?`);
+          
+          if (confirmed) {
+            window.location.href = 'story-library.html';
+          }
+        } else if (type === 'science') {
+          // Bilim deneyleri sayfasına yönlendir
+          const confirmed = confirm(`${activity.title}\n\n${activity.description}\n\nSüre: ${activity.duration} dakika\nKazanılacak puan: ${activity.points}\n\nBilim deneyleri sayfasını açmak istiyor musunuz?`);
+          
+          if (confirmed) {
+            window.location.href = 'bilim-deneyleri.html';
+          }
+        } else {
+          const confirmed = confirm(`${activity.title}\n\n${activity.description}\n\nSüre: ${activity.duration} dakika\nKazanılacak puan: ${activity.points}\n\nBaşlamak istiyor musunuz?`);
+          
+          if (confirmed) {
+            // Timer başlat
+            startActivityTimer(activity);
+          }
+        }
+      }
+    }
+
+    // Aktivite timer'ı
+    function startActivityTimer(activity) {
+      let timeLeft = activity.duration * 60; // saniye cinsinden
+      
+      const timer = setInterval(() => {
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        
+        const timeString = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+        
+        if (timeLeft <= 0) {
+          clearInterval(timer);
+          window.notifications.show(`🎉 ${activity.title} tamamlandı!\n\nKazanılan puan: ${activity.points}`, 'success');
+          saveFamilyPoints(activity.points);
+        } else {
+          // Her 30 saniyede bir güncelle
+          if (timeLeft % 30 === 0) {
+            console.log(`${activity.title} - Kalan süre: ${timeString}`);
+          }
+          timeLeft--;
+        }
+      }, 1000);
+      
+      // Başlangıç mesajı
+      window.notifications.show(`${activity.title} başladı!\n\nSüre: ${activity.duration} dakika\n\nAktiviteyi tamamladığınızda puanlarınız otomatik olarak eklenecek.`, 'info');
+    }
+
+    // Aile puanlarını kaydet
+    function saveFamilyPoints(points) {
+      const currentPoints = parseInt(localStorage.getItem('familyPoints') || '0');
+      const newPoints = currentPoints + points;
+      localStorage.setItem('familyPoints', newPoints.toString());
+      
+      // Başarı mesajı
+      window.notifications.show(`🎉 Tebrikler!\n\n${points} puan kazandınız!\nToplam aile puanınız: ${newPoints}`, 'success');
+      
+      // Dashboard'u güncelle
+      updateFamilyPoints();
+    }
+
+    // Aile puanlarını güncelle
+    function updateFamilyPoints() {
+      const points = localStorage.getItem('familyPoints') || '0';
+      // Dashboard'da puanları gösterebileceğiniz bir alan varsa burada güncelleyin
+      console.log('Aile puanları güncellendi:', points);
+    }
+
+    // Çıkış işlevi
+    document.getElementById('logoutBtn').addEventListener('click', function() {
+      localStorage.removeItem('currentUser');
+      window.location.href = 'index.html';
+    });
+
+    // Bildirimler
+    document.getElementById('notificationsBtn').addEventListener('click', function() {
+      window.notifications.show('3 yeni bildiriminiz var!', 'info');
+    });
+  </script>
+</body>
+</html> 

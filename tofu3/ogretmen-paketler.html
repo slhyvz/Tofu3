@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Öğretmen Paketleri - Tofu</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lottie CDN -->
+  <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+</head>
+<body class="bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 min-h-screen">
+  
+  <!-- Navbar - Duolingo Tarzı -->
+  <nav class="w-full bg-white sticky top-0 z-50 shadow-sm">
+    <div class="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
+      <!-- Sol: Logo + Kaplumbağa Maskot -->
+      <a href="index.html" class="flex items-center space-x-3 hover:opacity-80 transition">
+        <div class="relative">
+          <!-- Tofu Logo - JPEG -->
+          <img src="logo/tofutr.jpeg" alt="Tofu Logo" class="w-16 h-16 object-contain rounded-full" style="filter: brightness(1.1) contrast(1.2);">
+        </div>
+        <span class="text-2xl font-bold text-green-600">Tofu</span>
+      </a>
+      
+      <!-- Orta: Menü -->
+      <div class="hidden md:flex items-center space-x-6">
+        <a href="javascript:void(0)" onclick="checkAuthAndNavigate('derslerim.html')" class="text-gray-700 hover:text-green-600 font-medium transition">📚 Dersler</a>
+        <a href="javascript:void(0)" onclick="checkAuthAndNavigate('zeka-oyunlari.html')" class="text-gray-700 hover:text-green-600 font-medium transition">🧠 Zeka Oyunları</a>
+        <a href="javascript:void(0)" onclick="checkAuthAndNavigate('animasyonlar.html')" class="text-gray-700 hover:text-green-600 font-medium transition">🎬 Animasyonlar</a>
+        <a href="javascript:void(0)" onclick="checkAuthAndNavigate('ogrenciler.html')" class="text-gray-700 hover:text-green-600 font-medium transition">👨‍🎓 Öğrenciler</a>
+        <a href="javascript:void(0)" onclick="checkAuthAndNavigate('ogretmenler.html')" class="text-gray-700 hover:text-green-600 font-medium transition">👨‍🏫 Öğretmenler</a>
+        <a href="#premium-packages" class="text-yellow-600 hover:text-yellow-700 font-bold transition">⭐ Premium</a>
+      </div>
+      
+      <!-- Sağ: Butonlar -->
+      <div class="flex items-center" id="authButtons">
+        <div class="relative group">
+          <button class="text-green-600 font-semibold hover:text-green-700 transition flex items-center">
+            Giriş Yap
+            <span class="ml-1">▼</span>
+          </button>
+          <div class="absolute right-0 mt-2 w-48 bg-white rounded-xl shadow-xl border border-gray-200 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+            <div class="py-2">
+              <a href="ogrenci-giris.html" class="block px-4 py-3 text-gray-700 hover:bg-green-50 hover:text-green-600 transition">
+                <span class="mr-2">👨‍🎓</span>
+                Öğrenci Girişi
+              </a>
+              <a href="ogretmen-giris.html" class="block px-4 py-3 text-gray-700 hover:bg-green-50 hover:text-green-600 transition">
+                <span class="mr-2">👨‍🏫</span>
+                Öğretmen Girişi
+              </a>
+              <a href="veli-giris.html" class="block px-4 py-3 text-gray-700 hover:bg-green-50 hover:text-green-600 transition">
+                <span class="mr-2">👨‍👩‍👧‍👦</span>
+                Veli Girişi
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Giriş yapılmışsa gösterilecek butonlar -->
+      <div class="flex items-center space-x-4 hidden" id="userButtons">
+        <div class="flex items-center space-x-2">
+          <span id="userType" class="text-sm text-gray-500"></span>
+          <a id="dashboardLink" href="#" class="text-green-600 font-semibold hover:text-green-700 transition">Panelim</a>
+        </div>
+        <button id="logoutBtn" class="bg-red-500 text-white font-bold px-4 py-2 rounded-full hover:bg-red-600 transition">Çıkış</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="py-20 bg-gradient-to-br from-blue-500 to-indigo-600 text-white">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+      <h1 class="text-4xl md:text-6xl font-bold mb-6">Öğretmen Paketleri</h1>
+      <p class="text-xl md:text-2xl mb-8 text-blue-100">
+        Sınıfınızı yönetin ve öğrencilerinizin gelişimini takip edin!
+      </p>
+      <div class="inline-flex items-center bg-yellow-400 text-yellow-900 px-6 py-3 rounded-full text-lg font-bold shadow-lg">
+        <span class="mr-3">⭐</span>
+        %30 İndirim - Sınırlı Süre!
+      </div>
+    </div>
+  </section>
+
+  <!-- Paketler -->
+  <section class="py-20 bg-white">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- Temel Öğretmen Paketi -->
+        <div class="bg-white border-2 border-gray-200 rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:scale-105">
+          <div class="text-center mb-8">
+            <div class="w-20 h-20 bg-blue-500 rounded-full flex items-center justify-center text-3xl mx-auto mb-4">
+              👨‍🏫
+            </div>
+            <h3 class="text-2xl font-bold text-gray-900 mb-2">Temel Öğretmen</h3>
+            <div class="text-4xl font-bold text-blue-600 mb-2">
+              ₺0
+            </div>
+            <p class="text-gray-500">Süresiz erişim</p>
+          </div>
+          
+          <ul class="space-y-4 mb-8">
+            <li class="flex items-center">
+              <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center mr-3">
+                <span class="text-white text-sm">✓</span>
+              </div>
+              <span class="text-gray-700">Temel sınıf yönetimi</span>
+            </li>
+            <li class="flex items-center">
+              <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center mr-3">
+                <span class="text-white text-sm">✓</span>
+              </div>
+              <span class="text-gray-700">Maksimum 10 öğrenci</span>
+            </li>
+            <li class="flex items-center">
+              <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center mr-3">
+                <span class="text-white text-sm">✓</span>
+              </div>
+              <span class="text-gray-700">Temel raporlar</span>
+            </li>
+            <li class="flex items-center">
+              <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center mr-3">
+                <span class="text-white text-sm">✓</span>
+              </div>
+              <span class="text-gray-700">E-posta desteği</span>
+            </li>
+          </ul>
+          
+          <button class="w-full bg-blue-500 text-white font-bold py-4 rounded-full hover:bg-blue-600 transition shadow-lg transform hover:scale-105" onclick="selectPackage('basic')">
+            Ücretsiz Başla
+          </button>
+        </div>
+
+        <!-- Premium Öğretmen Paketi -->
+        <div class="bg-gradient-to-br from-blue-500 to-indigo-600 text-white rounded-3xl p-8 shadow-2xl transform scale-105 relative">
+          <div class="absolute -top-4 left-1/2 transform -translate-x-1/2">
+            <div class="bg-yellow-400 text-yellow-900 px-6 py-2 rounded-full text-sm font-bold">
+              EN POPÜLER
+            </div>
+          </div>
+          
+          <div class="text-center mb-8">
+            <div class="w-20 h-20 bg-white bg-opacity-20 rounded-full flex items-center justify-center text-3xl mx-auto mb-4">
+              ⭐
+            </div>
+            <h3 class="text-2xl font-bold mb-2">Premium Öğretmen</h3>
+            <div class="text-4xl font-bold mb-2">
+              ₺49.99
+            </div>
+            <div class="text-white text-opacity-70 line-through">₺69.99</div>
+            <p class="text-white text-opacity-90 mt-2">Aylık</p>
+          </div>
+          
+          <ul class="space-y-4 mb-8">
+            <li class="flex items-center">
+              <div class="w-6 h-6 bg-white bg-opacity-20 rounded-full flex items-center justify-center mr-3">
+                <span class="text-white text-sm">✓</span>
+              </div>
+              <span class="text-white">Tüm temel özellikler</span>
+            </li>
+            <li class="flex items-center">
+              <div class="w-6 h-6 bg-white bg-opacity-20 rounded-full flex items-center justify-center mr-3">
+                <span class="text-white text-sm">✓</span>
+              </div>
+              <span class="text-white">Sınırsız öğrenci</span>
+            </li>
+            <li class="flex items-center">
+              <div class="w-6 h-6 bg-white bg-opacity-20 rounded-full flex items-center justify-center mr-3">
+                <span class="text-white text-sm">✓</span>
+              </div>
+              <span class="text-white">Detaylı analitik</span>
+            </li>
+            <li class="flex items-center">
+              <div class="w-6 h-6 bg-white bg-opacity-20 rounded-full flex items-center justify-center mr-3">
+                <span class="text-white text-sm">✓</span>
+              </div>
+              <span class="text-white">Özel ders oluşturma</span>
+            </li>
+            <li class="flex items-center">
+              <div class="w-6 h-6 bg-white bg-opacity-20 rounded-full flex items-center justify-center mr-3">
+                <span class="text-white text-sm">✓</span>
+              </div>
+              <span class="text-white">Veli iletişim sistemi</span>
+            </li>
+            <li class="flex items-center">
+              <div class="w-6 h-6 bg-white bg-opacity-20 rounded-full flex items-center justify-center mr-3">
+                <span class="text-white text-sm">✓</span>
+              </div>
+              <span class="text-white">Öncelikli destek</span>
+            </li>
+          </ul>
+          
+          <button class="w-full bg-white text-blue-600 font-bold py-4 rounded-full hover:bg-gray-100 transition shadow-lg transform hover:scale-105" onclick="selectPackage('premium')">
+            Premium Seç
+          </button>
+        </div>
+
+        <!-- Okul Paketi -->
+        <div class="bg-white border-2 border-gray-200 rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:scale-105">
+          <div class="text-center mb-8">
+            <div class="w-20 h-20 bg-indigo-500 rounded-full flex items-center justify-center text-3xl mx-auto mb-4">
+              🏫
+            </div>
+            <h3 class="text-2xl font-bold text-gray-900 mb-2">Okul Paketi</h3>
+            <div class="text-4xl font-bold text-indigo-600 mb-2">
+              ₺199.99
+            </div>
+            <div class="text-gray-500 line-through">₺299.99</div>
+            <p class="text-gray-600 mt-2">Aylık - Tüm okul</p>
+          </div>
+          
+          <ul class="space-y-4 mb-8">
+            <li class="flex items-center">
+              <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center mr-3">
+                <span class="text-white text-sm">✓</span>
+              </div>
+              <span class="text-gray-700">Tüm premium özellikler</span>
+            </li>
+            <li class="flex items-center">
+              <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center mr-3">
+                <span class="text-white text-sm">✓</span>
+              </div>
+              <span class="text-gray-700">Sınırsız öğretmen</span>
+            </li>
+            <li class="flex items-center">
+              <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center mr-3">
+                <span class="text-white text-sm">✓</span>
+              </div>
+              <span class="text-gray-700">Okul yönetim paneli</span>
+            </li>
+            <li class="flex items-center">
+              <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center mr-3">
+                <span class="text-white text-sm">✓</span>
+              </div>
+              <span class="text-gray-700">API entegrasyonu</span>
+            </li>
+            <li class="flex items-center">
+              <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center mr-3">
+                <span class="text-white text-sm">✓</span>
+              </div>
+              <span class="text-gray-700">7/24 destek</span>
+            </li>
+          </ul>
+          
+          <button class="w-full bg-indigo-500 text-white font-bold py-4 rounded-full hover:bg-indigo-600 transition shadow-lg transform hover:scale-105" onclick="selectPackage('school')">
+            Okul Paketi Seç
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Özellikler -->
+  <section class="py-20 bg-gradient-to-br from-blue-50 to-indigo-50">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-3xl font-bold text-gray-900 mb-12 text-center">Öğretmen Özellikleri</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="bg-white rounded-2xl p-6 text-center shadow-lg">
+          <div class="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center text-2xl mx-auto mb-4">
+            👥
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-2">Sınıf Yönetimi</h3>
+          <p class="text-gray-600">Öğrencilerinizi kolayca yönetin ve organize edin</p>
+        </div>
+        
+        <div class="bg-white rounded-2xl p-6 text-center shadow-lg">
+          <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center text-2xl mx-auto mb-4">
+            📊
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-2">İlerleme Takibi</h3>
+          <p class="text-gray-600">Detaylı raporlar ve analitiklerle öğrenci gelişimini takip edin</p>
+        </div>
+        
+        <div class="bg-white rounded-2xl p-6 text-center shadow-lg">
+          <div class="w-16 h-16 bg-purple-500 rounded-full flex items-center justify-center text-2xl mx-auto mb-4">
+            📝
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-2">Özel Dersler</h3>
+          <p class="text-gray-600">Kendi derslerinizi oluşturun ve paylaşın</p>
+        </div>
+        
+        <div class="bg-white rounded-2xl p-6 text-center shadow-lg">
+          <div class="w-16 h-16 bg-yellow-500 rounded-full flex items-center justify-center text-2xl mx-auto mb-4">
+            💬
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-2">Veli İletişimi</h3>
+          <p class="text-gray-600">Velilerle doğrudan iletişim kurun</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- İstatistikler -->
+  <section class="py-20 bg-white">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-3xl font-bold text-gray-900 mb-12 text-center">Öğretmen İstatistikleri</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div class="text-center">
+          <div class="text-4xl font-bold text-blue-600 mb-2">10K+</div>
+          <div class="text-gray-600">Aktif Öğretmen</div>
+        </div>
+        
+        <div class="text-center">
+          <div class="text-4xl font-bold text-green-600 mb-2">500K+</div>
+          <div class="text-gray-600">Öğrenci</div>
+        </div>
+        
+        <div class="text-center">
+          <div class="text-4xl font-bold text-purple-600 mb-2">95%</div>
+          <div class="text-gray-600">Memnuniyet</div>
+        </div>
+        
+        <div class="text-center">
+          <div class="text-4xl font-bold text-yellow-600 mb-2">24/7</div>
+          <div class="text-gray-600">Destek</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SSS -->
+  <section class="py-20 bg-gray-50">
+    <div class="max-w-4xl mx-auto px-6">
+      <h2 class="text-3xl font-bold text-gray-900 mb-12 text-center">Sık Sorulan Sorular</h2>
+      
+      <div class="space-y-6">
+        <div class="bg-white rounded-2xl p-6 shadow-lg">
+          <h3 class="text-xl font-bold text-gray-900 mb-2">Paketimi nasıl iptal edebilirim?</h3>
+          <p class="text-gray-600">
+            Hesap ayarlarından istediğiniz zaman iptal edebilirsiniz. 
+            İptal sonrası dönem sonuna kadar erişiminiz devam eder.
+          </p>
+        </div>
+        
+        <div class="bg-white rounded-2xl p-6 shadow-lg">
+          <h3 class="text-xl font-bold text-gray-900 mb-2">Kaç öğrenci ekleyebilirim?</h3>
+          <p class="text-gray-600">
+            Temel pakette maksimum 10 öğrenci, Premium pakette sınırsız öğrenci ekleyebilirsiniz.
+          </p>
+        </div>
+        
+        <div class="bg-white rounded-2xl p-6 shadow-lg">
+          <h3 class="text-xl font-bold text-gray-900 mb-2">Özel ders oluşturabilir miyim?</h3>
+          <p class="text-gray-600">
+            Premium paket ile kendi derslerinizi oluşturabilir ve öğrencilerinizle paylaşabilirsiniz.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- API Service -->
+  <script src="static/js/api.js"></script>
+
+  <script>
+    // Giriş durumu kontrolü
+    document.addEventListener('DOMContentLoaded', function() {
+      updateAuthStatus();
+    });
+
+    // Kullanıcı durumunu güncelle
+    function updateAuthStatus() {
+      const currentUser = api.getCurrentUser();
+      const authButtons = document.getElementById('authButtons');
+      const userButtons = document.getElementById('userButtons');
+      const userType = document.getElementById('userType');
+      
+      if (currentUser && api.isAuthenticated()) {
+        // Kullanıcı giriş yapmış
+        authButtons.classList.add('hidden');
+        userButtons.classList.remove('hidden');
+        
+        // Kullanıcı tipini göster ve dashboard linkini ayarla
+        const typeLabels = {
+          'student': '👨‍🎓 Öğrenci',
+          'teacher': '👨‍🏫 Öğretmen',
+          'parent': '👨‍👩‍👧‍👦 Veli'
+        };
+        userType.textContent = typeLabels[currentUser.user_type] || 'Kullanıcı';
+        
+        // Dashboard linkini kullanıcı tipine göre ayarla
+        const dashboardLink = document.getElementById('dashboardLink');
+        const dashboardUrls = {
+          'student': 'ogrenci-dashboard.html',
+          'teacher': 'ogretmen-dashboard.html',
+          'parent': 'veli-dashboard.html'
+        };
+        const dashboardTexts = {
+          'student': 'Panelim',
+          'teacher': 'Öğretmen Panelim',
+          'parent': 'Veli Panelim'
+        };
+        const dashboardUrl = dashboardUrls[currentUser.user_type] || 'dashboard.html';
+        const dashboardText = dashboardTexts[currentUser.user_type] || 'Panelim';
+        dashboardLink.href = dashboardUrl;
+        dashboardLink.textContent = dashboardText;
+        
+        // Çıkış yapma işlevi
+        document.getElementById('logoutBtn').addEventListener('click', async function() {
+          try {
+            await api.logout();
+            window.location.reload();
+          } catch (error) {
+            console.error('Çıkış hatası:', error);
+            localStorage.removeItem('currentUser');
+            window.location.reload();
+          }
+        });
+      } else {
+        // Kullanıcı giriş yapmamış
+        authButtons.classList.remove('hidden');
+        userButtons.classList.add('hidden');
+      }
+    }
+    // Paket seçimi
+    function selectPackage(packageType) {
+      const packages = {
+        basic: {
+          name: 'Temel Öğretmen',
+          price: '₺0',
+          features: ['Temel sınıf yönetimi', 'Maksimum 10 öğrenci', 'Temel raporlar']
+        },
+        premium: {
+          name: 'Premium Öğretmen',
+          price: '₺49.99',
+          features: ['Sınırsız öğrenci', 'Detaylı analitik', 'Özel ders oluşturma', 'Veli iletişim sistemi']
+        },
+        school: {
+          name: 'Okul Paketi',
+          price: '₺199.99',
+          features: ['Sınırsız öğretmen', 'Okul yönetim paneli', 'API entegrasyonu', '7/24 destek']
+        }
+      };
+      
+      const selectedPackage = packages[packageType];
+      
+      // Paket bilgilerini localStorage'a kaydet
+      localStorage.setItem('selectedPackage', JSON.stringify(selectedPackage));
+      
+      // Ödeme sayfasına yönlendir
+      if (packageType === 'basic') {
+        window.location.href = 'ogretmen-kayit.html';
+      } else {
+        window.location.href = 'odeme.html';
+      }
+    }
+  </script>
+</body>
+</html> 

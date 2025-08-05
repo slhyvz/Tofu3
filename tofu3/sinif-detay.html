@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3-A Sınıfı - Tofu</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lottie CDN -->
+  <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Notification System -->
+  <link rel="stylesheet" href="static/css/notifications.css">
+  <script src="static/js/notifications.js"></script>
+</head>
+<body class="bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 min-h-screen">
+  
+  <!-- Navbar -->
+  <nav class="w-full bg-white sticky top-0 z-50 shadow-sm">
+    <div class="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
+      <a href="ogretmen-dashboard.html" class="flex items-center space-x-3 hover:opacity-80 transition">
+        <div class="relative">
+          <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center">
+            <span class="text-2xl">🦉</span>
+          </div>
+          <div class="absolute -top-1 -right-1 w-6 h-6 bg-yellow-400 rounded-full flex items-center justify-center text-xs font-bold">
+            4
+          </div>
+        </div>
+        <span class="text-2xl font-bold text-blue-600">Tofu</span>
+      </a>
+      
+      <div class="flex items-center space-x-6">
+        <div class="flex items-center space-x-2">
+          <span id="className" class="bg-blue-500 text-white px-3 py-1 rounded-full text-sm font-bold">3-A Sınıfı</span>
+          <span id="studentCount" class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-bold">12 Öğrenci</span>
+        </div>
+        <div class="flex items-center space-x-4">
+          <button id="notificationsBtn" class="text-gray-600 hover:text-blue-600 transition">
+            🔔
+          </button>
+          <div class="flex items-center space-x-2">
+            <div id="userAvatar" class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold">
+              👨‍🏫
+            </div>
+            <span id="userName" class="text-gray-700 font-medium">Öğretmen</span>
+            <button id="logoutBtn" class="text-red-500 hover:text-red-700 transition">Çıkış</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Ana İçerik -->
+  <div class="max-w-7xl mx-auto px-6 py-8">
+    
+    <!-- Sınıf Başlığı -->
+    <div class="bg-gradient-to-r from-blue-500 to-indigo-600 text-white rounded-3xl p-8 mb-8">
+      <div class="flex items-center justify-between">
+        <div>
+          <h1 class="text-4xl font-bold mb-2">3-A Sınıfı</h1>
+          <p class="text-blue-100 text-lg">Sınıf Yönetimi ve Öğrenci Takibi</p>
+          <div class="flex items-center space-x-6 mt-4">
+            <div class="flex items-center space-x-2">
+              <span class="text-2xl">👥</span>
+              <span class="text-lg">12 Öğrenci</span>
+            </div>
+            <div class="flex items-center space-x-2">
+              <span class="text-2xl">📊</span>
+              <span class="text-lg">%87 Ortalama İlerleme</span>
+            </div>
+            <div class="flex items-center space-x-2">
+              <span class="text-2xl">📅</span>
+              <span class="text-lg">Aktif Sınıf</span>
+            </div>
+          </div>
+        </div>
+        <div class="text-right">
+          <div class="text-2xl font-bold mb-1">Bugünkü Aktiviteler</div>
+          <div class="text-4xl font-bold">8</div>
+          <div class="text-blue-100">Öğrenci Aktif</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hızlı İşlemler -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+      <button class="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105">
+        <div class="text-center">
+          <div class="text-3xl mb-2">📝</div>
+          <div class="font-bold text-gray-900">Yeni Ders</div>
+          <div class="text-sm text-gray-600">Ders oluştur</div>
+        </div>
+      </button>
+      
+      <button class="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105">
+        <div class="text-center">
+          <div class="text-3xl mb-2">📊</div>
+          <div class="font-bold text-gray-900">Rapor</div>
+          <div class="text-sm text-gray-600">Detaylı rapor</div>
+        </div>
+      </button>
+      
+      <button class="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105">
+        <div class="text-center">
+          <div class="text-3xl mb-2">💬</div>
+          <div class="font-bold text-gray-900">Veli Mesajı</div>
+          <div class="text-sm text-gray-600">Toplu mesaj</div>
+        </div>
+      </button>
+      
+      <button class="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105">
+        <div class="text-center">
+          <div class="text-3xl mb-2">📅</div>
+          <div class="font-bold text-gray-900">Sınav</div>
+          <div class="text-sm text-gray-600">Sınav planla</div>
+        </div>
+      </button>
+    </div>
+
+    <!-- Ana Bölümler -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      
+      <!-- Sol: Öğrenci Listesi ve Detaylar -->
+      <div class="lg:col-span-2 space-y-8">
+        
+        <!-- Öğrenci Listesi -->
+        <div class="bg-white rounded-3xl p-8 shadow-lg">
+          <div class="flex items-center justify-between mb-6">
+            <h2 class="text-2xl font-bold text-gray-900">👥 Sınıf Öğrencileri</h2>
+            <div class="flex items-center space-x-2">
+              <input type="text" placeholder="Öğrenci ara..." class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <button class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition">
+                🔍
+              </button>
+            </div>
+          </div>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Öğrenci 1 -->
+            <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-2xl p-6 border-2 border-green-200 hover:border-green-400 transition-all duration-300 cursor-pointer" onclick="selectStudent('ahmet')">
+              <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center space-x-3">
+                  <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center text-white text-xl font-bold">
+                    A
+                  </div>
+                  <div>
+                    <h3 class="text-lg font-bold text-gray-900">Ahmet Yılmaz</h3>
+                    <p class="text-gray-600">Öğrenci No: 101</p>
+                  </div>
+                </div>
+                <span class="bg-green-500 text-white px-2 py-1 rounded-full text-xs">Aktif</span>
+              </div>
+              <div class="space-y-2 mb-4">
+                <div class="flex justify-between text-sm">
+                  <span class="text-gray-600">Seviye:</span>
+                  <span class="font-semibold">5</span>
+                </div>
+                <div class="flex justify-between text-sm">
+                  <span class="text-gray-600">Puan:</span>
+                  <span class="font-semibold text-green-600">1,250</span>
+                </div>
+                <div class="flex justify-between text-sm">
+                  <span class="text-gray-600">İlerleme:</span>
+                  <span class="font-semibold text-green-600">85%</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-2">
+                  <div class="bg-green-500 h-2 rounded-full" style="width: 85%"></div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between text-xs text-gray-600">
+                <span>Son aktivite: 2 saat önce</span>
+                <span>12 görev tamamlandı</span>
+              </div>
+            </div>
+
+            <!-- Öğrenci 2 -->
+            <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-6 border-2 border-blue-200 hover:border-blue-400 transition-all duration-300 cursor-pointer" onclick="selectStudent('elif')">
+              <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center space-x-3">
+                  <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center text-white text-xl font-bold">
+                    E
+                  </div>
+                  <div>
+                    <h3 class="text-lg font-bold text-gray-900">Elif Kaya</h3>
+                    <p class="text-gray-600">Öğrenci No: 102</p>
+                  </div>
+                </div>
+                <span class="bg-blue-500 text-white px-2 py-1 rounded-full text-xs">Aktif</span>
+              </div>
+              <div class="space-y-2 mb-4">
+                <div class="flex justify-between text-sm">
+                  <span class="text-gray-600">Seviye:</span>
+                  <span class="font-semibold">6</span>
+                </div>
+                <div class="flex justify-between text-sm">
+                  <span class="text-gray-600">Puan:</span>
+                  <span class="font-semibold text-blue-600">1,320</span>
+                </div>
+                <div class="flex justify-between text-sm">
+                  <span class="text-gray-600">İlerleme:</span>
+                  <span class="font-semibold text-blue-600">92%</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-2">
+                  <div class="bg-blue-500 h-2 rounded-full" style="width: 92%"></div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between text-xs text-gray-600">
+                <span>Son aktivite: 1 saat önce</span>
+                <span>15 görev tamamlandı</span>
+              </div>
+            </div>
+
+            <!-- Öğrenci 3 -->
+            <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-2xl p-6 border-2 border-purple-200 hover:border-purple-400 transition-all duration-300 cursor-pointer" onclick="selectStudent('mehmet')">
+              <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center space-x-3">
+                  <div class="w-12 h-12 bg-purple-500 rounded-full flex items-center justify-center text-white text-xl font-bold">
+                    M
+                  </div>
+                  <div>
+                    <h3 class="text-lg font-bold text-gray-900">Mehmet Demir</h3>
+                    <p class="text-gray-600">Öğrenci No: 103</p>
+                  </div>
+                </div>
+                <span class="bg-yellow-500 text-white px-2 py-1 rounded-full text-xs">Pasif</span>
+              </div>
+              <div class="space-y-2 mb-4">
+                <div class="flex justify-between text-sm">
+                  <span class="text-gray-600">Seviye:</span>
+                  <span class="font-semibold">4</span>
+                </div>
+                <div class="flex justify-between text-sm">
+                  <span class="text-gray-600">Puan:</span>
+                  <span class="font-semibold text-purple-600">980</span>
+                </div>
+                <div class="flex justify-between text-sm">
+                  <span class="text-gray-600">İlerleme:</span>
+                  <span class="font-semibold text-purple-600">65%</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-2">
+                  <div class="bg-purple-500 h-2 rounded-full" style="width: 65%"></div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between text-xs text-gray-600">
+                <span>Son aktivite: 1 gün önce</span>
+                <span>8 görev tamamlandı</span>
+              </div>
+            </div>
+
+            <!-- Öğrenci 4 -->
+            <div class="bg-gradient-to-br from-yellow-50 to-yellow-100 rounded-2xl p-6 border-2 border-yellow-200 hover:border-yellow-400 transition-all duration-300 cursor-pointer" onclick="selectStudent('ayse')">
+              <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center space-x-3">
+                  <div class="w-12 h-12 bg-yellow-500 rounded-full flex items-center justify-center text-white text-xl font-bold">
+                    A
+                  </div>
+                  <div>
+                    <h3 class="text-lg font-bold text-gray-900">Ayşe Özkan</h3>
+                    <p class="text-gray-600">Öğrenci No: 104</p>
+                  </div>
+                </div>
+                <span class="bg-green-500 text-white px-2 py-1 rounded-full text-xs">Aktif</span>
+              </div>
+              <div class="space-y-2 mb-4">
+                <div class="flex justify-between text-sm">
+                  <span class="text-gray-600">Seviye:</span>
+                  <span class="font-semibold">5</span>
+                </div>
+                <div class="flex justify-between text-sm">
+                  <span class="text-gray-600">Puan:</span>
+                  <span class="font-semibold text-yellow-600">1,180</span>
+                </div>
+                <div class="flex justify-between text-sm">
+                  <span class="text-gray-600">İlerleme:</span>
+                  <span class="font-semibold text-yellow-600">78%</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-2">
+                  <div class="bg-yellow-500 h-2 rounded-full" style="width: 78%"></div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between text-xs text-gray-600">
+                <span>Son aktivite: 3 saat önce</span>
+                <span>11 görev tamamlandı</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sınıf İstatistikleri -->
+        <div class="bg-white rounded-3xl p-8 shadow-lg">
+          <h2 class="text-2xl font-bold text-gray-900 mb-6">📊 Sınıf İstatistikleri</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div>
+              <h3 class="text-lg font-bold text-gray-900 mb-4">Ders Bazlı İlerleme</h3>
+              <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                  <span class="text-gray-700">Matematik</span>
+                  <div class="flex items-center space-x-2">
+                    <div class="w-24 bg-gray-200 rounded-full h-2">
+                      <div class="bg-red-500 h-2 rounded-full" style="width: 85%"></div>
+                    </div>
+                    <span class="text-sm font-semibold">85%</span>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-gray-700">Türkçe</span>
+                  <div class="flex items-center space-x-2">
+                    <div class="w-24 bg-gray-200 rounded-full h-2">
+                      <div class="bg-blue-500 h-2 rounded-full" style="width: 72%"></div>
+                    </div>
+                    <span class="text-sm font-semibold">72%</span>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-gray-700">Fen Bilgisi</span>
+                  <div class="flex items-center space-x-2">
+                    <div class="w-24 bg-gray-200 rounded-full h-2">
+                      <div class="bg-green-500 h-2 rounded-full" style="width: 68%"></div>
+                    </div>
+                    <span class="text-sm font-semibold">68%</span>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-gray-700">Sosyal Bilgiler</span>
+                  <div class="flex items-center space-x-2">
+                    <div class="w-24 bg-gray-200 rounded-full h-2">
+                      <div class="bg-purple-500 h-2 rounded-full" style="width: 75%"></div>
+                    </div>
+                    <span class="text-sm font-semibold">75%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div>
+              <h3 class="text-lg font-bold text-gray-900 mb-4">Genel İstatistikler</h3>
+              <div class="space-y-4">
+                <div class="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                  <span class="text-gray-700">Aktif Öğrenci</span>
+                  <span class="font-bold text-green-600">10/12</span>
+                </div>
+                <div class="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                  <span class="text-gray-700">Ortalama Puan</span>
+                  <span class="font-bold text-blue-600">1,157</span>
+                </div>
+                <div class="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                  <span class="text-gray-700">Tamamlanan Görev</span>
+                  <span class="font-bold text-purple-600">156</span>
+                </div>
+                <div class="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                  <span class="text-gray-700">Kazanılan Rozet</span>
+                  <span class="font-bold text-yellow-600">89</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sınıf İlerleme Grafiği -->
+        <div class="bg-white rounded-3xl p-8 shadow-lg">
+          <h2 class="text-2xl font-bold text-gray-900 mb-6">📈 Haftalık Sınıf İlerlemesi</h2>
+          <canvas id="classProgressChart" width="400" height="200"></canvas>
+        </div>
+      </div>
+
+      <!-- Sağ: Hızlı İşlemler ve Detaylar -->
+      <div class="space-y-8">
+        
+        <!-- Seçili Öğrenci Detayı -->
+        <div class="bg-white rounded-3xl p-6 shadow-lg" id="selectedStudentDetail">
+          <h2 class="text-xl font-bold text-gray-900 mb-4">👤 Seçili Öğrenci</h2>
+          <div class="text-center text-gray-500 py-8">
+            <div class="text-4xl mb-2">👆</div>
+            <p>Detayları görmek için bir öğrenci seçin</p>
+          </div>
+        </div>
+
+        <!-- Son Aktiviteler -->
+        <div class="bg-white rounded-3xl p-6 shadow-lg">
+          <h2 class="text-xl font-bold text-gray-900 mb-4">🕒 Son Aktiviteler</h2>
+          <div class="space-y-3">
+            <div class="flex items-start space-x-3 p-3 bg-green-50 rounded-xl">
+              <div class="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center text-white text-sm">
+                ✅
+              </div>
+              <div>
+                <div class="font-semibold text-gray-900">Ahmet matematik görevini tamamladı</div>
+                <div class="text-sm text-gray-600">2 saat önce</div>
+              </div>
+            </div>
+            
+            <div class="flex items-start space-x-3 p-3 bg-blue-50 rounded-xl">
+              <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center text-white text-sm">
+                🏆
+              </div>
+              <div>
+                <div class="font-semibold text-gray-900">Elif yeni rozet kazandı</div>
+                <div class="text-sm text-gray-600">3 saat önce</div>
+              </div>
+            </div>
+            
+            <div class="flex items-start space-x-3 p-3 bg-purple-50 rounded-xl">
+              <div class="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center text-white text-sm">
+                📝
+              </div>
+              <div>
+                <div class="font-semibold text-gray-900">Yeni ders oluşturuldu</div>
+                <div class="text-sm text-gray-600">1 gün önce</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Veli İletişimi -->
+        <div class="bg-gradient-to-br from-purple-500 to-pink-500 text-white rounded-3xl p-6">
+          <h2 class="text-xl font-bold mb-4">👨‍👩‍👧‍👦 Veli İletişimi</h2>
+          <div class="space-y-3">
+            <div class="bg-white bg-opacity-20 rounded-xl p-3">
+              <div class="font-semibold">Bağlı Veliler</div>
+              <div class="text-2xl font-bold">10</div>
+            </div>
+            <div class="bg-white bg-opacity-20 rounded-xl p-3">
+              <div class="font-semibold">Bekleyen Mesaj</div>
+              <div class="text-2xl font-bold">2</div>
+            </div>
+            <button class="w-full bg-white text-purple-600 font-bold py-2 rounded-xl hover:bg-gray-100 transition">
+              Toplu Mesaj Gönder
+            </button>
+          </div>
+        </div>
+
+        <!-- Hızlı İşlemler -->
+        <div class="bg-white rounded-3xl p-6 shadow-lg">
+          <h2 class="text-xl font-bold text-gray-900 mb-4">⚡ Hızlı İşlemler</h2>
+          <div class="space-y-3">
+            <button class="w-full bg-blue-500 text-white p-3 rounded-xl font-bold hover:bg-blue-600 transition flex items-center justify-center">
+              <span class="mr-2">📝</span>
+              Yeni Ders Oluştur
+            </button>
+            <button class="w-full bg-green-500 text-white p-3 rounded-xl font-bold hover:bg-green-600 transition flex items-center justify-center">
+              <span class="mr-2">📊</span>
+              Detaylı Rapor
+            </button>
+            <button class="w-full bg-purple-500 text-white p-3 rounded-xl font-bold hover:bg-purple-600 transition flex items-center justify-center">
+              <span class="mr-2">💬</span>
+              Veli Toplantısı
+            </button>
+            <button class="w-full bg-yellow-500 text-white p-3 rounded-xl font-bold hover:bg-yellow-600 transition flex items-center justify-center">
+              <span class="mr-2">📅</span>
+              Sınav Planla
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Kullanıcı bilgilerini yükle
+    document.addEventListener('DOMContentLoaded', function() {
+      const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+      
+      if (!currentUser || currentUser.type !== 'teacher') {
+        window.location.href = 'ogretmen-giris.html';
+        return;
+      }
+      
+      // Kullanıcı bilgilerini güncelle
+      document.getElementById('userName').textContent = currentUser.name;
+      document.getElementById('userAvatar').textContent = currentUser.avatar;
+    });
+
+    // Öğrenci seçimi
+    function selectStudent(studentId) {
+      const studentData = {
+        ahmet: {
+          name: 'Ahmet Yılmaz',
+          avatar: 'A',
+          level: 5,
+          points: 1250,
+          progress: 85,
+          status: 'Aktif',
+          lastActivity: '2 saat önce',
+          completedTasks: 12,
+          subjects: {
+            matematik: 90,
+            turkce: 85,
+            fen: 80,
+            sosyal: 75
+          }
+        },
+        elif: {
+          name: 'Elif Kaya',
+          avatar: 'E',
+          level: 6,
+          points: 1320,
+          progress: 92,
+          status: 'Aktif',
+          lastActivity: '1 saat önce',
+          completedTasks: 15,
+          subjects: {
+            matematik: 95,
+            turkce: 88,
+            fen: 85,
+            sosyal: 80
+          }
+        },
+        mehmet: {
+          name: 'Mehmet Demir',
+          avatar: 'M',
+          level: 4,
+          points: 980,
+          progress: 65,
+          status: 'Pasif',
+          lastActivity: '1 gün önce',
+          completedTasks: 8,
+          subjects: {
+            matematik: 70,
+            turkce: 65,
+            fen: 60,
+            sosyal: 55
+          }
+        },
+        ayse: {
+          name: 'Ayşe Özkan',
+          avatar: 'A',
+          level: 5,
+          points: 1180,
+          progress: 78,
+          status: 'Aktif',
+          lastActivity: '3 saat önce',
+          completedTasks: 11,
+          subjects: {
+            matematik: 80,
+            turkce: 75,
+            fen: 70,
+            sosyal: 65
+          }
+        }
+      };
+
+      const student = studentData[studentId];
+      if (!student) return;
+
+      // Seçili öğrenci detayını güncelle
+      const detailDiv = document.getElementById('selectedStudentDetail');
+      detailDiv.innerHTML = `
+        <h2 class="text-xl font-bold text-gray-900 mb-4">👤 ${student.name}</h2>
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-gray-600">Seviye:</span>
+            <span class="font-bold">${student.level}</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-gray-600">Puan:</span>
+            <span class="font-bold text-green-600">${student.points}</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-gray-600">İlerleme:</span>
+            <span class="font-bold text-blue-600">${student.progress}%</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-gray-600">Durum:</span>
+            <span class="font-bold ${student.status === 'Aktif' ? 'text-green-600' : 'text-yellow-600'}">${student.status}</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-gray-600">Son Aktivite:</span>
+            <span class="font-bold">${student.lastActivity}</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-gray-600">Tamamlanan Görev:</span>
+            <span class="font-bold">${student.completedTasks}</span>
+          </div>
+          <div class="w-full bg-gray-200 rounded-full h-2">
+            <div class="bg-blue-500 h-2 rounded-full" style="width: ${student.progress}%"></div>
+          </div>
+        </div>
+        <div class="mt-4 space-y-2">
+          <h3 class="font-semibold text-gray-900">Ders Bazlı İlerleme:</h3>
+          <div class="space-y-1">
+            <div class="flex justify-between text-sm">
+              <span>Matematik</span>
+              <span class="font-semibold">${student.subjects.matematik}%</span>
+            </div>
+            <div class="flex justify-between text-sm">
+              <span>Türkçe</span>
+              <span class="font-semibold">${student.subjects.turkce}%</span>
+            </div>
+            <div class="flex justify-between text-sm">
+              <span>Fen Bilgisi</span>
+              <span class="font-semibold">${student.subjects.fen}%</span>
+            </div>
+            <div class="flex justify-between text-sm">
+              <span>Sosyal Bilgiler</span>
+              <span class="font-semibold">${student.subjects.sosyal}%</span>
+            </div>
+          </div>
+        </div>
+        <button class="w-full bg-blue-500 text-white py-2 rounded-xl font-bold hover:bg-blue-600 transition mt-4">
+          Detaylı Rapor
+        </button>
+      `;
+    }
+
+    // Sınıf ilerleme grafiği
+    const ctx = document.getElementById('classProgressChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'],
+        datasets: [{
+          label: 'Ortalama Puan',
+          data: [1100, 1150, 1200, 1180, 1250, 1220, 1280],
+          borderColor: 'rgb(59, 130, 246)',
+          backgroundColor: 'rgba(59, 130, 246, 0.1)',
+          tension: 0.4,
+          fill: true
+        }, {
+          label: 'Aktif Öğrenci',
+          data: [8, 10, 9, 11, 12, 10, 11],
+          borderColor: 'rgb(34, 197, 94)',
+          backgroundColor: 'rgba(34, 197, 94, 0.1)',
+          tension: 0.4,
+          fill: false,
+          yAxisID: 'y1'
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: {
+            display: true,
+            position: 'top'
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            max: 1500,
+            title: {
+              display: true,
+              text: 'Ortalama Puan'
+            }
+          },
+          y1: {
+            beginAtZero: true,
+            max: 15,
+            position: 'right',
+            title: {
+              display: true,
+              text: 'Aktif Öğrenci'
+            },
+            grid: {
+              drawOnChartArea: false
+            }
+          }
+        }
+      }
+    });
+
+    // Çıkış işlevi
+    document.getElementById('logoutBtn').addEventListener('click', function() {
+      localStorage.removeItem('currentUser');
+      window.location.href = 'index.html';
+    });
+
+    // Bildirimler
+    document.getElementById('notificationsBtn').addEventListener('click', function() {
+      window.notifications.show('2 yeni bildiriminiz var!', 'info');
+    });
+  </script>
+</body>
+</html> 

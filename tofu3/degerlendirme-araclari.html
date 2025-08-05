@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Değerlendirme Araçları - Tofu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Notification System -->
+  <link rel="stylesheet" href="static/css/notifications.css">
+  <script src="static/js/notifications.js"></script>
+</head>
+<body class="bg-gray-50">
+  <!-- Navbar -->
+  <nav class="w-full border-b bg-white sticky top-0 z-10">
+    <div class="max-w-7xl mx-auto flex items-center justify-between px-6 py-3">
+      <a href="index.html" class="flex items-center space-x-2 hover:opacity-80 transition">
+        <span class="inline-block w-10 h-10 align-middle">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="32" cy="40" rx="20" ry="18" fill="#F9D29D"/>
+            <ellipse cx="22" cy="28" rx="8" ry="10" fill="#8D5524"/>
+            <ellipse cx="42" cy="28" rx="8" ry="10" fill="#8D5524"/>
+            <ellipse cx="22" cy="30" rx="4" ry="5" fill="#fff"/>
+            <ellipse cx="42" cy="30" rx="4" ry="5" fill="#fff"/>
+            <circle cx="22" cy="31" r="2" fill="#222"/>
+            <circle cx="42" cy="31" r="2" fill="#222"/>
+            <ellipse cx="32" cy="44" rx="4" ry="2" fill="#E17B2C"/>
+            <polygon points="32,36 36,40 28,40" fill="#E17B2C"/>
+            <ellipse cx="16" cy="18" rx="6" ry="3" fill="#F9D29D"/>
+            <ellipse cx="48" cy="18" rx="6" ry="3" fill="#F9D29D"/>
+          </svg>
+        </span>
+        <span class="text-xl font-bold text-green-800">Tofu</span>
+      </a>
+      <div class="flex items-center space-x-8" id="authButtons">
+        <a href="ogretmen-giris.html" class="text-green-700 font-medium hover:underline">Giriş yapın</a>
+        <a href="uye-ol.html" class="bg-green-600 text-white font-semibold px-4 py-2 rounded hover:bg-green-700 transition">Üye olun</a>
+      </div>
+      <div class="flex items-center space-x-8 hidden" id="userButtons">
+        <a href="derslerim.html" class="text-green-700 font-medium hover:underline">Derslerim</a>
+        <a href="profil.html" class="text-green-700 font-medium hover:underline">Profilim</a>
+        <button id="logoutBtn" class="bg-red-600 text-white font-semibold px-4 py-2 rounded hover:bg-red-700 transition">Çıkış Yap</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="bg-gradient-to-br from-purple-50 to-indigo-50 py-16">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+      <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6">📊 Değerlendirme Araçları</h1>
+      <p class="text-gray-700 mb-8 text-lg md:text-xl max-w-3xl mx-auto">Öğrenci gelişimini takip etmek ve performansı analiz etmek için güçlü araçlar!</p>
+      <div class="flex flex-col md:flex-row gap-4 justify-center">
+        <a href="#araclar" class="bg-purple-600 text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-purple-700 transition shadow-lg">Araçları Keşfet</a>
+        <a href="ogretmenler.html" class="border-2 border-purple-600 text-purple-600 px-8 py-4 rounded-lg font-semibold text-lg hover:bg-purple-600 hover:text-white transition">Öğretmenler Sayfası</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Araçlar -->
+  <section id="araclar" class="max-w-6xl mx-auto px-6 py-16">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      
+      <!-- Quiz Oluşturucu -->
+      <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition">
+        <div class="text-center mb-6">
+          <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-gray-800 mb-2">Quiz Oluşturucu</h3>
+          <p class="text-gray-600 text-sm">Kendi quizlerinizi oluşturun</p>
+        </div>
+        
+        <div class="space-y-3 mb-6">
+          <div class="flex items-center text-sm text-gray-600">
+            <span class="w-2 h-2 bg-blue-500 rounded-full mr-3"></span>
+            Çoktan seçmeli sorular
+          </div>
+          <div class="flex items-center text-sm text-gray-600">
+            <span class="w-2 h-2 bg-blue-500 rounded-full mr-3"></span>
+            Doğru/yanlış soruları
+          </div>
+          <div class="flex items-center text-sm text-gray-600">
+            <span class="w-2 h-2 bg-blue-500 rounded-full mr-3"></span>
+            Otomatik puanlama
+          </div>
+        </div>
+        
+        <button id="quizOlusturBtn" class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition font-semibold">Quiz Oluştur</button>
+      </div>
+
+      <!-- İlerleme Takibi -->
+      <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition">
+        <div class="text-center mb-6">
+          <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-gray-800 mb-2">İlerleme Takibi</h3>
+          <p class="text-gray-600 text-sm">Öğrenci gelişimini izleyin</p>
+        </div>
+        
+        <div class="space-y-3 mb-6">
+          <div class="flex items-center text-sm text-gray-600">
+            <span class="w-2 h-2 bg-green-500 rounded-full mr-3"></span>
+            Konu bazlı ilerleme
+          </div>
+          <div class="flex items-center text-sm text-gray-600">
+            <span class="w-2 h-2 bg-green-500 rounded-full mr-3"></span>
+            Başarı grafikleri
+          </div>
+          <div class="flex items-center text-sm text-gray-600">
+            <span class="w-2 h-2 bg-green-500 rounded-full mr-3"></span>
+            Karşılaştırmalı raporlar
+          </div>
+        </div>
+        
+        <button id="ilerlemeTakipBtn" class="w-full bg-green-600 text-white py-3 rounded-lg hover:bg-green-700 transition font-semibold">Takip Et</button>
+      </div>
+
+      <!-- Performans Analizi -->
+      <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition">
+        <div class="text-center mb-6">
+          <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-gray-800 mb-2">Performans Analizi</h3>
+          <p class="text-gray-600 text-sm">Detaylı performans raporları</p>
+        </div>
+        
+        <div class="space-y-3 mb-6">
+          <div class="flex items-center text-sm text-gray-600">
+            <span class="w-2 h-2 bg-purple-500 rounded-full mr-3"></span>
+            Sınıf karşılaştırması
+          </div>
+          <div class="flex items-center text-sm text-gray-600">
+            <span class="w-2 h-2 bg-purple-500 rounded-full mr-3"></span>
+            Güçlü/zayıf yönler
+          </div>
+          <div class="flex items-center text-sm text-gray-600">
+            <span class="w-2 h-2 bg-purple-500 rounded-full mr-3"></span>
+            PDF rapor indirme
+          </div>
+        </div>
+        
+        <button id="performansAnalizBtn" class="w-full bg-purple-600 text-white py-3 rounded-lg hover:bg-purple-700 transition font-semibold">Analiz Et</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Demo Grafikler -->
+  <section class="bg-white py-16">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-3xl font-bold text-gray-900 mb-12 text-center">📈 Demo Grafikler</h2>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        
+        <div class="bg-gray-50 rounded-xl p-6">
+          <h3 class="text-lg font-bold text-gray-800 mb-4">Sınıf Başarı Grafiği</h3>
+          <canvas id="classPerformanceChart" width="400" height="200"></canvas>
+        </div>
+
+        <div class="bg-gray-50 rounded-xl p-6">
+          <h3 class="text-lg font-bold text-gray-800 mb-4">Konu Bazlı İlerleme</h3>
+          <canvas id="topicProgressChart" width="400" height="200"></canvas>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Quiz Modal -->
+  <div id="quizModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+    <div class="flex items-center justify-center min-h-screen p-4">
+      <div class="bg-white rounded-xl shadow-2xl max-w-2xl w-full">
+        <div class="p-6">
+          <div class="flex justify-between items-center mb-6">
+            <h3 class="text-2xl font-bold text-gray-800">Yeni Quiz Oluştur</h3>
+            <button id="closeQuizModal" class="text-gray-500 hover:text-gray-700">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+              </svg>
+            </button>
+          </div>
+          
+          <form id="quizForm" class="space-y-6">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Quiz Başlığı</label>
+              <input type="text" id="quizTitle" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Örn: Matematik Quiz 1">
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Ders</label>
+              <select id="quizSubject" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                <option value="">Ders seçin</option>
+                <option value="matematik">Matematik</option>
+                <option value="turkce">Türkçe</option>
+                <option value="fen">Fen Bilimleri</option>
+                <option value="sosyal">Sosyal Bilgiler</option>
+              </select>
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Sınıf Seviyesi</label>
+              <select id="quizGrade" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                <option value="">Sınıf seçin</option>
+                <option value="1">1. Sınıf</option>
+                <option value="2">2. Sınıf</option>
+                <option value="3">3. Sınıf</option>
+                <option value="4">4. Sınıf</option>
+              </select>
+            </div>
+            
+            <div class="flex gap-4">
+              <button type="submit" class="flex-1 bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition font-semibold">Quiz Oluştur</button>
+              <button type="button" id="cancelQuiz" class="flex-1 bg-gray-300 text-gray-700 py-2 rounded-lg hover:bg-gray-400 transition font-semibold">İptal</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const currentUser = localStorage.getItem('currentUser');
+      const authButtons = document.getElementById('authButtons');
+      const userButtons = document.getElementById('userButtons');
+      
+      if (currentUser) {
+        authButtons.classList.add('hidden');
+        userButtons.classList.remove('hidden');
+      } else {
+        authButtons.classList.remove('hidden');
+        userButtons.classList.add('hidden');
+      }
+
+      // Quiz Modal
+      const quizModal = document.getElementById('quizModal');
+      const quizOlusturBtn = document.getElementById('quizOlusturBtn');
+      const closeQuizModal = document.getElementById('closeQuizModal');
+      const cancelQuiz = document.getElementById('cancelQuiz');
+      const quizForm = document.getElementById('quizForm');
+
+      quizOlusturBtn.addEventListener('click', function() {
+        quizModal.classList.remove('hidden');
+      });
+
+      closeQuizModal.addEventListener('click', function() {
+        quizModal.classList.add('hidden');
+      });
+
+      cancelQuiz.addEventListener('click', function() {
+        quizModal.classList.add('hidden');
+      });
+
+      quizForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const title = document.getElementById('quizTitle').value;
+        const subject = document.getElementById('quizSubject').value;
+        const grade = document.getElementById('quizGrade').value;
+        
+        if (title && subject && grade) {
+          window.notifications.show(`✅ Quiz başarıyla oluşturuldu!\n\nBaşlık: ${title}\nDers: ${subject}\nSınıf: ${grade}. Sınıf\n\nQuiz öğrencilerinize atanmaya hazır!`, 'success');
+          quizModal.classList.add('hidden');
+          quizForm.reset();
+        } else {
+          window.notifications.show('❌ Lütfen tüm alanları doldurun!', 'error');
+        }
+      });
+
+      // Diğer butonlar
+      document.getElementById('ilerlemeTakipBtn').addEventListener('click', function() {
+        window.notifications.show('📊 İlerleme Takip Paneli açılıyor...\n\nÖğrenci gelişimini detaylı olarak inceleyebilirsiniz.', 'info');
+      });
+
+      document.getElementById('performansAnalizBtn').addEventListener('click', function() {
+        window.notifications.show('📈 Performans Analiz Raporu hazırlanıyor...\n\nDetaylı analiz raporunuz PDF formatında indirilecek.', 'info');
+      });
+
+      // Demo grafikler
+      const classPerformanceCtx = document.getElementById('classPerformanceChart').getContext('2d');
+      new Chart(classPerformanceCtx, {
+        type: 'bar',
+        data: {
+          labels: ['Matematik', 'Türkçe', 'Fen', 'Sosyal'],
+          datasets: [{
+            label: 'Sınıf Ortalaması',
+            data: [85, 78, 92, 88],
+            backgroundColor: ['#3B82F6', '#10B981', '#8B5CF6', '#F59E0B'],
+            borderWidth: 0
+          }]
+        },
+        options: {
+          responsive: true,
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 100
+            }
+          }
+        }
+      });
+
+      const topicProgressCtx = document.getElementById('topicProgressChart').getContext('2d');
+      new Chart(topicProgressCtx, {
+        type: 'doughnut',
+        data: {
+          labels: ['Tamamlandı', 'Devam Ediyor', 'Başlanmadı'],
+          datasets: [{
+            data: [65, 25, 10],
+            backgroundColor: ['#10B981', '#F59E0B', '#EF4444'],
+            borderWidth: 0
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: {
+              position: 'bottom'
+            }
+          }
+        }
+      });
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', function() {
+      localStorage.removeItem('currentUser');
+      window.location.reload();
+    });
+  </script>
+</body>
+</html> 

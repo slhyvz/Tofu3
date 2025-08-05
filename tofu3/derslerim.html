@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Derslerim - Tofu</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Notification System -->
+  <link rel="stylesheet" href="static/css/notifications.css">
+  <script src="static/js/notifications.js" defer></script>
+  <!-- Panda Logo System -->
+  <script src="static/js/panda-logo.js"></script>
+  <!-- API Service -->
+  <script src="static/js/api.js"></script>
+</head>
+<body class="bg-gradient-to-br from-green-50 via-blue-50 to-purple-50 min-h-screen">
+  <!-- Navbar - Duolingo Tarzı -->
+  <nav class="w-full bg-white sticky top-0 z-50 shadow-sm">
+    <div class="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
+      <!-- Sol: Logo + Kaplumbağa Maskot -->
+      <a href="index.html" class="flex items-center space-x-3 hover:opacity-80 transition">
+        <div class="relative">
+          <!-- Tofu Logo - JPEG -->
+          <img src="logo/tofutr.jpeg" alt="Tofu Logo" class="w-16 h-16 object-contain rounded-full" style="filter: brightness(1.1) contrast(1.2);">
+        </div>
+        <span class="text-2xl font-bold text-green-600">Tofu</span>
+      </a>
+      
+      <!-- Orta: Menü -->
+      <div class="hidden md:flex items-center space-x-6">
+        <a href="derslerim.html" class="text-gray-700 hover:text-green-600 font-medium transition">📚 Dersler</a>
+        <a href="zeka-oyunlari.html" class="text-gray-700 hover:text-green-600 font-medium transition">🧠 Zeka Oyunları</a>
+        <a href="animasyonlar.html" class="text-gray-700 hover:text-green-600 font-medium transition">🎬 Animasyonlar</a>
+        <a href="ogrenciler.html" class="text-gray-700 hover:text-green-600 font-medium transition">👨‍🎓 Öğrenciler</a>
+        <a href="ogretmenler.html" class="text-gray-700 hover:text-green-600 font-medium transition">👨‍🏫 Öğretmenler</a>
+        <a href="index.html#premium-packages" class="text-yellow-600 hover:text-yellow-700 font-bold transition">⭐ Premium</a>
+      </div>
+      
+      <!-- Sağ: Butonlar -->
+      <div class="flex items-center" id="authButtons">
+        <div class="relative group">
+          <button class="text-green-600 font-semibold hover:text-green-700 transition flex items-center">
+            Giriş Yap
+            <span class="ml-1">▼</span>
+          </button>
+          <div class="absolute right-0 mt-2 w-48 bg-white rounded-xl shadow-xl border border-gray-200 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+            <div class="py-2">
+              <a href="ogrenci-giris.html" class="block px-4 py-3 text-gray-700 hover:bg-green-50 hover:text-green-600 transition">
+                <span class="mr-2">👨‍🎓</span>
+                Öğrenci Girişi
+              </a>
+              <a href="ogretmen-giris.html" class="block px-4 py-3 text-gray-700 hover:bg-green-50 hover:text-green-600 transition">
+                <span class="mr-2">👨‍🏫</span>
+                Öğretmen Girişi
+              </a>
+              <a href="veli-giris.html" class="block px-4 py-3 text-gray-700 hover:bg-green-50 hover:text-green-600 transition">
+                <span class="mr-2">👨‍👩‍👧‍👦</span>
+                Veli Girişi
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Giriş yapılmışsa gösterilecek butonlar -->
+      <div class="flex items-center space-x-4 hidden" id="userButtons">
+        <div class="flex items-center space-x-2">
+          <span id="userType" class="text-sm text-gray-500"></span>
+          <a id="dashboardLink" href="#" class="text-green-600 font-semibold hover:text-green-700 transition">Panelim</a>
+        </div>
+        <button id="logoutBtn" class="bg-red-500 text-white font-bold px-4 py-2 rounded-full hover:bg-red-600 transition">Çıkış</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Derslerim İçeriği -->
+  <div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
+    <!-- Başlık ve Hoşgeldin -->
+    <div class="text-center mb-8">
+      <h1 class="text-3xl font-bold text-gray-900">Derslerim</h1>
+      <p class="text-gray-600 mt-2">Hoş geldin, <span id="userName" class="font-semibold text-green-600"></span>! <span id="userGrade" class="font-semibold text-green-600"></span> derslerini keşfet.</p>
+    </div>
+
+    <!-- Ders Kategorileri -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+      <!-- Matematik -->
+      <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow cursor-pointer" onclick="showSubject('matematik')">
+        <div class="flex items-center mb-4">
+          <img src="https://cdn-icons-png.flaticon.com/512/992/992700.png" alt="Matematik" class="w-12 h-12 mr-3">
+          <h3 class="text-xl font-bold text-gray-800">Matematik</h3>
+        </div>
+        <div class="mb-4">
+          <div class="flex justify-between text-sm text-gray-600 mb-1">
+            <span>İlerleme</span>
+            <span id="mathProgress">0%</span>
+          </div>
+          <div class="w-full bg-gray-200 rounded-full h-2">
+            <div id="mathProgressBar" class="bg-green-600 h-2 rounded-full" style="width: 0%"></div>
+          </div>
+        </div>
+        <p class="text-gray-600 text-sm">Sayılar, geometri, problemler ve daha fazlası</p>
+      </div>
+
+      <!-- Türkçe -->
+      <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow cursor-pointer" onclick="showSubject('turkce')">
+        <div class="flex items-center mb-4">
+          <img src="https://cdn-icons-png.flaticon.com/512/3132/3132693.png" alt="Türkçe" class="w-12 h-12 mr-3">
+          <h3 class="text-xl font-bold text-gray-800">Türkçe</h3>
+        </div>
+        <div class="mb-4">
+          <div class="flex justify-between text-sm text-gray-600 mb-1">
+            <span>İlerleme</span>
+            <span id="turkceProgress">0%</span>
+          </div>
+          <div class="w-full bg-gray-200 rounded-full h-2">
+            <div id="turkceProgressBar" class="bg-blue-600 h-2 rounded-full" style="width: 0%"></div>
+          </div>
+        </div>
+        <p class="text-gray-600 text-sm">Okuma, yazma, dil bilgisi ve anlama</p>
+      </div>
+
+      <!-- Fen Bilimleri -->
+      <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow cursor-pointer" onclick="showSubject('fen')">
+        <div class="flex items-center mb-4">
+          <img src="https://cdn-icons-png.flaticon.com/512/287/287221.png" alt="Fen Bilimleri" class="w-12 h-12 mr-3">
+          <h3 class="text-xl font-bold text-gray-800">Fen Bilimleri</h3>
+        </div>
+        <div class="mb-4">
+          <div class="flex justify-between text-sm text-gray-600 mb-1">
+            <span>İlerleme</span>
+            <span id="fenProgress">0%</span>
+          </div>
+          <div class="w-full bg-gray-200 rounded-full h-2">
+            <div id="fenProgressBar" class="bg-purple-600 h-2 rounded-full" style="width: 0%"></div>
+          </div>
+        </div>
+        <p class="text-gray-600 text-sm">Bilim, deneyler ve doğa keşfi</p>
+      </div>
+
+      <!-- Sosyal Bilgiler -->
+      <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow cursor-pointer" onclick="showSubject('sosyal')">
+        <div class="flex items-center mb-4">
+          <img src="https://cdn-icons-png.flaticon.com/512/854/854878.png" alt="Sosyal Bilgiler" class="w-12 h-12 mr-3">
+          <h3 class="text-xl font-bold text-gray-800">Sosyal Bilgiler</h3>
+        </div>
+        <div class="mb-4">
+          <div class="flex justify-between text-sm text-gray-600 mb-1">
+            <span>İlerleme</span>
+            <span id="sosyalProgress">0%</span>
+          </div>
+          <div class="w-full bg-gray-200 rounded-full h-2">
+            <div id="sosyalProgressBar" class="bg-orange-600 h-2 rounded-full" style="width: 0%"></div>
+          </div>
+        </div>
+        <p class="text-gray-600 text-sm">Tarih, coğrafya ve toplum bilgisi</p>
+      </div>
+    </div>
+
+    <!-- Ders Detayları -->
+    <div id="subjectDetails" class="bg-white rounded-lg shadow-md p-6 hidden">
+      <div class="flex items-center justify-between mb-6">
+        <h2 id="subjectTitle" class="text-2xl font-bold text-gray-900"></h2>
+        <button onclick="hideSubject()" class="text-gray-500 hover:text-gray-700">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      
+      <div id="subjectContent" class="space-y-6">
+        <!-- Ders içeriği buraya dinamik olarak yüklenecek -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Ders verileri
+    const subjects = {
+      matematik: {
+        title: "Matematik",
+        color: "green",
+        topics: {
+          "1": [
+            { name: "Sayılar", lessons: ["1'den 20'ye kadar sayılar", "Toplama işlemi", "Çıkarma işlemi"], completed: 0 },
+            { name: "Geometri", lessons: ["Geometrik şekiller", "Kare, üçgen, daire"], completed: 0 },
+            { name: "Ölçme", lessons: ["Uzunluk ölçüleri", "Ağırlık ölçüleri"], completed: 0 }
+          ],
+          "2": [
+            { name: "Çarpma İşlemi", lessons: ["2'ler çarpım tablosu", "3'ler çarpım tablosu", "Çarpma problemleri"], completed: 0 },
+            { name: "Bölme İşlemi", lessons: ["Bölme işlemi", "Bölme problemleri"], completed: 0 },
+            { name: "Kesirler", lessons: ["Yarım", "Çeyrek", "Basit kesirler"], completed: 0 }
+          ],
+          "3": [
+            { name: "Çarpım Tabloları", lessons: ["4'ler çarpım tablosu", "5'ler çarpım tablosu", "6'lar çarpım tablosu"], completed: 0 },
+            { name: "Kesirler", lessons: ["Kesirlerde toplama", "Kesirlerde çıkarma"], completed: 0 },
+            { name: "Geometri", lessons: ["Açılar", "Çevre hesaplama"], completed: 0 }
+          ],
+          "4": [
+            { name: "Çarpım Tabloları", lessons: ["7'ler çarpım tablosu", "8'ler çarpım tablosu", "9'lar çarpım tablosu"], completed: 0 },
+            { name: "Kesirler", lessons: ["Kesirlerde çarpma", "Kesirlerde bölme"], completed: 0 },
+            { name: "Ondalık Sayılar", lessons: ["Ondalık sayılar", "Ondalık sayılarda işlemler"], completed: 0 }
+          ]
+        }
+      },
+      turkce: {
+        title: "Türkçe",
+        color: "blue",
+        topics: {
+          "1": [
+            { name: "Okuma Yazma", lessons: ["Harfler", "Heceler", "Kelimeler"], completed: 0 },
+            { name: "Cümle Kurma", lessons: ["Basit cümleler", "Soru cümleleri"], completed: 0 },
+            { name: "Anlama", lessons: ["Metin okuma", "Anlama soruları"], completed: 0 }
+          ],
+          "2": [
+            { name: "Dil Bilgisi", lessons: ["İsimler", "Sıfatlar", "Fiiller"], completed: 0 },
+            { name: "Yazım Kuralları", lessons: ["Büyük harf kullanımı", "Noktalama işaretleri"], completed: 0 },
+            { name: "Okuma", lessons: ["Hızlı okuma", "Anlayarak okuma"], completed: 0 }
+          ],
+          "3": [
+            { name: "Paragraf", lessons: ["Paragraf yapısı", "Ana fikir", "Yardımcı fikirler"], completed: 0 },
+            { name: "Yazım Kuralları", lessons: ["Birleşik kelimeler", "Kısaltmalar"], completed: 0 },
+            { name: "Edebi Türler", lessons: ["Hikaye", "Şiir", "Masal"], completed: 0 }
+          ],
+          "4": [
+            { name: "Dil Bilgisi", lessons: ["Zamirler", "Zarflar", "Edatlar"], completed: 0 },
+            { name: "Yazım Kuralları", lessons: ["Ses olayları", "Yazım kuralları"], completed: 0 },
+            { name: "Kompozisyon", lessons: ["Kompozisyon yazma", "Anlatım teknikleri"], completed: 0 }
+          ]
+        }
+      },
+      fen: {
+        title: "Fen Bilimleri",
+        color: "purple",
+        topics: {
+          "1": [
+            { name: "Canlılar", lessons: ["Hayvanlar", "Bitkiler", "İnsan vücudu"], completed: 0 },
+            { name: "Çevre", lessons: ["Temizlik", "Geri dönüşüm"], completed: 0 },
+            { name: "Hava", lessons: ["Hava durumu", "Mevsimler"], completed: 0 }
+          ],
+          "2": [
+            { name: "Madde", lessons: ["Maddenin halleri"], completed: 0 },
+            { name: "Canlılar", lessons: ["Hayvanlar", "Bitkiler"], completed: 0 },
+            { name: "Çevre", lessons: ["Temizlik", "Geri dönüşüm"], completed: 0 }
+          ],
+          "3": [
+            { name: "Madde", lessons: ["Maddenin halleri"], completed: 0 },
+            { name: "Hava", lessons: ["Hava durumu", "Mevsimler"], completed: 0 },
+            { name: "Canlılar", lessons: ["Hayvanlar", "Bitkiler", "İnsan vücudu"], completed: 0 }
+          ],
+          "4": [
+            { name: "Madde", lessons: ["Maddenin halleri"], completed: 0 },
+            { name: "Hava", lessons: ["Hava durumu", "Mevsimler"], completed: 0 },
+            { name: "Çevre", lessons: ["Temizlik", "Geri dönüşüm"], completed: 0 }
+          ]
+        }
+      },
+      sosyal: {
+        title: "Sosyal Bilgiler",
+        color: "orange",
+        topics: {
+          "1": [
+            { name: "Aile", lessons: ["Aile bireyleri", "Aile tarihi"], completed: 0 },
+            { name: "Okul", lessons: ["Okul kuralları", "Sınıf arkadaşları"], completed: 0 },
+            { name: "Çevre", lessons: ["Mahalle", "Şehir"], completed: 0 }
+          ],
+          "2": [
+            { name: "Tarih", lessons: ["Atatürk", "Cumhuriyet"], completed: 0 },
+            { name: "Coğrafya", lessons: ["Türkiye haritası", "Bölgeler"], completed: 0 },
+            { name: "Vatandaşlık", lessons: ["Haklar ve sorumluluklar", "Demokrasi"], completed: 0 }
+          ],
+          "3": [
+            { name: "Tarih", lessons: ["İlk çağ uygarlıkları", "Orta çağ"], completed: 0 },
+            { name: "Coğrafya", lessons: ["İklim", "Bitki örtüsü"], completed: 0 },
+            { name: "Kültür", lessons: ["Gelenekler", "Görenekler"], completed: 0 }
+          ],
+          "4": [
+            { name: "Tarih", lessons: ["Osmanlı Devleti", "Kurtuluş Savaşı"], completed: 0 },
+            { name: "Coğrafya", lessons: ["Türkiye'nin komşuları", "Ekonomik faaliyetler"], completed: 0 },
+            { name: "Vatandaşlık", lessons: ["Anayasa", "Seçimler"], completed: 0 }
+          ]
+        }
+      }
+    };
+
+    // Auth durumu kontrolü
+    function updateAuthStatus() {
+      const currentUser = api.getCurrentUser();
+      const authButtons = document.getElementById('authButtons');
+      const userButtons = document.getElementById('userButtons');
+      const userType = document.getElementById('userType');
+      
+      if (currentUser && api.isAuthenticated()) {
+        // Kullanıcı giriş yapmış
+        authButtons.classList.add('hidden');
+        userButtons.classList.remove('hidden');
+        
+        // Kullanıcı tipini göster ve dashboard linkini ayarla
+        const typeLabels = {
+          'student': '👨‍🎓 Öğrenci',
+          'teacher': '👨‍🏫 Öğretmen',
+          'parent': '👨‍👩‍👧‍👦 Veli'
+        };
+        userType.textContent = typeLabels[currentUser.user_type] || 'Kullanıcı';
+        
+        // Dashboard linkini kullanıcı tipine göre ayarla
+        const dashboardLink = document.getElementById('dashboardLink');
+        const dashboardUrls = {
+          'student': 'ogrenci-dashboard.html',
+          'teacher': 'ogretmen-dashboard.html',
+          'parent': 'veli-dashboard.html'
+        };
+        const dashboardTexts = {
+          'student': 'Panelim',
+          'teacher': 'Öğretmen Panelim',
+          'parent': 'Veli Panelim'
+        };
+        const dashboardUrl = dashboardUrls[currentUser.user_type] || 'dashboard.html';
+        const dashboardText = dashboardTexts[currentUser.user_type] || 'Panelim';
+        dashboardLink.href = dashboardUrl;
+        dashboardLink.textContent = dashboardText;
+        
+
+        
+        // Çıkış yapma işlevi
+        document.getElementById('logoutBtn').addEventListener('click', async function() {
+          try {
+            await api.logout();
+            window.location.reload();
+          } catch (error) {
+            console.error('Çıkış hatası:', error);
+            localStorage.removeItem('currentUser');
+            window.location.reload();
+          }
+        });
+      } else {
+        // Kullanıcı giriş yapmamış
+        authButtons.classList.remove('hidden');
+        userButtons.classList.add('hidden');
+      }
+    }
+
+    // Sayfa yüklendiğinde
+    document.addEventListener('DOMContentLoaded', function() {
+      updateAuthStatus();
+      
+      // Notification sisteminin yüklenmesini bekle
+      function checkNotificationSystem() {
+        if (window.notifications) {
+          const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+          
+          if (!currentUser) {
+            // Giriş yapmamış kullanıcıyı ana sayfaya yönlendir
+            window.location.href = 'index.html';
+            return;
+          }
+
+          // Kullanıcı bilgilerini göster
+          document.getElementById('userName').textContent = currentUser.fullName;
+          document.getElementById('userGrade').textContent = currentUser.grade + '. Sınıf';
+
+          // İlerleme durumlarını güncelle
+          updateProgress();
+
+          // Çıkış yapma
+          document.getElementById('logoutBtn').addEventListener('click', function() {
+            localStorage.removeItem('currentUser');
+            window.location.href = 'index.html';
+          });
+        } else {
+          // Notification sistemi henüz yüklenmemiş, tekrar dene
+          setTimeout(checkNotificationSystem, 100);
+        }
+      }
+      
+      // İlk kontrolü başlat
+      checkNotificationSystem();
+    });
+
+    // İlerleme durumlarını güncelle
+    function updateProgress() {
+      const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+      
+      if (!currentUser) {
+        return;
+      }
+      
+      const userProgress = JSON.parse(localStorage.getItem('userProgress') || '{}');
+      
+      Object.keys(subjects).forEach(subject => {
+        const progress = userProgress[subject] || 0;
+        document.getElementById(subject + 'Progress').textContent = progress + '%';
+        document.getElementById(subject + 'ProgressBar').style.width = progress + '%';
+      });
+    }
+
+    // Ders detaylarını göster
+    function showSubject(subjectKey) {
+      const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+      
+      if (!currentUser) {
+        // Giriş yapmamış kullanıcıyı ana sayfaya yönlendir
+        window.location.href = 'index.html';
+        return;
+      }
+      
+      const subject = subjects[subjectKey];
+      const userProgress = JSON.parse(localStorage.getItem('userProgress') || '{}');
+      
+      document.getElementById('subjectTitle').textContent = subject.title;
+      document.getElementById('subjectDetails').classList.remove('hidden');
+      
+      const topics = subject.topics[currentUser.grade] || [];
+      let content = '';
+      
+      topics.forEach((topic, index) => {
+        const completedLessons = userProgress[`${subjectKey}_${index}`] || 0;
+        const progress = Math.round((completedLessons / topic.lessons.length) * 100);
+        
+        content += `
+          <div class="border rounded-lg p-4">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-lg font-semibold text-gray-800">${topic.name}</h3>
+              <span class="text-sm text-gray-600">${completedLessons}/${topic.lessons.length} tamamlandı</span>
+            </div>
+            <div class="mb-3">
+              <div class="flex justify-between text-sm text-gray-600 mb-1">
+                <span>İlerleme</span>
+                <span>${progress}%</span>
+              </div>
+              <div class="w-full bg-gray-200 rounded-full h-2">
+                <div class="bg-${subject.color}-600 h-2 rounded-full" style="width: ${progress}%"></div>
+              </div>
+            </div>
+                         <div class="space-y-2">
+               ${topic.lessons.map((lesson, lessonIndex) => {
+                 const isCompleted = lessonIndex < completedLessons;
+                 const lessonKey = getLessonKey(subjectKey, lesson);
+                 return `
+                   <div class="flex items-center justify-between">
+                     <div class="flex items-center">
+                       <button onclick="completeLesson('${subjectKey}', ${index}, ${lessonIndex})" 
+                               class="w-4 h-4 rounded border-2 mr-3 ${isCompleted ? 'bg-green-500 border-green-500' : 'border-gray-300'} flex items-center justify-center">
+                         ${isCompleted ? '✓' : ''}
+                       </button>
+                       <span class="${isCompleted ? 'line-through text-gray-500' : 'text-gray-700'}">${lesson}</span>
+                     </div>
+                     <a href="${getLessonUrl(subjectKey, lesson)}" 
+                        class="bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700 transition">
+                       Çalış
+                     </a>
+                   </div>
+                 `;
+               }).join('')}
+             </div>
+          </div>
+        `;
+      });
+      
+      document.getElementById('subjectContent').innerHTML = content;
+    }
+
+    // Ders detaylarını gizle
+    function hideSubject() {
+      document.getElementById('subjectDetails').classList.add('hidden');
+    }
+
+    // Ders URL'lerini oluştur
+    function getLessonKey(subjectKey, lessonName) {
+      const lessonMap = {
+        'matematik': {
+          "1'den 20'ye kadar sayılar": "sayilar-1",
+          "Toplama işlemi": "toplama-1",
+          "Çıkarma işlemi": "cikarma-1",
+          "2'ler çarpım tablosu": "carpim-2",
+          "3'ler çarpım tablosu": "carpim-3",
+          "Çarpma problemleri": "carpma-problemler",
+          "Bölme işlemi": "bolme-1",
+          "Bölme problemleri": "bolme-problemler",
+          "Yarım": "kesirler-yarim",
+          "Çeyrek": "kesirler-ceyrek",
+          "Basit kesirler": "kesirler-basit",
+          "4'ler çarpım tablosu": "carpim-4",
+          "5'ler çarpım tablosu": "carpim-5",
+          "6'lar çarpım tablosu": "carpim-6",
+          "Kesirlerde toplama": "kesirler-toplama",
+          "Kesirlerde çıkarma": "kesirler-cikarma",
+          "Açılar": "geometri-acilar",
+          "Çevre hesaplama": "geometri-cevre",
+          "7'ler çarpım tablosu": "carpim-7",
+          "8'ler çarpım tablosu": "carpim-8",
+          "9'lar çarpım tablosu": "carpim-9",
+          "Kesirlerde çarpma": "kesirler-carpma",
+          "Kesirlerde bölme": "kesirler-bolme",
+          "Ondalık sayılar": "ondalik-sayilar",
+          "Ondalık sayılarda işlemler": "ondalik-islemler",
+          "Geometrik şekiller": "geometri-sekiller",
+          "Kare, üçgen, daire": "geometri-temel",
+          "Uzunluk ölçüleri": "olcme-uzunluk",
+          "Ağırlık ölçüleri": "olcme-agirlik"
+        },
+        'turkce': {
+          "Harfler": "harfler",
+          "Heceler": "heceler",
+          "Kelimeler": "kelimeler",
+          "Basit cümleler": "cumleler-basit",
+          "Soru cümleleri": "cumleler-soru",
+          "Metin okuma": "okuma-metin",
+          "Anlama soruları": "anlama-sorular",
+          "İsimler": "dilbilgisi-isimler",
+          "Sıfatlar": "dilbilgisi-sifatlar",
+          "Fiiller": "dilbilgisi-fiiller",
+          "Büyük harf kullanımı": "yazim-buyuk-harf",
+          "Noktalama işaretleri": "yazim-noktalama",
+          "Hızlı okuma": "okuma-hizli",
+          "Anlayarak okuma": "okuma-anlayarak",
+          "Paragraf yapısı": "paragraf-yapi",
+          "Ana fikir": "paragraf-ana-fikir",
+          "Yardımcı fikirler": "paragraf-yardimci-fikirler",
+          "Birleşik kelimeler": "yazim-birlesik",
+          "Kısaltmalar": "yazim-kisaltmalar",
+          "Hikaye": "edebi-hikaye",
+          "Şiir": "edebi-siir",
+          "Masal": "edebi-masal",
+          "Zamirler": "dilbilgisi-zamirler",
+          "Zarflar": "dilbilgisi-zarflar",
+          "Edatlar": "dilbilgisi-edatlar",
+          "Ses olayları": "yazim-ses-olaylari",
+          "Yazım kuralları": "yazim-kurallar",
+          "Kompozisyon yazma": "kompozisyon-yazma",
+          "Anlatım teknikleri": "kompozisyon-anlatim"
+        },
+        'fen': {
+          "Hayvanlar": "hayvanlar",
+          "Bitkiler": "bitkiler",
+          "İnsan vücudu": "canlilar-insan",
+          "Temizlik": "cevre-temizlik",
+          "Geri dönüşüm": "cevre-geri-donusum",
+          "Hava durumu": "hava-durumu",
+          "Mevsimler": "hava-mevsimler",
+          "Maddenin halleri": "madde-haller"
+        },
+        'sosyal': {
+          "Aile bireyleri": "aile-bireyleri",
+          "Aile tarihi": "aile-tarihi",
+          "Okul kuralları": "okul-kurallar",
+          "Sınıf arkadaşları": "okul-sinif",
+          "Mahalle": "cevre-mahalle",
+          "Şehir": "cevre-sehir",
+          "Atatürk": "tarih-ataturk",
+          "Cumhuriyet": "tarih-cumhuriyet",
+          "Türkiye haritası": "cografya-turkiye",
+          "Bölgeler": "cografya-bolgeler",
+          "Haklar ve sorumluluklar": "vatandaslik-haklar",
+          "Demokrasi": "vatandaslik-demokrasi",
+          "İlk çağ uygarlıkları": "tarih-ilk-cag",
+          "Orta çağ": "tarih-orta-cag",
+          "İklim": "cografya-iklim",
+          "Bitki örtüsü": "cografya-bitki-ortusu",
+          "Gelenekler": "kultur-gelenekler",
+          "Görenekler": "kultur-gorenekler",
+          "Osmanlı Devleti": "tarih-osmanli",
+          "Kurtuluş Savaşı": "tarih-kurtulus-savasi",
+          "Türkiye'nin komşuları": "cografya-komsular",
+          "Ekonomik faaliyetler": "cografya-ekonomi",
+          "Anayasa": "vatandaslik-anayasa",
+          "Seçimler": "vatandaslik-secimler"
+        }
+      };
+      
+      return lessonMap[subjectKey]?.[lessonName] || 'default';
+    }
+
+    function getLessonUrl(subjectKey, lessonName) {
+      const lessonKey = getLessonKey(subjectKey, lessonName);
+      return `ders-detay.html?subject=${subjectKey}&lesson=${lessonKey}`;
+    }
+
+    // Ders tamamlama
+    function completeLesson(subjectKey, topicIndex, lessonIndex) {
+      const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+      
+      if (!currentUser) {
+        window.notifications.show('Giriş yapmamışsın! Lütfen önce giriş yap.', 'warning');
+        setTimeout(() => {
+          window.location.href = 'ogrenci-giris.html';
+        }, 3000);
+        return;
+      }
+      
+      const userProgress = JSON.parse(localStorage.getItem('userProgress') || '{}');
+      
+      const progressKey = `${subjectKey}_${topicIndex}`;
+      const currentProgress = userProgress[progressKey] || 0;
+      
+      if (lessonIndex === currentProgress) {
+        userProgress[progressKey] = currentProgress + 1;
+        localStorage.setItem('userProgress', JSON.stringify(userProgress));
+        
+        // İstatistikleri güncelle
+        const userStats = currentUser.stats || { lessons: 0, books: 0, animations: 0 };
+        userStats.lessons += 1;
+        currentUser.stats = userStats;
+        localStorage.setItem('currentUser', JSON.stringify(currentUser));
+        
+        // Sayfayı yenile
+        showSubject(subjectKey);
+        updateProgress();
+        
+        // Başarı mesajı
+        const subject = subjects[subjectKey];
+        const topic = subject.topics[currentUser.grade][topicIndex];
+        window.notifications.show(`Tebrikler! "${topic.lessons[lessonIndex]}" dersini tamamladın!`, 'success');
+      }
+    }
+
+
+  </script>
+</body>
+</html> 

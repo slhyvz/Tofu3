@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ücretsiz Başla - Tofu</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lottie CDN -->
+  <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+  <!-- GSAP CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  
+  <style>
+    @keyframes pulse-glow {
+      0% { box-shadow: 0 0 5px rgba(34, 197, 94, 0.3); }
+      50% { box-shadow: 0 0 25px rgba(34, 197, 94, 0.8); }
+      100% { box-shadow: 0 0 5px rgba(34, 197, 94, 0.3); }
+    }
+    
+    @keyframes bounce-in {
+      0% { transform: scale(0.8); opacity: 0; }
+      50% { transform: scale(1.1); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    
+    .login-highlight {
+      animation: pulse-glow 1s ease-in-out infinite;
+      background: linear-gradient(45deg, rgba(34, 197, 94, 0.1), rgba(34, 197, 94, 0.2));
+      border: 2px solid rgba(34, 197, 94, 0.5);
+      border-radius: 12px;
+      padding: 8px 16px;
+      transition: all 0.3s ease;
+    }
+    
+    .dropdown-bounce {
+      animation: bounce-in 0.6s ease-out;
+    }
+    
+    @keyframes arrow-bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    .arrow-indicator {
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 24px;
+      color: #22c55e;
+      animation: arrow-bounce 1s ease-in-out infinite;
+      z-index: 100;
+      text-shadow: 0 0 10px rgba(34, 197, 94, 0.8);
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+      margin-top: 5px;
+    }
+  </style>
+</head>
+<body class="bg-white min-h-screen relative overflow-x-hidden">
+
+  <!-- Navbar - Duolingo Tarzı -->
+  <nav class="w-full bg-white sticky top-0 z-50 shadow-sm">
+    <div class="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
+      <!-- Sol: Logo + Kaplumbağa Maskot -->
+      <a href="index.html" class="flex items-center space-x-3 hover:opacity-80 transition">
+        <div class="relative">
+          <!-- Tofu Logo - JPEG -->
+          <img src="logo/tofutr.jpeg" alt="Tofu Logo" class="w-16 h-16 object-contain rounded-full" style="filter: brightness(1.1) contrast(1.2);">
+        </div>
+        <span class="text-2xl font-bold text-green-600">Tofu</span>
+      </a>
+      
+      <!-- Orta: Menü -->
+      <div class="hidden md:flex items-center space-x-6">
+        <a href="derslerim.html" class="text-gray-700 hover:text-green-600 font-medium transition">📚 Dersler</a>
+        <a href="zeka-oyunlari.html" class="text-gray-700 hover:text-green-600 font-medium transition">🧠 Zeka Oyunları</a>
+        <a href="animasyonlar.html" class="text-gray-700 hover:text-green-600 font-medium transition">🎬 Animasyonlar</a>
+        <a href="ogrenciler.html" class="text-gray-700 hover:text-green-600 font-medium transition">👨‍🎓 Öğrenciler</a>
+        <a href="ogretmenler.html" class="text-gray-700 hover:text-green-600 font-medium transition">👨‍🏫 Öğretmenler</a>
+        <a href="odeme.html" class="text-yellow-600 hover:text-yellow-700 font-bold transition">⭐ Premium</a>
+      </div>
+      
+      <!-- Sağ: Butonlar -->
+      <div class="flex items-center" id="authButtons">
+        <div class="relative group" id="loginDropdown">
+          <button class="text-green-600 font-semibold hover:text-green-700 transition flex items-center" id="loginButton">
+            Giriş Yap
+            <span class="ml-1">▼</span>
+          </button>
+          <div class="absolute right-0 mt-2 w-48 bg-white rounded-xl shadow-xl border border-gray-200 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+            <div class="py-2">
+              <a href="ogrenci-giris.html" class="block px-4 py-3 text-gray-700 hover:bg-green-50 hover:text-green-600 transition">
+                <span class="mr-2">👨‍🎓</span>
+                Öğrenci Girişi
+              </a>
+              <a href="ogretmen-giris.html" class="block px-4 py-3 text-gray-700 hover:bg-green-50 hover:text-green-600 transition">
+                <span class="mr-2">👨‍🏫</span>
+                Öğretmen Girişi
+              </a>
+              <a href="veli-giris.html" class="block px-4 py-3 text-gray-700 hover:bg-green-50 hover:text-green-600 transition">
+                <span class="mr-2">👨‍👩‍👧‍👦</span>
+                Veli Girişi
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Giriş yapılmışsa gösterilecek butonlar -->
+      <div class="flex items-center space-x-4 hidden" id="userButtons">
+        <div class="flex items-center space-x-2">
+          <span id="userType" class="text-sm text-gray-500"></span>
+          <a id="dashboardLink" href="#" class="text-green-600 font-semibold hover:text-green-700 transition">Panelim</a>
+        </div>
+        <button id="logoutBtn" class="bg-red-500 text-white font-bold px-4 py-2 rounded-full hover:bg-red-600 transition">Çıkış</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section - Ücretsiz Başlama -->
+  <section class="bg-gradient-to-br from-green-50 via-blue-50 to-purple-50 py-20 relative overflow-hidden">
+    <!-- Arka plan dekoratif elementler -->
+    <div class="absolute inset-0 opacity-20">
+      <div class="absolute top-20 left-20 w-32 h-32 bg-green-300 rounded-full animate-bounce"></div>
+      <div class="absolute top-40 right-32 w-24 h-24 bg-blue-300 rounded-full animate-pulse"></div>
+      <div class="absolute bottom-32 left-1/3 w-28 h-28 bg-purple-300 rounded-full animate-bounce"></div>
+      <div class="absolute bottom-20 right-20 w-20 h-20 bg-yellow-300 rounded-full animate-pulse"></div>
+    </div>
+    
+    <div class="max-w-6xl mx-auto px-6 relative z-10">
+      <div class="text-center">
+        <div class="inline-flex items-center bg-green-100 text-green-800 px-6 py-3 rounded-full text-lg font-bold mb-8 shadow-lg">
+          <span class="mr-3">🎉</span>
+          Tamamen Ücretsiz!
+        </div>
+        
+        <h1 class="text-5xl md:text-7xl font-bold text-gray-900 mb-8 leading-tight">
+          <span class="text-green-600">Ücretsiz</span> Öğrenmeye Başlayın!
+        </h1>
+        
+        <p class="text-xl md:text-2xl text-gray-700 mb-10 leading-relaxed max-w-4xl mx-auto">
+          <strong>Tofu</strong> ile hiçbir ücret ödemeden eğlenceli derslere erişin! 
+          <br>Kredi kartı gerektirmez, istediğiniz zaman başlayabilirsiniz.
+        </p>
+        
+        <!-- Ücretsiz Özellikler -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+          <div class="bg-white rounded-2xl p-8 shadow-xl">
+            <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center text-3xl mx-auto mb-4">
+              📚
+            </div>
+            <h3 class="text-2xl font-bold text-gray-900 mb-4">100+ Ücretsiz Ders</h3>
+            <p class="text-gray-600">Matematik, Türkçe, Fen ve daha fazlası tamamen ücretsiz!</p>
+          </div>
+          
+          <div class="bg-white rounded-2xl p-8 shadow-xl">
+            <div class="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center text-3xl mx-auto mb-4">
+              🎮
+            </div>
+            <h3 class="text-2xl font-bold text-gray-900 mb-4">Eğlenceli Oyunlar</h3>
+            <p class="text-gray-600">Zeka oyunları ve interaktif aktivitelerle öğrenin!</p>
+          </div>
+          
+          <div class="bg-white rounded-2xl p-8 shadow-xl">
+            <div class="w-16 h-16 bg-purple-500 rounded-full flex items-center justify-center text-3xl mx-auto mb-4">
+              🏆
+            </div>
+            <h3 class="text-2xl font-bold text-gray-900 mb-4">Puan Sistemi</h3>
+            <p class="text-gray-600">Puanlarınızı toplayın ve arkadaşlarınızla yarışın!</p>
+          </div>
+        </div>
+        
+                 <!-- CTA Butonları -->
+         <div class="flex flex-col sm:flex-row gap-6 justify-center mb-12">
+                   <button onclick="scrollToPremiumSection()" class="bg-green-500 text-white px-12 py-6 rounded-full font-bold text-2xl hover:bg-green-600 transition shadow-xl transform hover:scale-105 flex items-center justify-center">
+           <span class="mr-4">🚀</span>
+           Hemen Başla
+         </button>
+          <a href="index.html" class="border-4 border-green-500 text-green-600 px-12 py-6 rounded-full font-bold text-2xl hover:bg-green-500 hover:text-white transition flex items-center justify-center">
+            <span class="mr-4">🏠</span>
+            Ana Sayfaya Dön
+          </a>
+        </div>
+        
+        <!-- Güven Unsurları -->
+        <div class="flex items-center justify-center flex-wrap gap-8 text-lg text-gray-600">
+          <span class="flex items-center">✅ Ücretsiz</span>
+          <span class="flex items-center">✅ Reklamsız</span>
+          <span class="flex items-center">✅ Güvenli</span>
+          <span class="flex items-center">✅ Kredi Kartı Gerektirmez</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ücretsiz İçerikler -->
+  <section class="py-20 bg-white">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-4xl font-bold text-gray-900 mb-4 text-center">🎁 Ücretsiz İçerikler</h2>
+      <p class="text-xl text-gray-600 mb-16 text-center max-w-3xl mx-auto">
+        Hiçbir ücret ödemeden erişebileceğiniz harika içerikler!
+      </p>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <!-- Matematik -->
+        <div class="bg-gradient-to-br from-red-50 to-red-100 rounded-2xl p-8 shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:scale-105">
+          <div class="w-16 h-16 bg-red-500 rounded-full flex items-center justify-center text-3xl mx-auto mb-6">
+            🔢
+          </div>
+          <h3 class="text-2xl font-bold text-gray-900 mb-4 text-center">Matematik</h3>
+          <p class="text-gray-600 text-center mb-6">
+            Toplama, çıkarma, çarpma ve bölme işlemleri
+          </p>
+          <div class="text-center">
+            <span class="bg-red-100 text-red-800 px-4 py-2 rounded-full text-sm font-bold">
+              50+ Ücretsiz Ders
+            </span>
+          </div>
+        </div>
+
+        <!-- Türkçe -->
+        <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-8 shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:scale-105">
+          <div class="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center text-3xl mx-auto mb-6">
+            📖
+          </div>
+          <h3 class="text-2xl font-bold text-gray-900 mb-4 text-center">Türkçe</h3>
+          <p class="text-gray-600 text-center mb-6">
+            Harfler, kelimeler ve okuma yazma
+          </p>
+          <div class="text-center">
+            <span class="bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-bold">
+              40+ Ücretsiz Ders
+            </span>
+          </div>
+        </div>
+
+        <!-- Zeka Oyunları -->
+        <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-2xl p-8 shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:scale-105">
+          <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center text-3xl mx-auto mb-6">
+            🧠
+          </div>
+          <h3 class="text-2xl font-bold text-gray-900 mb-4 text-center">Zeka Oyunları</h3>
+          <p class="text-gray-600 text-center mb-6">
+            Hafıza, dikkat ve mantık oyunları
+          </p>
+          <div class="text-center">
+            <span class="bg-green-100 text-green-800 px-4 py-2 rounded-full text-sm font-bold">
+              30+ Ücretsiz Oyun
+            </span>
+          </div>
+        </div>
+
+        <!-- Animasyonlar -->
+        <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-2xl p-8 shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:scale-105">
+          <div class="w-16 h-16 bg-purple-500 rounded-full flex items-center justify-center text-3xl mx-auto mb-6">
+            🎬
+          </div>
+          <h3 class="text-2xl font-bold text-gray-900 mb-4 text-center">Animasyonlar</h3>
+          <p class="text-gray-600 text-center mb-6">
+            Eğitici ve eğlenceli animasyonlar
+          </p>
+          <div class="text-center">
+            <span class="bg-purple-100 text-purple-800 px-4 py-2 rounded-full text-sm font-bold">
+              20+ Ücretsiz Video
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Nasıl Çalışır -->
+  <section class="py-20 bg-gradient-to-br from-green-50 to-blue-50">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-4xl font-bold text-gray-900 mb-4 text-center">🎯 Nasıl Başlarım?</h2>
+      <p class="text-xl text-gray-600 mb-16 text-center max-w-3xl mx-auto">
+        3 basit adımda ücretsiz öğrenmeye başlayın!
+      </p>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+        <!-- Adım 1 -->
+        <div class="text-center">
+          <div class="w-24 h-24 bg-green-500 rounded-full flex items-center justify-center text-4xl font-bold text-white mx-auto mb-6 shadow-lg">
+            1
+          </div>
+          <h3 class="text-2xl font-bold text-gray-900 mb-4">Hesap Oluşturun</h3>
+          <p class="text-gray-600 text-lg leading-relaxed">
+            Ücretsiz hesabınızı oluşturun. 
+            Sadece e-posta adresiniz yeterli!
+          </p>
+          <div class="mt-6">
+            <span class="text-6xl">📝</span>
+          </div>
+        </div>
+
+        <!-- Adım 2 -->
+        <div class="text-center">
+          <div class="w-24 h-24 bg-blue-500 rounded-full flex items-center justify-center text-4xl font-bold text-white mx-auto mb-6 shadow-lg">
+            2
+          </div>
+          <h3 class="text-2xl font-bold text-gray-900 mb-4">İçerikleri Keşfedin</h3>
+          <p class="text-gray-600 text-lg leading-relaxed">
+            Ücretsiz dersleri ve oyunları keşfedin. 
+            İstediğiniz konuyu seçin!
+          </p>
+          <div class="mt-6">
+            <span class="text-6xl">🔍</span>
+          </div>
+        </div>
+
+        <!-- Adım 3 -->
+        <div class="text-center">
+          <div class="w-24 h-24 bg-purple-500 rounded-full flex items-center justify-center text-4xl font-bold text-white mx-auto mb-6 shadow-lg">
+            3
+          </div>
+          <h3 class="text-2xl font-bold text-gray-900 mb-4">Öğrenmeye Başlayın</h3>
+          <p class="text-gray-600 text-lg leading-relaxed">
+            Eğlenceli derslere başlayın ve 
+            puanlarınızı toplamaya başlayın!
+          </p>
+          <div class="mt-6">
+            <span class="text-6xl">🎮</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Premium vs Ücretsiz -->
+  <section id="premium-vs-free" class="py-20 bg-white">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-4xl font-bold text-gray-900 mb-4 text-center">💎 Ücretsiz vs Premium</h2>
+      <p class="text-xl text-gray-600 mb-16 text-center max-w-3xl mx-auto">
+        Ücretsiz hesabınızla neler yapabilirsiniz?
+      </p>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+        <!-- Ücretsiz -->
+        <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-3xl p-8 shadow-xl">
+          <div class="text-center mb-8">
+            <div class="w-20 h-20 bg-green-500 rounded-full flex items-center justify-center text-3xl mx-auto mb-4">
+              🎁
+            </div>
+            <h3 class="text-3xl font-bold text-gray-900 mb-2">Ücretsiz Hesap</h3>
+            <p class="text-gray-600">Tamamen ücretsiz!</p>
+          </div>
+          
+          <ul class="space-y-4 mb-8">
+            <li class="flex items-center">
+              <span class="text-green-500 mr-3 text-xl">✓</span>
+              <span class="text-gray-700 text-lg">100+ ücretsiz ders</span>
+            </li>
+            <li class="flex items-center">
+              <span class="text-green-500 mr-3 text-xl">✓</span>
+              <span class="text-gray-700 text-lg">Temel oyunlar</span>
+            </li>
+            <li class="flex items-center">
+              <span class="text-green-500 mr-3 text-xl">✓</span>
+              <span class="text-gray-700 text-lg">Puan sistemi</span>
+            </li>
+            <li class="flex items-center">
+              <span class="text-green-500 mr-3 text-xl">✓</span>
+              <span class="text-gray-700 text-lg">Temel animasyonlar</span>
+            </li>
+            <li class="flex items-center">
+              <span class="text-green-500 mr-3 text-xl">✓</span>
+              <span class="text-gray-700 text-lg">Sınırlı reklam</span>
+            </li>
+          </ul>
+          
+          <button onclick="openLoginDropdown()" class="w-full bg-green-500 text-white font-bold py-4 rounded-full text-xl hover:bg-green-600 transition">
+            Ücretsiz Başla
+          </button>
+        </div>
+
+        <!-- Premium -->
+        <div class="bg-gradient-to-br from-yellow-50 to-orange-100 rounded-3xl p-8 shadow-xl border-4 border-yellow-300">
+          <div class="text-center mb-8">
+            <div class="w-20 h-20 bg-yellow-500 rounded-full flex items-center justify-center text-3xl mx-auto mb-4">
+              ⭐
+            </div>
+            <h3 class="text-3xl font-bold text-gray-900 mb-2">Premium Hesap</h3>
+            <p class="text-gray-600">Gelişmiş özellikler</p>
+          </div>
+          
+          <ul class="space-y-4 mb-8">
+            <li class="flex items-center">
+              <span class="text-yellow-500 mr-3 text-xl">✓</span>
+              <span class="text-gray-700 text-lg">1000+ ders</span>
+            </li>
+            <li class="flex items-center">
+              <span class="text-yellow-500 mr-3 text-xl">✓</span>
+              <span class="text-gray-700 text-lg">Reklamsız deneyim</span>
+            </li>
+            <li class="flex items-center">
+              <span class="text-yellow-500 mr-3 text-xl">✓</span>
+              <span class="text-gray-700 text-lg">Özel rozetler</span>
+            </li>
+            <li class="flex items-center">
+              <span class="text-yellow-500 mr-3 text-xl">✓</span>
+              <span class="text-gray-700 text-lg">Gelişmiş animasyonlar</span>
+            </li>
+            <li class="flex items-center">
+              <span class="text-yellow-500 mr-3 text-xl">✓</span>
+              <span class="text-gray-700 text-lg">Öncelikli destek</span>
+            </li>
+          </ul>
+          
+          <a href="index.html#premium-packages" class="block w-full bg-yellow-500 text-white font-bold py-4 rounded-full text-xl hover:bg-yellow-600 transition text-center">
+            Premium'a Geç
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Son CTA -->
+  <section class="py-20 bg-gradient-to-r from-green-500 to-blue-500 text-white">
+    <div class="max-w-4xl mx-auto px-6 text-center">
+      <h2 class="text-4xl md:text-5xl font-bold mb-8">🎉 Ücretsiz Öğrenmeye Başlayın!</h2>
+      <p class="text-2xl mb-10 text-green-100">
+        Hiçbir ücret ödemeden eğlenceli derslere erişin!
+      </p>
+      <div class="flex flex-col sm:flex-row gap-6 justify-center">
+        <button onclick="openLoginDropdown()" class="bg-white text-green-600 px-12 py-6 rounded-full font-bold text-2xl hover:bg-gray-100 transition shadow-2xl transform hover:scale-105 flex items-center justify-center">
+          <span class="mr-4">🚀</span>
+          Hemen Başla
+        </button>
+        <a href="index.html" class="border-4 border-white text-white px-12 py-6 rounded-full font-bold text-2xl hover:bg-white hover:text-green-600 transition flex items-center justify-center">
+          <span class="mr-4">🏠</span>
+          Ana Sayfaya Dön
+        </a>
+      </div>
+      <p class="text-lg text-green-200 mt-8">
+        * Tamamen ücretsiz. Kredi kartı gerektirmez. İstediğiniz zaman iptal edebilirsiniz.
+      </p>
+    </div>
+  </section>
+
+
+
+  <!-- Kullanıcı Tipi Seçim Modalı -->
+  <div id="userTypeModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+      <!-- Modal Header -->
+      <div class="p-8 border-b border-gray-200">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center space-x-3">
+            <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center">
+              <span class="text-2xl">🦉</span>
+            </div>
+            <div>
+              <h2 class="text-2xl font-bold text-gray-900">Hesap Türünü Seçin</h2>
+              <p class="text-gray-600">Tofu'ya nasıl katılmak istiyorsunuz?</p>
+            </div>
+          </div>
+          <button id="closeModal" class="text-gray-400 hover:text-gray-600 text-2xl">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal Content -->
+      <div class="p-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Öğrenci Seçeneği -->
+          <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-2xl p-6 border-2 border-green-200 hover:border-green-400 transition-all duration-300 cursor-pointer" onclick="selectUserType('student')">
+            <div class="text-center">
+              <div class="w-20 h-20 bg-green-500 rounded-full flex items-center justify-center text-3xl mx-auto mb-4">
+                👨‍🎓
+              </div>
+              <h3 class="text-xl font-bold text-gray-900 mb-2">Öğrenci Olarak</h3>
+              <p class="text-gray-600 mb-4">Eğlenceli oyunlarla öğrenin ve arkadaşlarınızla yarışın!</p>
+              <ul class="text-sm text-gray-600 space-y-2 mb-6">
+                <li>✓ Oyunlaştırılmış dersler</li>
+                <li>✓ Puan ve rozet sistemi</li>
+                <li>✓ Arkadaşlarla yarışma</li>
+                <li>✓ Kişisel öğrenme yolu</li>
+              </ul>
+              <button class="w-full bg-green-500 text-white font-bold py-3 rounded-xl hover:bg-green-600 transition">
+                Öğrenci Olarak Başla
+              </button>
+            </div>
+          </div>
+
+          <!-- Veli Seçeneği -->
+          <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-2xl p-6 border-2 border-purple-200 hover:border-purple-400 transition-all duration-300 cursor-pointer" onclick="selectUserType('parent')">
+            <div class="text-center">
+              <div class="w-20 h-20 bg-purple-500 rounded-full flex items-center justify-center text-3xl mx-auto mb-4">
+                👨‍👩‍👧‍👦
+              </div>
+              <h3 class="text-xl font-bold text-gray-900 mb-2">Veli Olarak</h3>
+              <p class="text-gray-600 mb-4">Çocuğunuzun gelişimini takip edin ve öğretmenlerle iletişim kurun!</p>
+              <ul class="text-sm text-gray-600 space-y-2 mb-6">
+                <li>✓ Çocuk gelişim takibi</li>
+                <li>✓ İlerleme raporları</li>
+                <li>✓ Öğretmen iletişimi</li>
+                <li>✓ Aile aktiviteleri</li>
+              </ul>
+              <button class="w-full bg-purple-500 text-white font-bold py-3 rounded-xl hover:bg-purple-600 transition">
+                Veli Olarak Başla
+              </button>
+            </div>
+          </div>
+
+          <!-- Öğretmen Seçeneği -->
+          <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-6 border-2 border-blue-200 hover:border-blue-400 transition-all duration-300 cursor-pointer" onclick="selectUserType('teacher')">
+            <div class="text-center">
+              <div class="w-20 h-20 bg-blue-500 rounded-full flex items-center justify-center text-3xl mx-auto mb-4">
+                👨‍🏫
+              </div>
+              <h3 class="text-xl font-bold text-gray-900 mb-2">Öğretmen Olarak</h3>
+              <p class="text-gray-600 mb-4">Sınıfınızı yönetin ve öğrencilerinizin gelişimini takip edin!</p>
+              <ul class="text-sm text-gray-600 space-y-2 mb-6">
+                <li>✓ Sınıf yönetimi</li>
+                <li>✓ İlerleme takibi</li>
+                <li>✓ Özel ders oluşturma</li>
+                <li>✓ Veli iletişimi</li>
+              </ul>
+              <button class="w-full bg-blue-500 text-white font-bold py-3 rounded-xl hover:bg-blue-600 transition">
+                Öğretmen Olarak Başla
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification System -->
+  <link rel="stylesheet" href="static/css/notifications.css">
+  <script src="static/js/notifications.js"></script>
+  <!-- Panda Logo System -->
+  <script src="static/js/panda-logo.js"></script>
+  
+  <!-- API Service -->
+  <script src="static/js/api.js"></script>
+
+  <script>
+    // Giriş durumu kontrolü
+    document.addEventListener('DOMContentLoaded', function() {
+      updateAuthStatus();
+    });
+
+    // Kullanıcı durumunu güncelle
+    function updateAuthStatus() {
+      const currentUser = api.getCurrentUser();
+      const authButtons = document.getElementById('authButtons');
+      const userButtons = document.getElementById('userButtons');
+      const userType = document.getElementById('userType');
+      
+      if (currentUser && api.isAuthenticated()) {
+        // Kullanıcı giriş yapmış
+        authButtons.classList.add('hidden');
+        userButtons.classList.remove('hidden');
+        
+        // Kullanıcı tipini göster ve dashboard linkini ayarla
+        const typeLabels = {
+          'student': '👨‍🎓 Öğrenci',
+          'teacher': '👨‍🏫 Öğretmen',
+          'parent': '👨‍👩‍👧‍👦 Veli'
+        };
+        userType.textContent = typeLabels[currentUser.user_type] || 'Kullanıcı';
+        
+        // Dashboard linkini kullanıcı tipine göre ayarla
+        const dashboardLink = document.getElementById('dashboardLink');
+        const dashboardUrls = {
+          'student': 'ogrenci-dashboard.html',
+          'teacher': 'ogretmen-dashboard.html',
+          'parent': 'veli-dashboard.html'
+        };
+        const dashboardTexts = {
+          'student': 'Panelim',
+          'teacher': 'Öğretmen Panelim',
+          'parent': 'Veli Panelim'
+        };
+        const dashboardUrl = dashboardUrls[currentUser.user_type] || 'dashboard.html';
+        const dashboardText = dashboardTexts[currentUser.user_type] || 'Panelim';
+        dashboardLink.href = dashboardUrl;
+        dashboardLink.textContent = dashboardText;
+        
+        // Çıkış yapma işlevi
+        document.getElementById('logoutBtn').addEventListener('click', async function() {
+          try {
+            await api.logout();
+            window.location.reload();
+          } catch (error) {
+            console.error('Çıkış hatası:', error);
+            // Hata olsa bile local storage'ı temizle
+            localStorage.removeItem('currentUser');
+            window.location.reload();
+          }
+        });
+      } else {
+        // Kullanıcı giriş yapmamış
+        authButtons.classList.remove('hidden');
+        userButtons.classList.add('hidden');
+      }
+    }
+
+    // Modal işlevselliği
+    const modal = document.getElementById('userTypeModal');
+    const startFreeBtn = document.getElementById('startFreeBtn');
+    const closeModal = document.getElementById('closeModal');
+
+    // Modal açma
+    function showUserTypeModal() {
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    // Modal kapatma
+    closeModal.addEventListener('click', function() {
+      modal.classList.add('hidden');
+      document.body.style.overflow = 'auto';
+    });
+
+    // Modal dışına tıklayarak kapatma
+    modal.addEventListener('click', function(e) {
+      if (e.target === modal) {
+        modal.classList.add('hidden');
+        document.body.style.overflow = 'auto';
+      }
+    });
+
+    // Kullanıcı tipi seçimi
+    function selectUserType(type) {
+      // Seçilen tipi localStorage'a kaydet
+      localStorage.setItem('selectedUserType', type);
+      
+      // Tip bazlı yönlendirme
+      switch(type) {
+        case 'student':
+          window.location.href = 'ogrenci-kayit.html';
+          break;
+        case 'parent':
+          window.location.href = 'veli-kayit.html';
+          break;
+        case 'teacher':
+          window.location.href = 'ogretmen-kayit.html';
+          break;
+      }
+    }
+
+         // Animasyon durumu kontrolü
+     let isAnimationActive = false;
+     
+           // Sadece scroll yapan fonksiyon (efekt olmadan)
+      function scrollToPremiumSection() {
+        const premiumSection = document.getElementById('premium-vs-free');
+        if (premiumSection) {
+          premiumSection.scrollIntoView({ 
+            behavior: 'smooth', 
+            block: 'center' 
+          });
+        }
+      }
+     
+     // Giriş dropdown'ını animasyonlu vurgula
+     function openLoginDropdown() {
+      // Eğer animasyon aktifse, yeni animasyon başlatma
+      if (isAnimationActive) {
+        return;
+      }
+      
+      const loginButton = document.getElementById('loginButton');
+      const loginDropdown = document.getElementById('loginDropdown');
+      const dropdown = loginDropdown.querySelector('.absolute');
+      
+      // Animasyonu aktif olarak işaretle
+      isAnimationActive = true;
+      
+      // "Ücretsiz vs Premium" bölümünü ortalayarak göster
+      const premiumSection = document.getElementById('premium-vs-free');
+      if (premiumSection) {
+        premiumSection.scrollIntoView({ 
+          behavior: 'smooth', 
+          block: 'center' 
+        });
+      }
+      
+      // Kısa bir gecikme sonra animasyonu başlat
+      setTimeout(() => {
+        // Buton animasyonu
+        loginButton.classList.add('login-highlight');
+        
+        // Ok işareti ekle
+        const arrow = document.createElement('div');
+        arrow.className = 'arrow-indicator';
+        arrow.innerHTML = '👆';
+        loginDropdown.appendChild(arrow);
+        
+        // Dropdown'ı aç ve animasyon ekle
+        dropdown.classList.add('opacity-100', 'visible', 'dropdown-bounce');
+        
+        // 4 saniye sonra animasyonu geri al
+        setTimeout(() => {
+          loginButton.classList.remove('login-highlight');
+          dropdown.classList.remove('opacity-100', 'visible', 'dropdown-bounce');
+          if (arrow && arrow.parentNode) {
+            arrow.parentNode.removeChild(arrow);
+          }
+          // Animasyonu pasif olarak işaretle
+          isAnimationActive = false;
+        }, 4000);
+      }, 1000);
+    }
+
+    // Smooth scroll için (dashboard link hariç)
+    document.querySelectorAll('a[href^="#"]:not(#dashboardLink)').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html> 

@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yıllık Premium Paket - Tofu</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Notification System -->
+  <link rel="stylesheet" href="static/css/notifications.css">
+  <script src="static/js/notifications.js"></script>
+  <!-- Panda Logo System -->
+  <script src="static/js/panda-logo.js"></script>
+  <!-- Lottie CDN -->
+  <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+  <!-- GSAP CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  
+  <style>
+    /* Kredi Kartı Animasyonları */
+    #creditCard {
+      perspective: 1000px;
+      transform-style: preserve-3d;
+    }
+    
+    #creditCard:hover {
+      transform: translateY(-5px) rotateY(5deg);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+    
+    /* Kart çevirme animasyonu */
+    .card-flip {
+      transform: rotateY(180deg);
+    }
+    
+    /* Input focus animasyonları */
+    .form-input:focus {
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.1);
+    }
+    
+    /* Kart tipi ikonu animasyonu */
+    #cardType {
+      animation: cardTypePulse 2s infinite;
+    }
+    
+    @keyframes cardTypePulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+    
+    /* Kart numarası yazma animasyonu */
+    #cardNumber {
+      animation: typing 0.1s ease-in-out;
+    }
+    
+    @keyframes typing {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    
+    /* Responsive kart boyutları */
+    @media (max-width: 768px) {
+      #creditCard {
+        max-width: 280px;
+        margin: 0 auto;
+      }
+    }
+  </style>
+</head>
+<body class="bg-white min-h-screen relative overflow-x-hidden">
+
+  <!-- Navbar - Duolingo Tarzı -->
+  <nav class="w-full bg-white sticky top-0 z-50 shadow-sm">
+    <div class="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
+      <!-- Sol: Logo + Kaplumbağa Maskot -->
+      <a href="index.html" class="flex items-center space-x-3 hover:opacity-80 transition">
+        <div class="relative">
+          <!-- Tofu Logo - JPEG -->
+          <img src="logo/tofutr.jpeg" alt="Tofu Logo" class="w-16 h-16 object-contain rounded-full" style="filter: brightness(1.1) contrast(1.2);">
+        </div>
+        <span class="text-2xl font-bold text-green-600">Tofu</span>
+      </a>
+      
+      <!-- Orta: Menü -->
+      <div class="hidden md:flex items-center space-x-6">
+        <a href="javascript:void(0)" onclick="checkAuthAndNavigate('derslerim.html')" class="text-gray-700 hover:text-green-600 font-medium transition">📚 Dersler</a>
+        <a href="javascript:void(0)" onclick="checkAuthAndNavigate('zeka-oyunlari.html')" class="text-gray-700 hover:text-green-600 font-medium transition">🧠 Zeka Oyunları</a>
+        <a href="javascript:void(0)" onclick="checkAuthAndNavigate('animasyonlar.html')" class="text-gray-700 hover:text-green-600 font-medium transition">🎬 Animasyonlar</a>
+        <a href="javascript:void(0)" onclick="checkAuthAndNavigate('ogrenciler.html')" class="text-gray-700 hover:text-green-600 font-medium transition">👨‍🎓 Öğrenciler</a>
+        <a href="javascript:void(0)" onclick="checkAuthAndNavigate('ogretmenler.html')" class="text-gray-700 hover:text-green-600 font-medium transition">👨‍🏫 Öğretmenler</a>
+        <a href="#premium-packages" class="text-yellow-600 hover:text-yellow-700 font-bold transition">⭐ Premium</a>
+      </div>
+      
+      <!-- Sağ: Butonlar -->
+      <div class="flex items-center" id="authButtons">
+        <div class="relative group">
+          <button class="text-green-600 font-semibold hover:text-green-700 transition flex items-center">
+            Giriş Yap
+            <span class="ml-1">▼</span>
+          </button>
+          <div class="absolute right-0 mt-2 w-48 bg-white rounded-xl shadow-xl border border-gray-200 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+            <div class="py-2">
+              <a href="ogrenci-giris.html" class="block px-4 py-3 text-gray-700 hover:bg-green-50 hover:text-green-600 transition">
+                <span class="mr-2">👨‍🎓</span>
+                Öğrenci Girişi
+              </a>
+              <a href="ogretmen-giris.html" class="block px-4 py-3 text-gray-700 hover:bg-green-50 hover:text-green-600 transition">
+                <span class="mr-2">👨‍🏫</span>
+                Öğretmen Girişi
+              </a>
+              <a href="veli-giris.html" class="block px-4 py-3 text-gray-700 hover:bg-green-50 hover:text-green-600 transition">
+                <span class="mr-2">👨‍👩‍👧‍👦</span>
+                Veli Girişi
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Giriş yapılmışsa gösterilecek butonlar -->
+      <div class="flex items-center space-x-4 hidden" id="userButtons">
+        <div class="flex items-center space-x-2">
+          <span id="userType" class="text-sm text-gray-500"></span>
+          <a id="dashboardLink" href="#" class="text-green-600 font-semibold hover:text-green-700 transition">Panelim</a>
+        </div>
+        <button id="logoutBtn" class="bg-red-500 text-white font-bold px-4 py-2 rounded-full hover:bg-red-600 transition">Çıkış</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section - Yıllık Paket -->
+  <section class="bg-gradient-to-br from-green-50 to-blue-50 py-20">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <div class="inline-flex items-center bg-green-100 text-green-800 px-6 py-3 rounded-full text-lg font-bold mb-8 shadow-lg">
+          <span class="mr-3">🏆</span>
+          Yıllık Premium Paket
+        </div>
+        
+        <h1 class="text-5xl md:text-7xl font-bold text-gray-900 mb-8 leading-tight">
+          Yıllık <span class="text-green-600">Premium</span> Deneyim
+        </h1>
+        
+        <p class="text-xl md:text-2xl text-gray-700 mb-10 leading-relaxed max-w-3xl mx-auto">
+          En popüler paket! 2 ay bedava ve aile hesabı dahil yıllık premium deneyim!
+        </p>
+        
+        <!-- Fiyat Kartı -->
+        <div class="bg-gradient-to-br from-green-500 to-blue-500 text-white rounded-3xl shadow-2xl p-8 max-w-md mx-auto mb-12 relative">
+          <div class="absolute -top-4 left-1/2 transform -translate-x-1/2">
+            <div class="bg-yellow-400 text-yellow-900 px-4 py-1 rounded-full text-sm font-bold">
+              EN POPÜLER
+            </div>
+          </div>
+          <div class="text-center">
+            <div class="text-6xl font-bold mb-4">₺199.99</div>
+            <div class="text-white text-opacity-70 line-through text-xl mb-2">₺719.99</div>
+            <div class="text-yellow-300 font-bold text-lg mb-6">%72 İndirim + 2 Ay Bedava!</div>
+            <div class="text-white">Yıllık</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Özellikler -->
+  <section class="py-20 bg-white">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-4xl font-bold text-gray-900 mb-4 text-center">✨ Premium Özellikler</h2>
+      <p class="text-xl text-gray-600 mb-16 text-center max-w-3xl mx-auto">
+        Yıllık paketinizle neler kazanacaksınız?
+      </p>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Özellik 1 -->
+        <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-2xl p-8 text-center">
+          <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center text-2xl mx-auto mb-6">
+            🚫
+          </div>
+          <h3 class="text-2xl font-bold text-gray-900 mb-4">Reklamsız Deneyim</h3>
+          <p class="text-gray-600">Kesintisiz öğrenme için reklamsız deneyim</p>
+        </div>
+
+        <!-- Özellik 2 -->
+        <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-8 text-center">
+          <div class="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center text-2xl mx-auto mb-6">
+            📚
+          </div>
+          <h3 class="text-2xl font-bold text-gray-900 mb-4">Sınırsız Ders Erişimi</h3>
+          <p class="text-gray-600">Tüm derslere sınırsız erişim</p>
+        </div>
+
+        <!-- Özellik 3 -->
+        <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-2xl p-8 text-center">
+          <div class="w-16 h-16 bg-purple-500 rounded-full flex items-center justify-center text-2xl mx-auto mb-6">
+            🎬
+          </div>
+          <h3 class="text-2xl font-bold text-gray-900 mb-4">Özel Animasyonlar</h3>
+          <p class="text-gray-600">Premium animasyonlar ve görsel içerikler</p>
+        </div>
+
+        <!-- Özellik 4 -->
+        <div class="bg-gradient-to-br from-yellow-50 to-yellow-100 rounded-2xl p-8 text-center">
+          <div class="w-16 h-16 bg-yellow-500 rounded-full flex items-center justify-center text-2xl mx-auto mb-6">
+            🎯
+          </div>
+          <h3 class="text-2xl font-bold text-gray-900 mb-4">Kişisel Öğrenme Yolu</h3>
+          <p class="text-gray-600">Size özel öğrenme planı ve takip</p>
+        </div>
+
+        <!-- Özellik 5 -->
+        <div class="bg-gradient-to-br from-red-50 to-red-100 rounded-2xl p-8 text-center">
+          <div class="w-16 h-16 bg-red-500 rounded-full flex items-center justify-center text-2xl mx-auto mb-6">
+            🏆
+          </div>
+          <h3 class="text-2xl font-bold text-gray-900 mb-4">Özel Rozetler</h3>
+          <p class="text-gray-600">Premium rozetler ve başarı sertifikaları</p>
+        </div>
+
+        <!-- Özellik 6 -->
+        <div class="bg-gradient-to-br from-indigo-50 to-indigo-100 rounded-2xl p-8 text-center">
+          <div class="w-16 h-16 bg-indigo-500 rounded-full flex items-center justify-center text-2xl mx-auto mb-6">
+            👨‍👩‍👧‍👦
+          </div>
+          <h3 class="text-2xl font-bold text-gray-900 mb-4">Aile Hesabı Dahil</h3>
+          <p class="text-gray-600">4 ayrı hesap için aile paketi</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ödeme Formu -->
+  <section class="py-20 bg-gradient-to-br from-gray-50 to-green-50">
+    <div class="max-w-4xl mx-auto px-6">
+      <div class="bg-white rounded-3xl shadow-2xl p-8 md:p-12">
+        <div class="text-center mb-12">
+          <h2 class="text-4xl font-bold text-gray-900 mb-4">💳 Ödeme Bilgileri</h2>
+          <p class="text-xl text-gray-600">Yıllık premium paketinizi aktifleştirin</p>
+        </div>
+
+        <form id="paymentForm" class="space-y-8">
+          <!-- Kart Bilgileri -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div>
+              <label class="block text-gray-700 font-bold mb-3">Kart Üzerindeki İsim</label>
+              <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-xl form-input focus:outline-none focus:border-green-500" placeholder="Ad Soyad" required>
+            </div>
+            
+            <div>
+              <label class="block text-gray-700 font-bold mb-3">Kart Numarası</label>
+              <input type="text" id="cardNumber" class="w-full px-4 py-3 border border-gray-300 rounded-xl form-input focus:outline-none focus:border-green-500" placeholder="1234 5678 9012 3456" maxlength="19" required>
+            </div>
+            
+            <div>
+              <label class="block text-gray-700 font-bold mb-3">Son Kullanma Tarihi</label>
+              <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-xl form-input focus:outline-none focus:border-green-500" placeholder="MM/YY" maxlength="5" required>
+            </div>
+            
+            <div>
+              <label class="block text-gray-700 font-bold mb-3">CVV</label>
+              <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-xl form-input focus:outline-none focus:border-green-500" placeholder="123" maxlength="4" required>
+            </div>
+          </div>
+
+          <!-- Paket Özeti -->
+          <div class="bg-green-50 rounded-2xl p-6">
+            <h3 class="text-xl font-bold text-gray-900 mb-4">📋 Paket Özeti</h3>
+            <div class="space-y-3">
+              <div class="flex justify-between">
+                <span class="text-gray-600">Yıllık Premium Paket</span>
+                <span class="font-bold">₺199.99</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-gray-600">2 Ay Bedava</span>
+                <span class="font-bold text-green-600">-₺119.98</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-gray-600">KDV (%18)</span>
+                <span class="font-bold">₺36.00</span>
+              </div>
+              <hr class="border-gray-300">
+              <div class="flex justify-between text-lg font-bold">
+                <span>Toplam</span>
+                <span class="text-green-600">₺116.01</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ödeme Butonu -->
+          <button type="submit" class="w-full bg-green-500 text-white font-bold py-4 rounded-xl text-xl hover:bg-green-600 transition shadow-lg transform hover:scale-105">
+            <span class="mr-3">💳</span>
+            ₺116.01 Öde ve Başla
+          </button>
+        </form>
+
+        <!-- Güvenlik Bilgileri -->
+        <div class="text-center mt-8">
+          <p class="text-gray-500 text-sm">
+            🔒 SSL ile korunmaktadır • 256-bit şifreleme • Güvenli ödeme
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- API Service -->
+  <script src="static/js/api.js"></script>
+
+  <script>
+    // Auth durumu kontrolü
+    function updateAuthStatus() {
+      const currentUser = api.getCurrentUser();
+      const authButtons = document.getElementById('authButtons');
+      const userButtons = document.getElementById('userButtons');
+      const userType = document.getElementById('userType');
+      
+      if (currentUser && api.isAuthenticated()) {
+        // Kullanıcı giriş yapmış
+        authButtons.classList.add('hidden');
+        userButtons.classList.remove('hidden');
+        
+        // Kullanıcı tipini göster ve dashboard linkini ayarla
+        const typeLabels = {
+          'student': '👨‍🎓 Öğrenci',
+          'teacher': '👨‍🏫 Öğretmen',
+          'parent': '👨‍👩‍👧‍👦 Veli'
+        };
+        userType.textContent = typeLabels[currentUser.user_type] || 'Kullanıcı';
+        
+        // Dashboard linkini kullanıcı tipine göre ayarla
+        const dashboardLink = document.getElementById('dashboardLink');
+        const dashboardUrls = {
+          'student': 'ogrenci-dashboard.html',
+          'teacher': 'ogretmen-dashboard.html',
+          'parent': 'veli-dashboard.html'
+        };
+        const dashboardTexts = {
+          'student': 'Panelim',
+          'teacher': 'Öğretmen Panelim',
+          'parent': 'Veli Panelim'
+        };
+        const dashboardUrl = dashboardUrls[currentUser.user_type] || 'dashboard.html';
+        const dashboardText = dashboardTexts[currentUser.user_type] || 'Panelim';
+        dashboardLink.href = dashboardUrl;
+        dashboardLink.textContent = dashboardText;
+        
+        // Çıkış yapma işlevi
+        document.getElementById('logoutBtn').addEventListener('click', async function() {
+          try {
+            await api.logout();
+            window.location.reload();
+          } catch (error) {
+            console.error('Çıkış hatası:', error);
+            localStorage.removeItem('currentUser');
+            window.location.reload();
+          }
+        });
+      } else {
+        // Kullanıcı giriş yapmamış
+        authButtons.classList.remove('hidden');
+        userButtons.classList.add('hidden');
+      }
+    }
+
+    // Sayfa yüklendiğinde
+    document.addEventListener('DOMContentLoaded', function() {
+      updateAuthStatus();
+      
+      // GSAP animasyonları
+      gsap.from('.bg-gradient-to-br', {
+        duration: 1,
+        opacity: 0,
+        y: 50,
+        stagger: 0.2
+      });
+    });
+
+    // Kart numarası formatlaması
+    document.getElementById('cardNumber').addEventListener('input', function(e) {
+      let value = e.target.value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
+      let formattedValue = value.match(/.{1,4}/g)?.join(' ') || value;
+      e.target.value = formattedValue;
+    });
+
+    // Form gönderimi
+    document.getElementById('paymentForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // Başarılı ödeme simülasyonu
+      showNotification('Ödeme başarılı! Yıllık premium paketiniz aktifleştirildi.', 'success');
+      
+      // 3 saniye sonra ana sayfaya yönlendir
+      setTimeout(() => {
+        window.location.href = 'index.html';
+      }, 3000);
+    });
+  </script>
+</body>
+</html> 

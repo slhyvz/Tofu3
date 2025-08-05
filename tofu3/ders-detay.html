@@ -1,0 +1,2564 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ders Detayı - Tofu</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Notification System -->
+  <link rel="stylesheet" href="static/css/notifications.css">
+  <script src="static/js/notifications.js"></script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+  <!-- Navbar -->
+  <nav class="w-full border-b bg-white sticky top-0 z-10">
+    <div class="max-w-7xl mx-auto flex items-center justify-between px-6 py-3">
+      <!-- Sol: Logo + Baykuş Maskot -->
+      <div class="flex items-center space-x-2">
+        <span class="inline-block w-10 h-10 align-middle">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="32" cy="40" rx="20" ry="18" fill="#F9D29D"/>
+            <ellipse cx="22" cy="28" rx="8" ry="10" fill="#8D5524"/>
+            <ellipse cx="42" cy="28" rx="8" ry="10" fill="#8D5524"/>
+            <ellipse cx="22" cy="30" rx="4" ry="5" fill="#fff"/>
+            <ellipse cx="42" cy="30" rx="4" ry="5" fill="#fff"/>
+            <circle cx="22" cy="31" r="2" fill="#222"/>
+            <circle cx="42" cy="31" r="2" fill="#222"/>
+            <ellipse cx="32" cy="44" rx="4" ry="2" fill="#E17B2C"/>
+            <polygon points="32,36 36,40 28,40" fill="#E17B2C"/>
+            <ellipse cx="16" cy="18" rx="6" ry="3" fill="#F9D29D"/>
+            <ellipse cx="48" cy="18" rx="6" ry="3" fill="#F9D29D"/>
+          </svg>
+        </span>
+        <span class="text-xl font-bold text-green-800">Tofu</span>
+      </div>
+      <!-- Orta: Menü -->
+      <div class="flex items-center space-x-4">
+        <a href="index.html" class="text-green-700 font-medium hover:underline">Ana Sayfa</a>
+        <a href="derslerim.html" class="text-green-700 font-medium hover:underline">Derslerim</a>
+        <a href="profil.html" class="text-green-700 font-medium hover:underline">Profilim</a>
+      </div>
+      <!-- Sağ: Çıkış -->
+      <button id="logoutBtn" class="bg-red-600 text-white font-semibold px-4 py-2 rounded hover:bg-red-700 transition">Çıkış Yap</button>
+    </div>
+  </nav>
+
+  <!-- Ders İçeriği -->
+  <div class="max-w-4xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
+    <!-- Başlık -->
+    <div class="text-center mb-8">
+      <h1 id="lessonTitle" class="text-3xl font-bold text-gray-900 mb-2">Ders Yükleniyor...</h1>
+      <p id="lessonDescription" class="text-gray-600">İçerik yükleniyor...</p>
+    </div>
+
+    <!-- İlerleme Çubuğu -->
+    <div class="bg-white rounded-lg shadow-md p-6 mb-8">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-sm font-medium text-gray-700">Ders İlerlemesi</span>
+        <span id="progressText" class="text-sm text-gray-600">0/3 tamamlandı</span>
+      </div>
+      <div class="w-full bg-gray-200 rounded-full h-2">
+        <div id="progressBar" class="bg-green-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <!-- Ders Bölümleri -->
+    <div id="lessonContent" class="space-y-8">
+      <!-- İçerik dinamik olarak yüklenecek -->
+    </div>
+
+    <!-- Tamamlama Butonu -->
+    <div class="text-center mt-8">
+      <button id="completeLesson" onclick="completeLesson()" class="bg-green-600 text-white px-8 py-3 rounded-lg text-lg font-semibold hover:bg-green-700 transition hidden">
+        Dersi Tamamla
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // Ders veritabanı
+    const lessonsDatabase = {
+      // Matematik Dersleri
+      'matematik_sayilar-1': {
+        title: "1'den 20'ye Kadar Sayılar",
+        description: "Sayıları öğrenelim ve sayalım!",
+        color: "green",
+        sections: [
+          {
+            title: "1️⃣ Sayıları Tanıyalım",
+            type: "content",
+            content: `
+              <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4 mb-6">
+                <div class="text-center p-4 bg-green-100 rounded-lg">
+                  <div class="text-3xl font-bold text-green-800 mb-2">1</div>
+                  <div class="text-sm text-green-600">Bir</div>
+                </div>
+                <div class="text-center p-4 bg-green-100 rounded-lg">
+                  <div class="text-3xl font-bold text-green-800 mb-2">2</div>
+                  <div class="text-sm text-green-600">İki</div>
+                </div>
+                <div class="text-center p-4 bg-green-100 rounded-lg">
+                  <div class="text-3xl font-bold text-green-800 mb-2">3</div>
+                  <div class="text-sm text-green-600">Üç</div>
+                </div>
+                <div class="text-center p-4 bg-green-100 rounded-lg">
+                  <div class="text-3xl font-bold text-green-800 mb-2">4</div>
+                  <div class="text-sm text-green-600">Dört</div>
+                </div>
+                <div class="text-center p-4 bg-green-100 rounded-lg">
+                  <div class="text-3xl font-bold text-green-800 mb-2">5</div>
+                  <div class="text-sm text-green-600">Beş</div>
+                </div>
+                <div class="text-center p-4 bg-blue-100 rounded-lg">
+                  <div class="text-3xl font-bold text-blue-800 mb-2">6</div>
+                  <div class="text-sm text-blue-600">Altı</div>
+                </div>
+                <div class="text-center p-4 bg-blue-100 rounded-lg">
+                  <div class="text-3xl font-bold text-blue-800 mb-2">7</div>
+                  <div class="text-sm text-blue-600">Yedi</div>
+                </div>
+                <div class="text-center p-4 bg-blue-100 rounded-lg">
+                  <div class="text-3xl font-bold text-blue-800 mb-2">8</div>
+                  <div class="text-sm text-blue-600">Sekiz</div>
+                </div>
+                <div class="text-center p-4 bg-blue-100 rounded-lg">
+                  <div class="text-3xl font-bold text-blue-800 mb-2">9</div>
+                  <div class="text-sm text-blue-600">Dokuz</div>
+                </div>
+                <div class="text-center p-4 bg-blue-100 rounded-lg">
+                  <div class="text-3xl font-bold text-blue-800 mb-2">10</div>
+                  <div class="text-sm text-blue-600">On</div>
+                </div>
+                <div class="text-center p-4 bg-purple-100 rounded-lg">
+                  <div class="text-3xl font-bold text-purple-800 mb-2">11</div>
+                  <div class="text-sm text-purple-600">On bir</div>
+                </div>
+                <div class="text-center p-4 bg-purple-100 rounded-lg">
+                  <div class="text-3xl font-bold text-purple-800 mb-2">12</div>
+                  <div class="text-sm text-purple-600">On iki</div>
+                </div>
+                <div class="text-center p-4 bg-purple-100 rounded-lg">
+                  <div class="text-3xl font-bold text-purple-800 mb-2">13</div>
+                  <div class="text-sm text-purple-600">On üç</div>
+                </div>
+                <div class="text-center p-4 bg-purple-100 rounded-lg">
+                  <div class="text-3xl font-bold text-purple-800 mb-2">14</div>
+                  <div class="text-sm text-purple-600">On dört</div>
+                </div>
+                <div class="text-center p-4 bg-purple-100 rounded-lg">
+                  <div class="text-3xl font-bold text-purple-800 mb-2">15</div>
+                  <div class="text-sm text-purple-600">On beş</div>
+                </div>
+                <div class="text-center p-4 bg-orange-100 rounded-lg">
+                  <div class="text-3xl font-bold text-orange-800 mb-2">16</div>
+                  <div class="text-sm text-orange-600">On altı</div>
+                </div>
+                <div class="text-center p-4 bg-orange-100 rounded-lg">
+                  <div class="text-3xl font-bold text-orange-800 mb-2">17</div>
+                  <div class="text-sm text-orange-600">On yedi</div>
+                </div>
+                <div class="text-center p-4 bg-orange-100 rounded-lg">
+                  <div class="text-3xl font-bold text-orange-800 mb-2">18</div>
+                  <div class="text-sm text-orange-600">On sekiz</div>
+                </div>
+                <div class="text-center p-4 bg-orange-100 rounded-lg">
+                  <div class="text-3xl font-bold text-orange-800 mb-2">19</div>
+                  <div class="text-sm text-orange-600">On dokuz</div>
+                </div>
+                <div class="text-center p-4 bg-orange-100 rounded-lg">
+                  <div class="text-3xl font-bold text-orange-800 mb-2">20</div>
+                  <div class="text-sm text-orange-600">Yirmi</div>
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "2️⃣ Sayı Sayma Oyunu",
+            type: "game",
+            gameType: "counting",
+            questions: [
+              { count: 3, answer: 3 },
+              { count: 5, answer: 5 },
+              { count: 7, answer: 7 },
+              { count: 4, answer: 4 },
+              { count: 6, answer: 6 }
+            ]
+          },
+          {
+            title: "3️⃣ Test",
+            type: "test",
+            questions: [
+              {
+                question: "1. 'On beş' sayısının rakamla yazılışı hangisidir?",
+                options: ["A) 10", "B) 15", "C) 5", "D) 20"],
+                correct: "B"
+              },
+              {
+                question: "2. 1'den 20'ye kadar kaç tane sayı vardır?",
+                options: ["A) 18", "B) 19", "C) 20", "D) 21"],
+                correct: "C"
+              },
+              {
+                question: "3. '12' sayısının okunuşu hangisidir?",
+                options: ["A) On bir", "B) On iki", "C) On üç", "D) On dört"],
+                correct: "B"
+              }
+            ]
+          }
+        ]
+      },
+      'matematik_toplama-1': {
+        title: "Toplama İşlemi",
+        description: "Sayıları toplamayı öğrenelim!",
+        color: "green",
+        sections: [
+          {
+            title: "1️⃣ Toplama Nedir?",
+            type: "content",
+            content: `
+              <p class="text-gray-700 mb-4">Toplama, sayıları birleştirme işlemidir. + işareti ile gösterilir.</p>
+              <div class="bg-blue-50 p-6 rounded-lg mb-4">
+                <div class="flex items-center justify-center space-x-4 mb-4">
+                  <div class="text-center">
+                    <div class="flex space-x-2 mb-2">
+                      <div class="w-8 h-8 bg-red-400 rounded-full"></div>
+                      <div class="w-8 h-8 bg-red-400 rounded-full"></div>
+                      <div class="w-8 h-8 bg-red-400 rounded-full"></div>
+                    </div>
+                    <span class="text-lg font-bold">3</span>
+                  </div>
+                  <div class="text-3xl font-bold text-green-600">+</div>
+                  <div class="text-center">
+                    <div class="flex space-x-2 mb-2">
+                      <div class="w-8 h-8 bg-blue-400 rounded-full"></div>
+                      <div class="w-8 h-8 bg-blue-400 rounded-full"></div>
+                    </div>
+                    <span class="text-lg font-bold">2</span>
+                  </div>
+                  <div class="text-3xl font-bold text-green-600">=</div>
+                  <div class="text-center">
+                    <div class="flex space-x-2 mb-2">
+                      <div class="w-8 h-8 bg-red-400 rounded-full"></div>
+                      <div class="w-8 h-8 bg-red-400 rounded-full"></div>
+                      <div class="w-8 h-8 bg-red-400 rounded-full"></div>
+                      <div class="w-8 h-8 bg-blue-400 rounded-full"></div>
+                      <div class="w-8 h-8 bg-blue-400 rounded-full"></div>
+                    </div>
+                    <span class="text-lg font-bold">5</span>
+                  </div>
+                </div>
+                <p class="text-center text-gray-700">3 + 2 = 5</p>
+              </div>
+            `
+          },
+          {
+            title: "2️⃣ Toplama Oyunu",
+            type: "game",
+            gameType: "addition",
+            questions: [
+              { num1: 3, num2: 2, answer: 5 },
+              { num1: 4, num2: 1, answer: 5 },
+              { num1: 2, num2: 3, answer: 5 },
+              { num1: 1, num2: 4, answer: 5 },
+              { num1: 3, num2: 3, answer: 6 }
+            ]
+          },
+          {
+            title: "3️⃣ Test",
+            type: "test",
+            questions: [
+              {
+                question: "1. 2 + 3 = ?",
+                options: ["A) 4", "B) 5", "C) 6", "D) 7"],
+                correct: "B"
+              },
+              {
+                question: "2. 4 + 1 = ?",
+                options: ["A) 3", "B) 4", "C) 5", "D) 6"],
+                correct: "C"
+              },
+              {
+                question: "3. 3 + 3 = ?",
+                options: ["A) 5", "B) 6", "C) 7", "D) 8"],
+                correct: "B"
+              }
+            ]
+          }
+        ]
+      },
+      'turkce_harfler': {
+        title: "Harfler",
+        description: "Türkçe alfabeyi öğrenelim!",
+        color: "blue",
+        sections: [
+          {
+            title: "1️⃣ Türkçe Alfabesi",
+            type: "content",
+            content: `
+              <p class="text-gray-700 mb-4">Türkçe alfabede 29 harf vardır. Büyük ve küçük harfleri öğrenelim!</p>
+              <div class="bg-blue-50 p-6 rounded-lg mb-4">
+                <h3 class="text-xl font-bold text-blue-800 mb-4 text-center">Türkçe Alfabesi</h3>
+                <div class="grid grid-cols-5 md:grid-cols-10 gap-2">
+                  <div class="text-center p-3 bg-white rounded-lg shadow">
+                    <div class="text-lg font-bold text-blue-600">A</div>
+                    <div class="text-sm text-blue-600">a</div>
+                  </div>
+                  <div class="text-center p-3 bg-white rounded-lg shadow">
+                    <div class="text-lg font-bold text-blue-600">B</div>
+                    <div class="text-sm text-blue-600">b</div>
+                  </div>
+                  <div class="text-center p-3 bg-white rounded-lg shadow">
+                    <div class="text-lg font-bold text-blue-600">C</div>
+                    <div class="text-sm text-blue-600">c</div>
+                  </div>
+                  <div class="text-center p-3 bg-white rounded-lg shadow">
+                    <div class="text-lg font-bold text-blue-600">Ç</div>
+                    <div class="text-sm text-blue-600">ç</div>
+                  </div>
+                  <div class="text-center p-3 bg-white rounded-lg shadow">
+                    <div class="text-lg font-bold text-blue-600">D</div>
+                    <div class="text-sm text-blue-600">d</div>
+                  </div>
+                  <div class="text-center p-3 bg-white rounded-lg shadow">
+                    <div class="text-lg font-bold text-blue-600">E</div>
+                    <div class="text-sm text-blue-600">e</div>
+                  </div>
+                  <div class="text-center p-3 bg-white rounded-lg shadow">
+                    <div class="text-lg font-bold text-blue-600">F</div>
+                    <div class="text-sm text-blue-600">f</div>
+                  </div>
+                  <div class="text-center p-3 bg-white rounded-lg shadow">
+                    <div class="text-lg font-bold text-blue-600">G</div>
+                    <div class="text-sm text-blue-600">g</div>
+                  </div>
+                  <div class="text-center p-3 bg-white rounded-lg shadow">
+                    <div class="text-lg font-bold text-blue-600">Ğ</div>
+                    <div class="text-sm text-blue-600">ğ</div>
+                  </div>
+                  <div class="text-center p-3 bg-white rounded-lg shadow">
+                    <div class="text-lg font-bold text-blue-600">H</div>
+                    <div class="text-sm text-blue-600">h</div>
+                  </div>
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "2️⃣ Harf Oyunu",
+            type: "game",
+            gameType: "letters",
+            questions: [
+              { letter: 'A', answer: 'a' },
+              { letter: 'B', answer: 'b' },
+              { letter: 'C', answer: 'c' },
+              { letter: 'D', answer: 'd' },
+              { letter: 'E', answer: 'e' }
+            ]
+          },
+          {
+            title: "3️⃣ Test",
+            type: "test",
+            questions: [
+              {
+                question: "1. Türkçe alfabede kaç harf vardır?",
+                options: ["A) 26", "B) 28", "C) 29", "D) 30"],
+                correct: "C"
+              },
+              {
+                question: "2. 'A' harfinin küçük hali hangisidir?",
+                options: ["A) A", "B) a", "C) ı", "D) i"],
+                correct: "B"
+              },
+              {
+                question: "3. Cümle başında hangi harf kullanılır?",
+                options: ["A) Küçük harf", "B) Büyük harf", "C) Her ikisi de", "D) Hiçbiri"],
+                correct: "B"
+              }
+            ]
+          }
+        ]
+      },
+      'matematik_cikarma-1': {
+        title: "Çıkarma İşlemi",
+        description: "Sayıları çıkarmayı öğrenelim!",
+        color: "green",
+        sections: [
+          {
+            title: "1️⃣ Çıkarma Nedir?",
+            type: "content",
+            content: `
+              <p class="text-gray-700 mb-4">Çıkarma, sayıları azaltma işlemidir. - işareti ile gösterilir.</p>
+              <div class="bg-red-50 p-6 rounded-lg mb-4">
+                <div class="flex items-center justify-center space-x-4 mb-4">
+                  <div class="text-center">
+                    <div class="flex space-x-2 mb-2">
+                      <div class="w-8 h-8 bg-blue-400 rounded-full"></div>
+                      <div class="w-8 h-8 bg-blue-400 rounded-full"></div>
+                      <div class="w-8 h-8 bg-blue-400 rounded-full"></div>
+                      <div class="w-8 h-8 bg-blue-400 rounded-full"></div>
+                      <div class="w-8 h-8 bg-blue-400 rounded-full"></div>
+                    </div>
+                    <span class="text-lg font-bold">5</span>
+                  </div>
+                  <div class="text-3xl font-bold text-red-600">-</div>
+                  <div class="text-center">
+                    <div class="flex space-x-2 mb-2">
+                      <div class="w-8 h-8 bg-red-400 rounded-full"></div>
+                      <div class="w-8 h-8 bg-red-400 rounded-full"></div>
+                    </div>
+                    <span class="text-lg font-bold">2</span>
+                  </div>
+                  <div class="text-3xl font-bold text-red-600">=</div>
+                  <div class="text-center">
+                    <div class="flex space-x-2 mb-2">
+                      <div class="w-8 h-8 bg-blue-400 rounded-full"></div>
+                      <div class="w-8 h-8 bg-blue-400 rounded-full"></div>
+                      <div class="w-8 h-8 bg-blue-400 rounded-full"></div>
+                    </div>
+                    <span class="text-lg font-bold">3</span>
+                  </div>
+                </div>
+                <p class="text-center text-gray-700">5 - 2 = 3</p>
+              </div>
+            `
+          },
+          {
+            title: "2️⃣ Çıkarma Oyunu",
+            type: "game",
+            gameType: "subtraction",
+            questions: [
+              { num1: 5, num2: 2, answer: 3 },
+              { num1: 7, num2: 3, answer: 4 },
+              { num1: 6, num2: 1, answer: 5 },
+              { num1: 8, num2: 4, answer: 4 },
+              { num1: 9, num2: 3, answer: 6 }
+            ]
+          },
+          {
+            title: "3️⃣ Test",
+            type: "test",
+            questions: [
+              {
+                question: "1. 7 - 3 = ?",
+                options: ["A) 3", "B) 4", "C) 5", "D) 6"],
+                correct: "B"
+              },
+              {
+                question: "2. 6 - 1 = ?",
+                options: ["A) 4", "B) 5", "C) 6", "D) 7"],
+                correct: "B"
+              },
+              {
+                question: "3. 8 - 4 = ?",
+                options: ["A) 2", "B) 3", "C) 4", "D) 5"],
+                correct: "C"
+              }
+            ]
+          }
+        ]
+      },
+      'matematik_carpim-2': {
+        title: "2'ler Çarpım Tablosu",
+        description: "2 ile çarpmayı öğrenelim!",
+        color: "green",
+        sections: [
+          {
+            title: "1️⃣ 2'ler Çarpım Tablosu",
+            type: "content",
+            content: `
+              <p class="text-gray-700 mb-4">2 ile çarpmak, sayıyı 2 kez toplamak demektir. × işareti ile gösterilir.</p>
+              <div class="bg-blue-50 p-6 rounded-lg mb-4">
+                <h3 class="text-xl font-bold text-blue-800 mb-4 text-center">2'ler Çarpım Tablosu</h3>
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
+                  <div class="text-center p-3 bg-white rounded-lg shadow">
+                    <div class="text-lg font-bold text-blue-600">2 × 1 = 2</div>
+                  </div>
+                  <div class="text-center p-3 bg-white rounded-lg shadow">
+                    <div class="text-lg font-bold text-blue-600">2 × 2 = 4</div>
+                  </div>
+                  <div class="text-center p-3 bg-white rounded-lg shadow">
+                    <div class="text-lg font-bold text-blue-600">2 × 3 = 6</div>
+                  </div>
+                  <div class="text-center p-3 bg-white rounded-lg shadow">
+                    <div class="text-lg font-bold text-blue-600">2 × 4 = 8</div>
+                  </div>
+                  <div class="text-center p-3 bg-white rounded-lg shadow">
+                    <div class="text-lg font-bold text-blue-600">2 × 5 = 10</div>
+                  </div>
+                  <div class="text-center p-3 bg-white rounded-lg shadow">
+                    <div class="text-lg font-bold text-blue-600">2 × 6 = 12</div>
+                  </div>
+                  <div class="text-center p-3 bg-white rounded-lg shadow">
+                    <div class="text-lg font-bold text-blue-600">2 × 7 = 14</div>
+                  </div>
+                  <div class="text-center p-3 bg-white rounded-lg shadow">
+                    <div class="text-lg font-bold text-blue-600">2 × 8 = 16</div>
+                  </div>
+                  <div class="text-center p-3 bg-white rounded-lg shadow">
+                    <div class="text-lg font-bold text-blue-600">2 × 9 = 18</div>
+                  </div>
+                  <div class="text-center p-3 bg-white rounded-lg shadow">
+                    <div class="text-lg font-bold text-blue-600">2 × 10 = 20</div>
+                  </div>
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "2️⃣ Çarpma Oyunu",
+            type: "game",
+            gameType: "multiplication",
+            questions: [
+              { multiplier: 3, answer: 6 },
+              { multiplier: 4, answer: 8 },
+              { multiplier: 5, answer: 10 },
+              { multiplier: 6, answer: 12 },
+              { multiplier: 7, answer: 14 }
+            ]
+          },
+          {
+            title: "3️⃣ Test",
+            type: "test",
+            questions: [
+              {
+                question: "1. 2 × 4 = ?",
+                options: ["A) 6", "B) 8", "C) 10", "D) 12"],
+                correct: "B"
+              },
+              {
+                question: "2. 2 × 7 = ?",
+                options: ["A) 12", "B) 14", "C) 16", "D) 18"],
+                correct: "B"
+              },
+              {
+                question: "3. 2 × 9 = ?",
+                options: ["A) 16", "B) 18", "C) 20", "D) 22"],
+                correct: "B"
+              }
+            ]
+          }
+        ]
+      },
+      'matematik_carpim-3': {
+        title: "3'ler Çarpım Tablosu",
+        description: "3 ile çarpmayı öğrenelim!",
+        color: "green",
+        sections: [
+          {
+            title: "1️⃣ 3'ler Çarpım Tablosu",
+            type: "content",
+            content: `
+              <p class="text-gray-700 mb-4">3 ile çarpmak, sayıyı 3 kez toplamak demektir.</p>
+              <div class="bg-purple-50 p-6 rounded-lg mb-4">
+                <h3 class="text-xl font-bold text-purple-800 mb-4 text-center">3'ler Çarpım Tablosu</h3>
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
+                  <div class="text-center p-3 bg-white rounded-lg shadow">
+                    <div class="text-lg font-bold text-purple-600">3 × 1 = 3</div>
+                  </div>
+                  <div class="text-center p-3 bg-white rounded-lg shadow">
+                    <div class="text-lg font-bold text-purple-600">3 × 2 = 6</div>
+                  </div>
+                  <div class="text-center p-3 bg-white rounded-lg shadow">
+                    <div class="text-lg font-bold text-purple-600">3 × 3 = 9</div>
+                  </div>
+                  <div class="text-center p-3 bg-white rounded-lg shadow">
+                    <div class="text-lg font-bold text-purple-600">3 × 4 = 12</div>
+                  </div>
+                  <div class="text-center p-3 bg-white rounded-lg shadow">
+                    <div class="text-lg font-bold text-purple-600">3 × 5 = 15</div>
+                  </div>
+                  <div class="text-center p-3 bg-white rounded-lg shadow">
+                    <div class="text-lg font-bold text-purple-600">3 × 6 = 18</div>
+                  </div>
+                  <div class="text-center p-3 bg-white rounded-lg shadow">
+                    <div class="text-lg font-bold text-purple-600">3 × 7 = 21</div>
+                  </div>
+                  <div class="text-center p-3 bg-white rounded-lg shadow">
+                    <div class="text-lg font-bold text-purple-600">3 × 8 = 24</div>
+                  </div>
+                  <div class="text-center p-3 bg-white rounded-lg shadow">
+                    <div class="text-lg font-bold text-purple-600">3 × 9 = 27</div>
+                  </div>
+                  <div class="text-center p-3 bg-white rounded-lg shadow">
+                    <div class="text-lg font-bold text-purple-600">3 × 10 = 30</div>
+                  </div>
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "2️⃣ Çarpma Oyunu",
+            type: "game",
+            gameType: "multiplication3",
+            questions: [
+              { multiplier: 3, answer: 9 },
+              { multiplier: 4, answer: 12 },
+              { multiplier: 5, answer: 15 },
+              { multiplier: 6, answer: 18 },
+              { multiplier: 7, answer: 21 }
+            ]
+          },
+          {
+            title: "3️⃣ Test",
+            type: "test",
+            questions: [
+              {
+                question: "1. 3 × 4 = ?",
+                options: ["A) 9", "B) 12", "C) 15", "D) 18"],
+                correct: "B"
+              },
+              {
+                question: "2. 3 × 7 = ?",
+                options: ["A) 18", "B) 21", "C) 24", "D) 27"],
+                correct: "B"
+              },
+              {
+                question: "3. 3 × 9 = ?",
+                options: ["A) 24", "B) 27", "C) 30", "D) 33"],
+                correct: "B"
+              }
+            ]
+          }
+        ]
+      },
+      'matematik_carpma-problemler': {
+        title: "Çarpma Problemleri",
+        description: "Çarpma problemlerini çözelim!",
+        color: "green",
+        sections: [
+          {
+            title: "1️⃣ Çarpma Problemleri",
+            type: "content",
+            content: `
+              <p class="text-gray-700 mb-4">Çarpma işlemini günlük hayatta nasıl kullanırız?</p>
+              <div class="bg-orange-50 p-6 rounded-lg mb-4">
+                <h3 class="text-xl font-bold text-orange-800 mb-4">Örnek Problemler</h3>
+                <div class="space-y-4">
+                  <div class="bg-white p-4 rounded-lg">
+                    <p class="font-bold text-orange-700">Problem 1:</p>
+                    <p>Bir sınıfta 4 sıra var. Her sırada 5 öğrenci oturuyor. Sınıfta kaç öğrenci var?</p>
+                    <p class="text-sm text-gray-600 mt-2">Çözüm: 4 × 5 = 20 öğrenci</p>
+                  </div>
+                  <div class="bg-white p-4 rounded-lg">
+                    <p class="font-bold text-orange-700">Problem 2:</p>
+                    <p>Bir çiftlikte 3 kümeste her birinde 6 tavuk var. Toplam kaç tavuk var?</p>
+                    <p class="text-sm text-gray-600 mt-2">Çözüm: 3 × 6 = 18 tavuk</p>
+                  </div>
+                  <div class="bg-white p-4 rounded-lg">
+                    <p class="font-bold text-orange-700">Problem 3:</p>
+                    <p>Bir pakette 7 kalem var. 4 paket kalem kaç kalem eder?</p>
+                    <p class="text-sm text-gray-600 mt-2">Çözüm: 4 × 7 = 28 kalem</p>
+                  </div>
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "2️⃣ Problem Çözme Oyunu",
+            type: "game",
+            gameType: "wordProblems",
+            questions: [
+              { problem: "3 sırada 4 öğrenci var. Toplam kaç öğrenci?", answer: 12 },
+              { problem: "5 pakette 2 kalem var. Toplam kaç kalem?", answer: 10 },
+              { problem: "2 kümeste 6 tavuk var. Toplam kaç tavuk?", answer: 12 },
+              { problem: "4 masada 3 kitap var. Toplam kaç kitap?", answer: 12 },
+              { problem: "3 kutuda 5 elma var. Toplam kaç elma?", answer: 15 }
+            ]
+          },
+          {
+            title: "3️⃣ Test",
+            type: "test",
+            questions: [
+              {
+                question: "1. 3 sırada 4 öğrenci varsa toplam kaç öğrenci vardır?",
+                options: ["A) 7", "B) 12", "C) 15", "D) 20"],
+                correct: "B"
+              },
+              {
+                question: "2. 5 pakette 2 kalem varsa toplam kaç kalem vardır?",
+                options: ["A) 7", "B) 10", "C) 12", "D) 15"],
+                correct: "B"
+              },
+              {
+                question: "3. 4 masada 3 kitap varsa toplam kaç kitap vardır?",
+                options: ["A) 7", "B) 10", "C) 12", "D) 15"],
+                correct: "C"
+              }
+            ]
+          }
+        ]
+      },
+      'matematik_bolme-1': {
+        title: "Bölme İşlemi",
+        description: "Sayıları bölmeyi öğrenelim!",
+        color: "green",
+        sections: [
+          {
+            title: "1️⃣ Bölme Nedir?",
+            type: "content",
+            content: `
+              <p class="text-gray-700 mb-4">Bölme, sayıları eşit parçalara ayırma işlemidir. ÷ işareti ile gösterilir.</p>
+              <div class="bg-indigo-50 p-6 rounded-lg mb-4">
+                <div class="flex items-center justify-center space-x-4 mb-4">
+                  <div class="text-center">
+                    <div class="flex space-x-2 mb-2">
+                      <div class="w-6 h-6 bg-red-400 rounded-full"></div>
+                      <div class="w-6 h-6 bg-red-400 rounded-full"></div>
+                      <div class="w-6 h-6 bg-red-400 rounded-full"></div>
+                      <div class="w-6 h-6 bg-red-400 rounded-full"></div>
+                      <div class="w-6 h-6 bg-red-400 rounded-full"></div>
+                      <div class="w-6 h-6 bg-red-400 rounded-full"></div>
+                    </div>
+                    <span class="text-lg font-bold">6</span>
+                  </div>
+                  <div class="text-3xl font-bold text-indigo-600">÷</div>
+                  <div class="text-center">
+                    <div class="flex space-x-2 mb-2">
+                      <div class="w-6 h-6 bg-blue-400 rounded-full"></div>
+                      <div class="w-6 h-6 bg-blue-400 rounded-full"></div>
+                    </div>
+                    <span class="text-lg font-bold">2</span>
+                  </div>
+                  <div class="text-3xl font-bold text-indigo-600">=</div>
+                  <div class="text-center">
+                    <div class="flex space-x-2 mb-2">
+                      <div class="w-6 h-6 bg-green-400 rounded-full"></div>
+                      <div class="w-6 h-6 bg-green-400 rounded-full"></div>
+                      <div class="w-6 h-6 bg-green-400 rounded-full"></div>
+                    </div>
+                    <span class="text-lg font-bold">3</span>
+                  </div>
+                </div>
+                <p class="text-center text-gray-700">6 ÷ 2 = 3</p>
+              </div>
+            `
+          },
+          {
+            title: "2️⃣ Bölme Oyunu",
+            type: "game",
+            gameType: "division",
+            questions: [
+              { dividend: 6, divisor: 2, answer: 3 },
+              { dividend: 8, divisor: 2, answer: 4 },
+              { dividend: 10, divisor: 2, answer: 5 },
+              { dividend: 12, divisor: 3, answer: 4 },
+              { dividend: 15, divisor: 3, answer: 5 }
+            ]
+          },
+          {
+            title: "3️⃣ Test",
+            type: "test",
+            questions: [
+              {
+                question: "1. 8 ÷ 2 = ?",
+                options: ["A) 3", "B) 4", "C) 5", "D) 6"],
+                correct: "B"
+              },
+              {
+                question: "2. 10 ÷ 2 = ?",
+                options: ["A) 4", "B) 5", "C) 6", "D) 7"],
+                correct: "B"
+              },
+              {
+                question: "3. 12 ÷ 3 = ?",
+                options: ["A) 3", "B) 4", "C) 5", "D) 6"],
+                correct: "B"
+              }
+            ]
+          }
+        ]
+      },
+      'turkce_heceler': {
+        title: "Heceler",
+        description: "Heceleri öğrenelim!",
+        color: "blue",
+        sections: [
+          {
+            title: "1️⃣ Hece Nedir?",
+            type: "content",
+            content: `
+              <p class="text-gray-700 mb-4">Heceler, kelimelerin bölünebilen en küçük parçalarıdır.</p>
+              <div class="bg-blue-50 p-6 rounded-lg mb-4">
+                <h3 class="text-xl font-bold text-blue-800 mb-4">Heceler</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div class="bg-white p-4 rounded-lg">
+                    <h4 class="font-bold text-blue-700 mb-2">Tek Heceli Kelimeler:</h4>
+                    <ul class="text-sm text-blue-600 space-y-1">
+                      <li>• su</li>
+                      <li>• taş</li>
+                      <li>• güneş</li>
+                      <li>• çiçek</li>
+                    </ul>
+                  </div>
+                  <div class="bg-white p-4 rounded-lg">
+                    <h4 class="font-bold text-blue-700 mb-2">İki Heceli Kelimeler:</h4>
+                    <ul class="text-sm text-blue-600 space-y-1">
+                      <li>• a-ra-ba</li>
+                      <li>• ka-lem</li>
+                      <li>• ki-tap</li>
+                      <li>• o-ku-l</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "2️⃣ Hece Oyunu",
+            type: "game",
+            gameType: "syllables",
+            questions: [
+              { word: "araba", answer: 3 },
+              { word: "kalem", answer: 2 },
+              { word: "kitap", answer: 2 },
+              { word: "okul", answer: 2 },
+              { word: "öğrenci", answer: 3 }
+            ]
+          },
+          {
+            title: "3️⃣ Test",
+            type: "test",
+            questions: [
+              {
+                question: "1. 'araba' kelimesi kaç hecedir?",
+                options: ["A) 2", "B) 3", "C) 4", "D) 5"],
+                correct: "B"
+              },
+              {
+                question: "2. 'kalem' kelimesi kaç hecedir?",
+                options: ["A) 1", "B) 2", "C) 3", "D) 4"],
+                correct: "B"
+              },
+              {
+                question: "3. 'kitap' kelimesi kaç hecedir?",
+                options: ["A) 1", "B) 2", "C) 3", "D) 4"],
+                correct: "B"
+              }
+            ]
+          }
+        ]
+      },
+      'turkce_kelimeler': {
+        title: "Kelimeler",
+        description: "Kelimeleri öğrenelim!",
+        color: "blue",
+        sections: [
+          {
+            title: "1️⃣ Kelime Türleri",
+            type: "content",
+            content: `
+              <p class="text-gray-700 mb-4">Kelimeler anlamlarına göre farklı türlere ayrılır.</p>
+              <div class="bg-blue-50 p-6 rounded-lg mb-4">
+                <h3 class="text-xl font-bold text-blue-800 mb-4">Kelimeler</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div class="bg-white p-4 rounded-lg">
+                    <h4 class="font-bold text-blue-700 mb-2">İsimler (Varlık Adları):</h4>
+                    <ul class="text-sm text-blue-600 space-y-1">
+                      <li>• ev</li>
+                      <li>• araba</li>
+                      <li>• kitap</li>
+                      <li>• öğrenci</li>
+                    </ul>
+                  </div>
+                  <div class="bg-white p-4 rounded-lg">
+                    <h4 class="font-bold text-blue-700 mb-2">Fiiller (Eylemler):</h4>
+                    <ul class="text-sm text-blue-600 space-y-1">
+                      <li>• okumak</li>
+                      <li>• yazmak</li>
+                      <li>• koşmak</li>
+                      <li>• gülmek</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "2️⃣ Kelime Oyunu",
+            type: "game",
+            gameType: "wordTypes",
+            questions: [
+              { word: "ev", type: "isim", answer: "isim" },
+              { word: "okumak", type: "fiil", answer: "fiil" },
+              { word: "kitap", type: "isim", answer: "isim" },
+              { word: "koşmak", type: "fiil", answer: "fiil" },
+              { word: "kalem", type: "isim", answer: "isim" }
+            ]
+          },
+          {
+            title: "3️⃣ Test",
+            type: "test",
+            questions: [
+              {
+                question: "1. 'ev' kelimesi hangi türdendir?",
+                options: ["A) Fiil", "B) İsim", "C) Sıfat", "D) Zamir"],
+                correct: "B"
+              },
+              {
+                question: "2. 'okumak' kelimesi hangi türdendir?",
+                options: ["A) Fiil", "B) İsim", "C) Sıfat", "D) Zamir"],
+                correct: "A"
+              },
+              {
+                question: "3. 'kitap' kelimesi hangi türdendir?",
+                options: ["A) Fiil", "B) İsim", "C) Sıfat", "D) Zamir"],
+                correct: "B"
+              }
+            ]
+          }
+        ]
+      },
+      'fen_hayvanlar': {
+        title: "Hayvanlar",
+        description: "Hayvanları tanıyalım!",
+        color: "red",
+        sections: [
+          {
+            title: "1️⃣ Hayvan Türleri",
+            type: "content",
+            content: `
+              <p class="text-gray-700 mb-4">Hayvanlar yaşam alanlarına göre farklı gruplara ayrılır.</p>
+              <div class="bg-red-50 p-6 rounded-lg mb-4">
+                <h3 class="text-xl font-bold text-red-800 mb-4">Hayvanlar</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div class="bg-white p-4 rounded-lg">
+                    <h4 class="font-bold text-red-700 mb-2">Evcil Hayvanlar:</h4>
+                    <ul class="text-sm text-red-600 space-y-1">
+                      <li>• kedi</li>
+                      <li>• köpek</li>
+                      <li>• kuş</li>
+                      <li>• balık</li>
+                    </ul>
+                  </div>
+                  <div class="bg-white p-4 rounded-lg">
+                    <h4 class="font-bold text-red-700 mb-2">Çiftlik Hayvanları:</h4>
+                    <ul class="text-sm text-red-600 space-y-1">
+                      <li>• inek</li>
+                      <li>• koyun</li>
+                      <li>• tavuk</li>
+                      <li>• at</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "2️⃣ Hayvan Oyunu",
+            type: "game",
+            gameType: "animals",
+            questions: [
+              { animal: "kedi", habitat: "ev", answer: "ev" },
+              { animal: "inek", habitat: "çiftlik", answer: "çiftlik" },
+              { animal: "kuş", habitat: "gökyüzü", answer: "gökyüzü" },
+              { animal: "balık", habitat: "su", answer: "su" },
+              { animal: "tavuk", habitat: "çiftlik", answer: "çiftlik" }
+            ]
+          },
+          {
+            title: "3️⃣ Test",
+            type: "test",
+            questions: [
+              {
+                question: "1. Kedi nerede yaşar?",
+                options: ["A) Su", "B) Ev", "C) Gökyüzü", "D) Çiftlik"],
+                correct: "B"
+              },
+              {
+                question: "2. İnek nerede yaşar?",
+                options: ["A) Ev", "B) Su", "C) Çiftlik", "D) Gökyüzü"],
+                correct: "C"
+              },
+              {
+                question: "3. Balık nerede yaşar?",
+                options: ["A) Ev", "B) Çiftlik", "C) Gökyüzü", "D) Su"],
+                correct: "D"
+              }
+            ]
+          }
+        ]
+      },
+      'fen_bitkiler': {
+        title: "Bitkiler",
+        description: "Bitkileri tanıyalım!",
+        color: "red",
+        sections: [
+          {
+            title: "1️⃣ Bitki Türleri",
+            type: "content",
+            content: `
+              <p class="text-gray-700 mb-4">Bitkiler de hayvanlar gibi farklı türlere ayrılır.</p>
+              <div class="bg-green-50 p-6 rounded-lg mb-4">
+                <h3 class="text-xl font-bold text-green-800 mb-4">Bitkiler</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div class="bg-white p-4 rounded-lg">
+                    <h4 class="font-bold text-green-700 mb-2">Çiçekli Bitkiler:</h4>
+                    <ul class="text-sm text-green-600 space-y-1">
+                      <li>• gül</li>
+                      <li>• papatya</li>
+                      <li>• lale</li>
+                      <li>• menekşe</li>
+                    </ul>
+                  </div>
+                  <div class="bg-white p-4 rounded-lg">
+                    <h4 class="font-bold text-green-700 mb-2">Meyve Ağaçları:</h4>
+                    <ul class="text-sm text-green-600 space-y-1">
+                      <li>• elma ağacı</li>
+                      <li>• armut ağacı</li>
+                      <li>• kiraz ağacı</li>
+                      <li>• şeftali ağacı</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "2️⃣ Bitki Oyunu",
+            type: "game",
+            gameType: "plants",
+            questions: [
+              { plant: "gül", type: "çiçek", answer: "çiçek" },
+              { plant: "elma ağacı", type: "ağaç", answer: "ağaç" },
+              { plant: "papatya", type: "çiçek", answer: "çiçek" },
+              { plant: "armut ağacı", type: "ağaç", answer: "ağaç" },
+              { plant: "lale", type: "çiçek", answer: "çiçek" }
+            ]
+          },
+          {
+            title: "3️⃣ Test",
+            type: "test",
+            questions: [
+              {
+                question: "1. Gül hangi tür bitkidir?",
+                options: ["A) Ağaç", "B) Çiçek", "C) Ot", "D) Çalı"],
+                correct: "B"
+              },
+              {
+                question: "2. Elma ağacı hangi tür bitkidir?",
+                options: ["A) Çiçek", "B) Ağaç", "C) Ot", "D) Çalı"],
+                correct: "B"
+              },
+              {
+                question: "3. Papatya hangi tür bitkidir?",
+                options: ["A) Ağaç", "B) Çiçek", "C) Ot", "D) Çalı"],
+                correct: "B"
+              }
+            ]
+          }
+        ]
+      },
+      'fen_canlilar-insan': {
+        title: "İnsan Vücudu",
+        description: "İnsan vücudunu tanıyalım!",
+        color: "red",
+        sections: [
+          {
+            title: "1️⃣ Vücut Bölümleri",
+            type: "content",
+            content: `
+              <p class="text-gray-700 mb-4">İnsan vücudu farklı bölümlerden oluşur.</p>
+              <div class="bg-pink-50 p-6 rounded-lg mb-4">
+                <h3 class="text-xl font-bold text-pink-800 mb-4">Vücut Bölümleri</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div class="bg-white p-4 rounded-lg">
+                    <h4 class="font-bold text-pink-700 mb-2">Baş Bölgesi:</h4>
+                    <ul class="text-sm text-pink-600 space-y-1">
+                      <li>• göz</li>
+                      <li>• kulak</li>
+                      <li>• burun</li>
+                      <li>• ağız</li>
+                    </ul>
+                  </div>
+                  <div class="bg-white p-4 rounded-lg">
+                    <h4 class="font-bold text-pink-700 mb-2">Gövde Bölgesi:</h4>
+                    <ul class="text-sm text-pink-600 space-y-1">
+                      <li>• kalp</li>
+                      <li>• akciğer</li>
+                      <li>• mide</li>
+                      <li>• karaciğer</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "2️⃣ Vücut Oyunu",
+            type: "game",
+            gameType: "bodyParts",
+            questions: [
+              { part: "göz", function: "görmek", answer: "görmek" },
+              { part: "kulak", function: "duymak", answer: "duymak" },
+              { part: "burun", function: "koklamak", answer: "koklamak" },
+              { part: "ağız", function: "yemek", answer: "yemek" },
+              { part: "kalp", function: "kan pompalamak", answer: "kan pompalamak" }
+            ]
+          },
+          {
+            title: "3️⃣ Test",
+            type: "test",
+            questions: [
+              {
+                question: "1. Göz ne işe yarar?",
+                options: ["A) Duymak", "B) Görmek", "C) Koklamak", "D) Yemek"],
+                correct: "B"
+              },
+              {
+                question: "2. Kulak ne işe yarar?",
+                options: ["A) Görmek", "B) Duymak", "C) Koklamak", "D) Yemek"],
+                correct: "B"
+              },
+              {
+                question: "3. Kalp ne işe yarar?",
+                options: ["A) Kan pompalamak", "B) Nefes almak", "C) Yemek sindirmek", "D) Düşünmek"],
+                correct: "A"
+              }
+            ]
+          }
+        ]
+      },
+      'fen_cevre-temizlik': {
+        title: "Temizlik",
+        description: "Temizlik kurallarını öğrenelim!",
+        color: "red",
+        sections: [
+          {
+            title: "1️⃣ Temizlik Kuralları",
+            type: "content",
+            content: `
+              <p class="text-gray-700 mb-4">Temizlik sağlığımız için çok önemlidir.</p>
+              <div class="bg-blue-50 p-6 rounded-lg mb-4">
+                <h3 class="text-xl font-bold text-blue-800 mb-4">Temizlik Kuralları</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div class="bg-white p-4 rounded-lg">
+                    <h4 class="font-bold text-blue-700 mb-2">Kişisel Temizlik:</h4>
+                    <ul class="text-sm text-blue-600 space-y-1">
+                      <li>• Elleri yıkamak</li>
+                      <li>• Dişleri fırçalamak</li>
+                      <li>• Banyo yapmak</li>
+                      <li>• Saçları taramak</li>
+                    </ul>
+                  </div>
+                  <div class="bg-white p-4 rounded-lg">
+                    <h4 class="font-bold text-blue-700 mb-2">Çevre Temizliği:</h4>
+                    <ul class="text-sm text-blue-600 space-y-1">
+                      <li>• Çöpleri atmak</li>
+                      <li>• Sınıfı temizlemek</li>
+                      <li>• Bahçeyi temizlemek</li>
+                      <li>• Geri dönüşüm yapmak</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "2️⃣ Temizlik Oyunu",
+            type: "game",
+            gameType: "cleanliness",
+            questions: [
+              { action: "Elleri yıkamak", time: "yemekten önce", answer: "yemekten önce" },
+              { action: "Dişleri fırçalamak", time: "yemekten sonra", answer: "yemekten sonra" },
+              { action: "Banyo yapmak", time: "her gün", answer: "her gün" },
+              { action: "Çöpleri atmak", time: "her zaman", answer: "her zaman" },
+              { action: "Sınıfı temizlemek", time: "okuldan sonra", answer: "okuldan sonra" }
+            ]
+          },
+          {
+            title: "3️⃣ Test",
+            type: "test",
+            questions: [
+              {
+                question: "1. Elleri ne zaman yıkamalıyız?",
+                options: ["A) Yemekten sonra", "B) Yemekten önce", "C) Hiç yıkamamalıyız", "D) Sadece akşam"],
+                correct: "B"
+              },
+              {
+                question: "2. Dişleri ne zaman fırçalamalıyız?",
+                options: ["A) Yemekten önce", "B) Yemekten sonra", "C) Hiç fırçalamamalıyız", "D) Sadece sabah"],
+                correct: "B"
+              },
+              {
+                question: "3. Çöpleri ne zaman atmalıyız?",
+                options: ["A) Hiç atmamalıyız", "B) Sadece akşam", "C) Her zaman", "D) Sadece sabah"],
+                correct: "C"
+              }
+            ]
+          }
+        ]
+      },
+      'fen_cevre-geri-donusum': {
+        title: "Geri Dönüşüm",
+        description: "Geri dönüşümü öğrenelim!",
+        color: "red",
+        sections: [
+          {
+            title: "1️⃣ Geri Dönüşüm Nedir?",
+            type: "content",
+            content: `
+              <p class="text-gray-700 mb-4">Geri dönüşüm, kullanılmış malzemeleri yeniden kullanılabilir hale getirmektir.</p>
+              <div class="bg-green-50 p-6 rounded-lg mb-4">
+                <h3 class="text-xl font-bold text-green-800 mb-4">Geri Dönüşüm</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div class="bg-white p-4 rounded-lg">
+                    <h4 class="font-bold text-green-700 mb-2">Geri Dönüştürülebilir:</h4>
+                    <ul class="text-sm text-green-600 space-y-1">
+                      <li>• Kağıt</li>
+                      <li>• Plastik</li>
+                      <li>• Cam</li>
+                      <li>• Metal</li>
+                    </ul>
+                  </div>
+                  <div class="bg-white p-4 rounded-lg">
+                    <h4 class="font-bold text-green-700 mb-2">Geri Dönüştürülemez:</h4>
+                    <ul class="text-sm text-green-600 space-y-1">
+                      <li>• Yemek artıkları</li>
+                      <li>• Kirli kağıt</li>
+                      <li>• Kırık cam</li>
+                      <li>• Plastik poşet</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "2️⃣ Geri Dönüşüm Oyunu",
+            type: "game",
+            gameType: "recycling",
+            questions: [
+              { item: "kağıt", type: "geri dönüştürülebilir", answer: "geri dönüştürülebilir" },
+              { item: "yemek artığı", type: "geri dönüştürülemez", answer: "geri dönüştürülemez" },
+              { item: "plastik şişe", type: "geri dönüştürülebilir", answer: "geri dönüştürülebilir" },
+              { item: "cam şişe", type: "geri dönüştürülebilir", answer: "geri dönüştürülebilir" },
+              { item: "kirli kağıt", type: "geri dönüştürülemez", answer: "geri dönüştürülemez" }
+            ]
+          },
+          {
+            title: "3️⃣ Test",
+            type: "test",
+            questions: [
+              {
+                question: "1. Kağıt geri dönüştürülebilir mi?",
+                options: ["A) Evet", "B) Hayır", "C) Bazen", "D) Hiçbiri"],
+                correct: "A"
+              },
+              {
+                question: "2. Yemek artığı geri dönüştürülebilir mi?",
+                options: ["A) Evet", "B) Hayır", "C) Bazen", "D) Hiçbiri"],
+                correct: "B"
+              },
+              {
+                question: "3. Plastik şişe geri dönüştürülebilir mi?",
+                options: ["A) Evet", "B) Hayır", "C) Bazen", "D) Hiçbiri"],
+                correct: "A"
+              }
+            ]
+          }
+        ]
+      },
+      'fen_hava-durumu': {
+        title: "Hava Durumu",
+        description: "Hava durumunu öğrenelim!",
+        color: "red",
+        sections: [
+          {
+            title: "1️⃣ Hava Durumu Türleri",
+            type: "content",
+            content: `
+              <p class="text-gray-700 mb-4">Hava durumu günlük hayatımızı etkiler.</p>
+              <div class="bg-sky-50 p-6 rounded-lg mb-4">
+                <h3 class="text-xl font-bold text-sky-800 mb-4">Hava Durumu</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div class="bg-white p-4 rounded-lg">
+                    <h4 class="font-bold text-sky-700 mb-2">Güneşli Hava:</h4>
+                    <ul class="text-sm text-sky-600 space-y-1">
+                      <li>• Güneş parlar</li>
+                      <li>• Sıcak olur</li>
+                      <li>• Bulut yoktur</li>
+                      <li>• Dışarı çıkılır</li>
+                    </ul>
+                  </div>
+                  <div class="bg-white p-4 rounded-lg">
+                    <h4 class="font-bold text-sky-700 mb-2">Yağmurlu Hava:</h4>
+                    <ul class="text-sm text-sky-600 space-y-1">
+                      <li>• Yağmur yağar</li>
+                      <li>• Soğuk olur</li>
+                      <li>• Bulutlu olur</li>
+                      <li>• Şemsiye kullanılır</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "2️⃣ Hava Durumu Oyunu",
+            type: "game",
+            gameType: "weather",
+            questions: [
+              { weather: "güneşli", activity: "parka gitmek", answer: "parka gitmek" },
+              { weather: "yağmurlu", activity: "evde kalmak", answer: "evde kalmak" },
+              { weather: "karlı", activity: "kardan adam yapmak", answer: "kardan adam yapmak" },
+              { weather: "rüzgarlı", activity: "uçurtma uçurmak", answer: "uçurtma uçurmak" },
+              { weather: "sıcak", activity: "denize gitmek", answer: "denize gitmek" }
+            ]
+          },
+          {
+            title: "3️⃣ Test",
+            type: "test",
+            questions: [
+              {
+                question: "1. Güneşli havada ne yapabiliriz?",
+                options: ["A) Evde kalmak", "B) Parka gitmek", "C) Şemsiye kullanmak", "D) Kardan adam yapmak"],
+                correct: "B"
+              },
+              {
+                question: "2. Yağmurlu havada ne yapmalıyız?",
+                options: ["A) Parka gitmek", "B) Evde kalmak", "C) Uçurtma uçurmak", "D) Denize gitmek"],
+                correct: "B"
+              },
+              {
+                question: "3. Karlı havada ne yapabiliriz?",
+                options: ["A) Denize gitmek", "B) Parka gitmek", "C) Kardan adam yapmak", "D) Uçurtma uçurmak"],
+                correct: "C"
+              }
+            ]
+          }
+        ]
+      },
+      'fen_hava-mevsimler': {
+        title: "Mevsimler",
+        description: "Mevsimleri öğrenelim!",
+        color: "red",
+        sections: [
+          {
+            title: "1️⃣ Dört Mevsim",
+            type: "content",
+            content: `
+              <p class="text-gray-700 mb-4">Yılda dört mevsim vardır.</p>
+              <div class="bg-orange-50 p-6 rounded-lg mb-4">
+                <h3 class="text-xl font-bold text-orange-800 mb-4">Mevsimler</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                  <div class="bg-white p-4 rounded-lg">
+                    <h4 class="font-bold text-orange-700 mb-2">İlkbahar:</h4>
+                    <ul class="text-sm text-orange-600 space-y-1">
+                      <li>• Çiçekler açar</li>
+                      <li>• Kuşlar döner</li>
+                      <li>• Hava ısınır</li>
+                    </ul>
+                  </div>
+                  <div class="bg-white p-4 rounded-lg">
+                    <h4 class="font-bold text-orange-700 mb-2">Yaz:</h4>
+                    <ul class="text-sm text-orange-600 space-y-1">
+                      <li>• Çok sıcak</li>
+                      <li>• Tatil zamanı</li>
+                      <li>• Deniz sezonu</li>
+                    </ul>
+                  </div>
+                  <div class="bg-white p-4 rounded-lg">
+                    <h4 class="font-bold text-orange-700 mb-2">Sonbahar:</h4>
+                    <ul class="text-sm text-orange-600 space-y-1">
+                      <li>• Yapraklar düşer</li>
+                      <li>• Hava soğur</li>
+                      <li>• Okul başlar</li>
+                    </ul>
+                  </div>
+                  <div class="bg-white p-4 rounded-lg">
+                    <h4 class="font-bold text-orange-700 mb-2">Kış:</h4>
+                    <ul class="text-sm text-orange-600 space-y-1">
+                      <li>• Kar yağar</li>
+                      <li>• Çok soğuk</li>
+                      <li>• Kalın giysiler</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "2️⃣ Mevsim Oyunu",
+            type: "game",
+            gameType: "seasons",
+            questions: [
+              { season: "ilkbahar", activity: "çiçek toplamak", answer: "çiçek toplamak" },
+              { season: "yaz", activity: "denize gitmek", answer: "denize gitmek" },
+              { season: "sonbahar", activity: "yaprak toplamak", answer: "yaprak toplamak" },
+              { season: "kış", activity: "kardan adam yapmak", answer: "kardan adam yapmak" },
+              { season: "ilkbahar", activity: "kuşları izlemek", answer: "kuşları izlemek" }
+            ]
+          },
+          {
+            title: "3️⃣ Test",
+            type: "test",
+            questions: [
+              {
+                question: "1. İlkbaharda ne olur?",
+                options: ["A) Kar yağar", "B) Çiçekler açar", "C) Çok sıcak olur", "D) Yapraklar düşer"],
+                correct: "B"
+              },
+              {
+                question: "2. Yazda ne yapabiliriz?",
+                options: ["A) Kardan adam yapmak", "B) Denize gitmek", "C) Yaprak toplamak", "D) Kalın giysi giymek"],
+                correct: "B"
+              },
+              {
+                question: "3. Kışta ne olur?",
+                options: ["A) Çiçekler açar", "B) Çok sıcak olur", "C) Kar yağar", "D) Kuşlar döner"],
+                correct: "C"
+              }
+            ]
+          }
+        ]
+      },
+      'fen_madde-haller': {
+        title: "Maddenin Halleri",
+        description: "Maddenin hallerini öğrenelim!",
+        color: "red",
+        sections: [
+          {
+            title: "1️⃣ Maddenin Üç Hali",
+            type: "content",
+            content: `
+              <p class="text-gray-700 mb-4">Madde üç farklı halde bulunabilir.</p>
+              <div class="bg-purple-50 p-6 rounded-lg mb-4">
+                <h3 class="text-xl font-bold text-purple-800 mb-4">Maddenin Halleri</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div class="bg-white p-4 rounded-lg">
+                    <h4 class="font-bold text-purple-700 mb-2">Katı:</h4>
+                    <ul class="text-sm text-purple-600 space-y-1">
+                      <li>• Belirli şekli var</li>
+                      <li>• Belirli hacmi var</li>
+                      <li>• Sıkıştırılamaz</li>
+                      <li>• Örnek: taş, tahta</li>
+                    </ul>
+                  </div>
+                  <div class="bg-white p-4 rounded-lg">
+                    <h4 class="font-bold text-purple-700 mb-2">Sıvı:</h4>
+                    <ul class="text-sm text-purple-600 space-y-1">
+                      <li>• Belirli şekli yok</li>
+                      <li>• Belirli hacmi var</li>
+                      <li>• Akışkan</li>
+                      <li>• Örnek: su, süt</li>
+                    </ul>
+                  </div>
+                  <div class="bg-white p-4 rounded-lg">
+                    <h4 class="font-bold text-purple-700 mb-2">Gaz:</h4>
+                    <ul class="text-sm text-purple-600 space-y-1">
+                      <li>• Belirli şekli yok</li>
+                      <li>• Belirli hacmi yok</li>
+                      <li>• Sıkıştırılabilir</li>
+                      <li>• Örnek: hava, buhar</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "2️⃣ Madde Hali Oyunu",
+            type: "game",
+            gameType: "matterStates",
+            questions: [
+              { substance: "taş", state: "katı", answer: "katı" },
+              { substance: "su", state: "sıvı", answer: "sıvı" },
+              { substance: "hava", state: "gaz", answer: "gaz" },
+              { substance: "buz", state: "katı", answer: "katı" },
+              { substance: "buhar", state: "gaz", answer: "gaz" }
+            ]
+          },
+          {
+            title: "3️⃣ Test",
+            type: "test",
+            questions: [
+              {
+                question: "1. Taş hangi haldedir?",
+                options: ["A) Katı", "B) Sıvı", "C) Gaz", "D) Hiçbiri"],
+                correct: "A"
+              },
+              {
+                question: "2. Su hangi haldedir?",
+                options: ["A) Katı", "B) Sıvı", "C) Gaz", "D) Hiçbiri"],
+                correct: "B"
+              },
+              {
+                question: "3. Hava hangi haldedir?",
+                options: ["A) Katı", "B) Sıvı", "C) Gaz", "D) Hiçbiri"],
+                correct: "C"
+              }
+            ]
+          }
+                 ]
+       },
+       'sosyal_aile-bireyleri': {
+        title: "Aile Bireyleri",
+        description: "Ailemizi tanıyalım!",
+        color: "yellow",
+        sections: [
+          {
+            title: "1️⃣ Aile Bireyleri",
+            type: "content",
+            content: `
+              <p class="text-gray-700 mb-4">Ailemizde farklı bireyler vardır ve her birinin özel bir yeri vardır.</p>
+              <div class="bg-yellow-50 p-6 rounded-lg mb-4">
+                <h3 class="text-xl font-bold text-yellow-800 mb-4">Aile Bireyleri</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div class="bg-white p-4 rounded-lg">
+                    <h4 class="font-bold text-yellow-700 mb-2">Anne Tarafı:</h4>
+                    <ul class="text-sm text-yellow-600 space-y-1">
+                      <li>• anne</li>
+                      <li>• anneanne</li>
+                      <li>• dede</li>
+                      <li>• teyze</li>
+                    </ul>
+                  </div>
+                  <div class="bg-white p-4 rounded-lg">
+                    <h4 class="font-bold text-yellow-700 mb-2">Baba Tarafı:</h4>
+                    <ul class="text-sm text-yellow-600 space-y-1">
+                      <li>• baba</li>
+                      <li>• babaanne</li>
+                      <li>• dede</li>
+                      <li>• amca</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "2️⃣ Aile Oyunu",
+            type: "game",
+            gameType: "family",
+            questions: [
+              { member: "anne", side: "anne", answer: "anne" },
+              { member: "baba", side: "baba", answer: "baba" },
+              { member: "anneanne", side: "anne", answer: "anne" },
+              { member: "babaanne", side: "baba", answer: "baba" },
+              { member: "teyze", side: "anne", answer: "anne" }
+            ]
+          },
+          {
+            title: "3️⃣ Test",
+            type: "test",
+            questions: [
+              {
+                question: "1. Annenin annesi kimdir?",
+                options: ["A) Babaanne", "B) Anneanne", "C) Teyze", "D) Hala"],
+                correct: "B"
+              },
+              {
+                question: "2. Babanın annesi kimdir?",
+                options: ["A) Anneanne", "B) Babaanne", "C) Teyze", "D) Hala"],
+                correct: "B"
+              },
+              {
+                question: "3. Annenin kız kardeşi kimdir?",
+                options: ["A) Hala", "B) Teyze", "C) Amca", "D) Dayı"],
+                correct: "B"
+              }
+            ]
+          }
+        ]
+      },
+      'sosyal_okul-kurallar': {
+        title: "Okul Kuralları",
+        description: "Okul kurallarını öğrenelim!",
+        color: "yellow",
+        sections: [
+          {
+            title: "1️⃣ Okul Kuralları",
+            type: "content",
+            content: `
+              <p class="text-gray-700 mb-4">Okulda uymamız gereken kurallar vardır.</p>
+              <div class="bg-yellow-50 p-6 rounded-lg mb-4">
+                <h3 class="text-xl font-bold text-yellow-800 mb-4">Okul Kuralları</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div class="bg-white p-4 rounded-lg">
+                    <h4 class="font-bold text-yellow-700 mb-2">Sınıf Kuralları:</h4>
+                    <ul class="text-sm text-yellow-600 space-y-1">
+                      <li>• Sessiz olmak</li>
+                      <li>• Öğretmeni dinlemek</li>
+                      <li>• Sıraya girmek</li>
+                      <li>• Temiz olmak</li>
+                    </ul>
+                  </div>
+                  <div class="bg-white p-4 rounded-lg">
+                    <h4 class="font-bold text-yellow-700 mb-2">Bahçe Kuralları:</h4>
+                    <ul class="text-sm text-yellow-600 space-y-1">
+                      <li>• Koşmamak</li>
+                      <li>• Çöpleri atmamak</li>
+                      <li>• Arkadaşlarla iyi geçinmek</li>
+                      <li>• Oyun kurallarına uymak</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "2️⃣ Kural Oyunu",
+            type: "game",
+            gameType: "rules",
+            questions: [
+              { rule: "Sessiz olmak", place: "sınıf", answer: "sınıf" },
+              { rule: "Koşmamak", place: "bahçe", answer: "bahçe" },
+              { rule: "Öğretmeni dinlemek", place: "sınıf", answer: "sınıf" },
+              { rule: "Çöpleri atmamak", place: "bahçe", answer: "bahçe" },
+              { rule: "Sıraya girmek", place: "sınıf", answer: "sınıf" }
+            ]
+          },
+          {
+            title: "3️⃣ Test",
+            type: "test",
+            questions: [
+              {
+                question: "1. Sessiz olmak hangi yerde geçerlidir?",
+                options: ["A) Bahçe", "B) Sınıf", "C) Her ikisi de", "D) Hiçbiri"],
+                correct: "B"
+              },
+              {
+                question: "2. Koşmamak hangi yerde geçerlidir?",
+                options: ["A) Sınıf", "B) Bahçe", "C) Her ikisi de", "D) Hiçbiri"],
+                correct: "B"
+              },
+              {
+                question: "3. Öğretmeni dinlemek hangi yerde geçerlidir?",
+                options: ["A) Bahçe", "B) Sınıf", "C) Her ikisi de", "D) Hiçbiri"],
+                correct: "B"
+              }
+            ]
+          }
+        ]
+      }
+    };
+
+    let completedSections = 0;
+    let currentLesson = null;
+    let currentGameQuestion = 0;
+
+    // URL'den ders bilgisini al
+    function getLessonFromURL() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const subject = urlParams.get('subject');
+      const lesson = urlParams.get('lesson');
+      return subject && lesson ? `${subject}_${lesson}` : null;
+    }
+
+    // Dersi yükle
+    function loadLesson() {
+      const lessonKey = getLessonFromURL();
+      if (!lessonKey || !lessonsDatabase[lessonKey]) {
+        window.notifications.show('Ders bulunamadı!', 'error');
+        setTimeout(() => {
+          window.location.href = 'derslerim.html';
+        }, 2000);
+        return;
+      }
+
+      currentLesson = lessonsDatabase[lessonKey];
+      document.getElementById('lessonTitle').textContent = currentLesson.title;
+      document.getElementById('lessonDescription').textContent = currentLesson.description;
+      
+      // Renk temasını ayarla
+      const colorClass = `bg-${currentLesson.color}-600`;
+      document.getElementById('progressBar').className = `${colorClass} h-2 rounded-full transition-all duration-300`;
+      
+      renderSections();
+    }
+
+    // Bölümleri render et
+    function renderSections() {
+      const container = document.getElementById('lessonContent');
+      container.innerHTML = '';
+
+      currentLesson.sections.forEach((section, index) => {
+        const sectionDiv = document.createElement('div');
+        sectionDiv.id = `section${index + 1}`;
+        sectionDiv.className = 'bg-white rounded-lg shadow-md p-6';
+        
+        sectionDiv.innerHTML = `
+          <h2 class="text-2xl font-bold text-gray-900 mb-4">${section.title}</h2>
+          <div id="sectionContent${index + 1}"></div>
+          <button onclick="completeSection(${index + 1})" class="bg-${currentLesson.color}-600 text-white px-6 py-2 rounded hover:bg-${currentLesson.color}-700 transition mt-4">
+            Bu Bölümü Tamamladım
+          </button>
+        `;
+        
+        container.appendChild(sectionDiv);
+        
+        // Bölüm içeriğini render et
+        renderSectionContent(section, index + 1);
+      });
+    }
+
+    // Bölüm içeriğini render et
+    function renderSectionContent(section, sectionIndex) {
+      const contentDiv = document.getElementById(`sectionContent${sectionIndex}`);
+      
+      if (section.type === 'content') {
+        contentDiv.innerHTML = section.content;
+      } else if (section.type === 'game') {
+        renderGame(section, contentDiv);
+      } else if (section.type === 'test') {
+        renderTest(section, contentDiv);
+      }
+    }
+
+    // Oyun render et
+    function renderGame(section, container) {
+      if (section.gameType === 'counting') {
+        container.innerHTML = `
+          <div class="text-center mb-6">
+            <p class="text-gray-700 mb-4">Aşağıdaki nesneleri say ve doğru sayıyı seç!</p>
+            <div id="gameContainer" class="mb-4">
+              <div id="objects" class="flex justify-center space-x-2 mb-4"></div>
+              <div class="grid grid-cols-4 gap-2 max-w-xs mx-auto">
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-3 rounded font-bold text-lg" data-number="1">1</button>
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-3 rounded font-bold text-lg" data-number="2">2</button>
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-3 rounded font-bold text-lg" data-number="3">3</button>
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-3 rounded font-bold text-lg" data-number="4">4</button>
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-3 rounded font-bold text-lg" data-number="5">5</button>
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-3 rounded font-bold text-lg" data-number="6">6</button>
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-3 rounded font-bold text-lg" data-number="7">7</button>
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-3 rounded font-bold text-lg" data-number="8">8</button>
+              </div>
+              <div id="gameResult" class="mt-4 font-bold text-lg"></div>
+              <button id="nextQuestion" onclick="nextGameQuestion()" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition mt-4 hidden">Sonraki Soru</button>
+            </div>
+          </div>
+        `;
+        startCountingGame(section.questions);
+      } else if (section.gameType === 'addition') {
+        container.innerHTML = `
+          <div class="text-center mb-6">
+            <p class="text-gray-700 mb-4">Aşağıdaki toplama işlemini çöz!</p>
+            <div id="gameContainer" class="mb-4">
+              <div class="text-4xl font-bold text-gray-800 mb-4">
+                <span id="num1">3</span> + <span id="num2">2</span> = ?
+              </div>
+              <div class="grid grid-cols-3 gap-3 max-w-xs mx-auto mb-4">
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-xl" data-answer="3">3</button>
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-xl" data-answer="4">4</button>
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-xl" data-answer="5">5</button>
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-xl" data-answer="6">6</button>
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-xl" data-answer="7">7</button>
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-xl" data-answer="8">8</button>
+              </div>
+              <div id="gameResult" class="mt-4 font-bold text-lg"></div>
+              <button id="nextQuestion" onclick="nextGameQuestion()" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition mt-4 hidden">Sonraki Soru</button>
+            </div>
+          </div>
+        `;
+        startAdditionGame(section.questions);
+      } else if (section.gameType === 'letters') {
+        container.innerHTML = `
+          <div class="text-center mb-6">
+            <p class="text-gray-700 mb-4">Aşağıdaki harfi tanı ve doğru seçeneği bul!</p>
+            <div id="gameContainer" class="mb-4">
+              <div class="text-6xl font-bold text-blue-600 mb-4" id="currentLetter">A</div>
+              <div class="grid grid-cols-2 gap-3 max-w-xs mx-auto mb-4">
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-lg" data-letter="a">a</button>
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-lg" data-letter="b">b</button>
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-lg" data-letter="c">c</button>
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-lg" data-letter="d">d</button>
+              </div>
+              <div id="gameResult" class="mt-4 font-bold text-lg"></div>
+              <button id="nextQuestion" onclick="nextGameQuestion()" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition mt-4 hidden">Sonraki Harf</button>
+            </div>
+          </div>
+        `;
+        startLetterGame(section.questions);
+      } else if (section.gameType === 'subtraction') {
+        container.innerHTML = `
+          <div class="text-center mb-6">
+            <p class="text-gray-700 mb-4">Aşağıdaki çıkarma işlemini çöz!</p>
+            <div id="gameContainer" class="mb-4">
+              <div class="text-4xl font-bold text-gray-800 mb-4">
+                <span id="num1">5</span> - <span id="num2">2</span> = ?
+              </div>
+              <div class="grid grid-cols-3 gap-3 max-w-xs mx-auto mb-4">
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-xl" data-answer="2">2</button>
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-xl" data-answer="3">3</button>
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-xl" data-answer="4">4</button>
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-xl" data-answer="5">5</button>
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-xl" data-answer="6">6</button>
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-xl" data-answer="7">7</button>
+              </div>
+              <div id="gameResult" class="mt-4 font-bold text-lg"></div>
+              <button id="nextQuestion" onclick="nextGameQuestion()" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition mt-4 hidden">Sonraki Soru</button>
+            </div>
+          </div>
+        `;
+        startSubtractionGame(section.questions);
+      } else if (section.gameType === 'multiplication') {
+        container.innerHTML = `
+          <div class="text-center mb-6">
+            <p class="text-gray-700 mb-4">Aşağıdaki çarpma işlemini çöz!</p>
+            <div id="gameContainer" class="mb-4">
+              <div class="text-4xl font-bold text-gray-800 mb-4">
+                2 × <span id="multiplier">3</span> = ?
+              </div>
+              <div class="grid grid-cols-3 gap-3 max-w-xs mx-auto mb-4">
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-xl" data-answer="4">4</button>
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-xl" data-answer="6">6</button>
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-xl" data-answer="8">8</button>
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-xl" data-answer="10">10</button>
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-xl" data-answer="12">12</button>
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-xl" data-answer="14">14</button>
+              </div>
+              <div id="gameResult" class="mt-4 font-bold text-lg"></div>
+              <button id="nextQuestion" onclick="nextGameQuestion()" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition mt-4 hidden">Sonraki Soru</button>
+            </div>
+          </div>
+        `;
+        startMultiplicationGame(section.questions);
+      } else if (section.gameType === 'multiplication3') {
+        container.innerHTML = `
+          <div class="text-center mb-6">
+            <p class="text-gray-700 mb-4">Aşağıdaki çarpma işlemini çöz!</p>
+            <div id="gameContainer" class="mb-4">
+              <div class="text-4xl font-bold text-gray-800 mb-4">
+                3 × <span id="multiplier">3</span> = ?
+              </div>
+              <div class="grid grid-cols-3 gap-3 max-w-xs mx-auto mb-4">
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-xl" data-answer="9">9</button>
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-xl" data-answer="12">12</button>
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-xl" data-answer="15">15</button>
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-xl" data-answer="18">18</button>
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-xl" data-answer="21">21</button>
+              </div>
+              <div id="gameResult" class="mt-4 font-bold text-lg"></div>
+              <button id="nextQuestion" onclick="nextGameQuestion()" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition mt-4 hidden">Sonraki Soru</button>
+            </div>
+          </div>
+        `;
+        startMultiplicationGame(section.questions);
+      } else if (section.gameType === 'wordProblems') {
+        container.innerHTML = `
+          <div class="text-center mb-6">
+            <p class="text-gray-700 mb-4">Aşağıdaki çarpma problemini çöz!</p>
+            <div id="gameContainer" class="mb-4">
+              <div class="text-4xl font-bold text-gray-800 mb-4">
+                <span id="problem">3 sırada 4 öğrenci var. Toplam kaç öğrenci vardır?</span>
+              </div>
+              <div class="grid grid-cols-3 gap-3 max-w-xs mx-auto mb-4">
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-xl" data-answer="7">7</button>
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-xl" data-answer="12">12</button>
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-xl" data-answer="15">15</button>
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-xl" data-answer="20">20</button>
+              </div>
+              <div id="gameResult" class="mt-4 font-bold text-lg"></div>
+              <button id="nextQuestion" onclick="nextGameQuestion()" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition mt-4 hidden">Sonraki Soru</button>
+            </div>
+          </div>
+        `;
+        startWordProblemGame(section.questions);
+      } else if (section.gameType === 'division') {
+        container.innerHTML = `
+          <div class="text-center mb-6">
+            <p class="text-gray-700 mb-4">Aşağıdaki bölme işlemini çöz!</p>
+            <div id="gameContainer" class="mb-4">
+              <div class="text-4xl font-bold text-gray-800 mb-4">
+                <span id="dividend">6</span> ÷ <span id="divisor">2</span> = ?
+              </div>
+              <div class="grid grid-cols-3 gap-3 max-w-xs mx-auto mb-4">
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-xl" data-answer="3">3</button>
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-xl" data-answer="4">4</button>
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-xl" data-answer="5">5</button>
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-xl" data-answer="6">6</button>
+              </div>
+              <div id="gameResult" class="mt-4 font-bold text-lg"></div>
+              <button id="nextQuestion" onclick="nextGameQuestion()" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition mt-4 hidden">Sonraki Soru</button>
+            </div>
+          </div>
+        `;
+        startDivisionGame(section.questions);
+      } else if (section.gameType === 'syllables') {
+        container.innerHTML = `
+          <div class="text-center mb-6">
+            <p class="text-gray-700 mb-4">Aşağıdaki hece oyununa katıl!</p>
+            <div id="gameContainer" class="mb-4">
+              <div class="text-6xl font-bold text-blue-600 mb-4" id="currentWord">araba</div>
+              <div class="grid grid-cols-2 gap-3 max-w-xs mx-auto mb-4">
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-lg" data-letter="a">a</button>
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-lg" data-letter="r">r</button>
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-lg" data-letter="a">a</button>
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-lg" data-letter="b">b</button>
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-lg" data-letter="a">a</button>
+              </div>
+              <div id="gameResult" class="mt-4 font-bold text-lg"></div>
+              <button id="nextQuestion" onclick="nextGameQuestion()" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition mt-4 hidden">Sonraki Harf</button>
+            </div>
+          </div>
+        `;
+        startSyllablesGame(section.questions);
+      } else if (section.gameType === 'wordTypes') {
+        container.innerHTML = `
+          <div class="text-center mb-6">
+            <p class="text-gray-700 mb-4">Aşağıdaki kelime türü oyununa katıl!</p>
+            <div id="gameContainer" class="mb-4">
+              <div class="text-6xl font-bold text-blue-600 mb-4" id="currentWord">ev</div>
+              <div class="grid grid-cols-2 gap-3 max-w-xs mx-auto mb-4">
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-lg" data-type="isim">isim</button>
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-lg" data-type="fiil">fiil</button>
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-lg" data-type="isim">isim</button>
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-lg" data-type="fiil">fiil</button>
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-lg" data-type="isim">isim</button>
+              </div>
+              <div id="gameResult" class="mt-4 font-bold text-lg"></div>
+              <button id="nextQuestion" onclick="nextGameQuestion()" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition mt-4 hidden">Sonraki Kelime</button>
+            </div>
+          </div>
+        `;
+        startWordTypesGame(section.questions);
+      } else if (section.gameType === 'animals') {
+        container.innerHTML = `
+          <div class="text-center mb-6">
+            <p class="text-gray-700 mb-4">Aşağıdaki hayvan oyununa katıl!</p>
+            <div id="gameContainer" class="mb-4">
+              <div class="text-6xl font-bold text-red-600 mb-4" id="currentAnimal">kedi</div>
+              <div class="grid grid-cols-2 gap-3 max-w-xs mx-auto mb-4">
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-lg" data-animal="kedi">kedi</button>
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-lg" data-animal="inek">inek</button>
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-lg" data-animal="kuş">kuş</button>
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-lg" data-animal="balık">balık</button>
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-lg" data-animal="tavuk">tavuk</button>
+              </div>
+              <div id="gameResult" class="mt-4 font-bold text-lg"></div>
+              <button id="nextQuestion" onclick="nextGameQuestion()" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition mt-4 hidden">Sonraki Hayvan</button>
+            </div>
+          </div>
+        `;
+        startAnimalsGame(section.questions);
+      } else if (section.gameType === 'plants') {
+        container.innerHTML = `
+          <div class="text-center mb-6">
+            <p class="text-gray-700 mb-4">Aşağıdaki bitki oyununa katıl!</p>
+            <div id="gameContainer" class="mb-4">
+              <div class="text-6xl font-bold text-red-600 mb-4" id="currentPlant">gül</div>
+              <div class="grid grid-cols-2 gap-3 max-w-xs mx-auto mb-4">
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-lg" data-plant="gül">gül</button>
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-lg" data-plant="elma ağacı">elma ağacı</button>
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-lg" data-plant="papatya">papatya</button>
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-lg" data-plant="armut ağacı">armut ağacı</button>
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-lg" data-plant="lale">lale</button>
+              </div>
+              <div id="gameResult" class="mt-4 font-bold text-lg"></div>
+              <button id="nextQuestion" onclick="nextGameQuestion()" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition mt-4 hidden">Sonraki Bitki</button>
+            </div>
+          </div>
+        `;
+        startPlantsGame(section.questions);
+      } else if (section.gameType === 'family') {
+        container.innerHTML = `
+          <div class="text-center mb-6">
+            <p class="text-gray-700 mb-4">Aşağıdaki aile oyununa katıl!</p>
+            <div id="gameContainer" class="mb-4">
+              <div class="text-6xl font-bold text-yellow-600 mb-4" id="currentMember">anne</div>
+              <div class="grid grid-cols-2 gap-3 max-w-xs mx-auto mb-4">
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-lg" data-member="anne">anne</button>
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-lg" data-member="baba">baba</button>
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-lg" data-member="anneanne">anneanne</button>
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-lg" data-member="babaanne">babaanne</button>
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-lg" data-member="teyze">teyze</button>
+              </div>
+              <div id="gameResult" class="mt-4 font-bold text-lg"></div>
+              <button id="nextQuestion" onclick="nextGameQuestion()" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition mt-4 hidden">Sonraki Aile Birey</button>
+            </div>
+          </div>
+        `;
+        startFamilyGame(section.questions);
+      } else if (section.gameType === 'rules') {
+        container.innerHTML = `
+          <div class="text-center mb-6">
+            <p class="text-gray-700 mb-4">Aşağıdaki kural oyununa katıl!</p>
+            <div id="gameContainer" class="mb-4">
+              <div class="text-6xl font-bold text-yellow-600 mb-4" id="currentRule">Sessiz olmak</div>
+              <div class="grid grid-cols-2 gap-3 max-w-xs mx-auto mb-4">
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-lg" data-rule="Sessiz olmak">Sessiz olmak</button>
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-lg" data-rule="Koşmamak">Koşmamak</button>
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-lg" data-rule="Öğretmeni dinlemek">Öğretmeni dinlemek</button>
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-lg" data-rule="Çöpleri atmamak">Çöpleri atmamak</button>
+                <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-lg" data-rule="Sıraya girmek">Sıraya girmek</button>
+              </div>
+              <div id="gameResult" class="mt-4 font-bold text-lg"></div>
+              <button id="nextQuestion" onclick="nextGameQuestion()" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition mt-4 hidden">Sonraki Kural</button>
+            </div>
+          </div>
+                 `;
+         startRulesGame(section.questions);
+       } else if (section.gameType === 'bodyParts') {
+         container.innerHTML = `
+           <div class="text-center mb-6">
+             <p class="text-gray-700 mb-4">Aşağıdaki vücut bölümünün işlevini seç!</p>
+             <div id="gameContainer" class="mb-4">
+               <div class="text-4xl font-bold text-pink-600 mb-4" id="bodyPartText">göz</div>
+               <div class="grid grid-cols-2 gap-3 max-w-xs mx-auto mb-4">
+                 <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-lg" data-function="görmek">Görmek</button>
+                 <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-lg" data-function="duymak">Duymak</button>
+                 <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-lg" data-function="koklamak">Koklamak</button>
+                 <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-lg" data-function="yemek">Yemek</button>
+               </div>
+               <div id="gameResult" class="mt-4 font-bold text-lg"></div>
+               <button id="nextQuestion" onclick="nextGameQuestion()" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition mt-4 hidden">Sonraki Bölüm</button>
+             </div>
+           </div>
+         `;
+         startBodyPartsGame(section.questions);
+       } else if (section.gameType === 'cleanliness') {
+         container.innerHTML = `
+           <div class="text-center mb-6">
+             <p class="text-gray-700 mb-4">Aşağıdaki temizlik işlemini ne zaman yapmalıyız?</p>
+             <div id="gameContainer" class="mb-4">
+               <div class="text-lg font-bold text-blue-600 mb-4" id="cleanlinessText">Elleri yıkamak</div>
+               <div class="grid grid-cols-2 gap-3 max-w-xs mx-auto mb-4">
+                 <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-lg" data-time="yemekten önce">Yemekten önce</button>
+                 <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-lg" data-time="yemekten sonra">Yemekten sonra</button>
+                 <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-lg" data-time="her gün">Her gün</button>
+                 <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-lg" data-time="her zaman">Her zaman</button>
+               </div>
+               <div id="gameResult" class="mt-4 font-bold text-lg"></div>
+               <button id="nextQuestion" onclick="nextGameQuestion()" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition mt-4 hidden">Sonraki İşlem</button>
+             </div>
+           </div>
+         `;
+         startCleanlinessGame(section.questions);
+       } else if (section.gameType === 'recycling') {
+         container.innerHTML = `
+           <div class="text-center mb-6">
+             <p class="text-gray-700 mb-4">Aşağıdaki madde geri dönüştürülebilir mi?</p>
+             <div id="gameContainer" class="mb-4">
+               <div class="text-4xl font-bold text-green-600 mb-4" id="recyclingText">kağıt</div>
+               <div class="grid grid-cols-2 gap-3 max-w-xs mx-auto mb-4">
+                 <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-lg" data-type="geri dönüştürülebilir">Geri Dönüştürülebilir</button>
+                 <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-lg" data-type="geri dönüştürülemez">Geri Dönüştürülemez</button>
+               </div>
+               <div id="gameResult" class="mt-4 font-bold text-lg"></div>
+               <button id="nextQuestion" onclick="nextGameQuestion()" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition mt-4 hidden">Sonraki Madde</button>
+             </div>
+           </div>
+         `;
+         startRecyclingGame(section.questions);
+       } else if (section.gameType === 'weather') {
+         container.innerHTML = `
+           <div class="text-center mb-6">
+             <p class="text-gray-700 mb-4">Bu hava durumunda ne yapabiliriz?</p>
+             <div id="gameContainer" class="mb-4">
+               <div class="text-4xl font-bold text-sky-600 mb-4" id="weatherText">güneşli</div>
+               <div class="grid grid-cols-2 gap-3 max-w-xs mx-auto mb-4">
+                 <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-lg" data-activity="parka gitmek">Parka gitmek</button>
+                 <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-lg" data-activity="evde kalmak">Evde kalmak</button>
+                 <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-lg" data-activity="kardan adam yapmak">Kardan adam yapmak</button>
+                 <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-lg" data-activity="uçurtma uçurmak">Uçurtma uçurmak</button>
+               </div>
+               <div id="gameResult" class="mt-4 font-bold text-lg"></div>
+               <button id="nextQuestion" onclick="nextGameQuestion()" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition mt-4 hidden">Sonraki Hava</button>
+             </div>
+           </div>
+         `;
+         startWeatherGame(section.questions);
+       } else if (section.gameType === 'seasons') {
+         container.innerHTML = `
+           <div class="text-center mb-6">
+             <p class="text-gray-700 mb-4">Bu mevsimde ne yapabiliriz?</p>
+             <div id="gameContainer" class="mb-4">
+               <div class="text-4xl font-bold text-orange-600 mb-4" id="seasonText">ilkbahar</div>
+               <div class="grid grid-cols-2 gap-3 max-w-xs mx-auto mb-4">
+                 <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-lg" data-activity="çiçek toplamak">Çiçek toplamak</button>
+                 <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-lg" data-activity="denize gitmek">Denize gitmek</button>
+                 <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-lg" data-activity="yaprak toplamak">Yaprak toplamak</button>
+                 <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-lg" data-activity="kardan adam yapmak">Kardan adam yapmak</button>
+               </div>
+               <div id="gameResult" class="mt-4 font-bold text-lg"></div>
+               <button id="nextQuestion" onclick="nextGameQuestion()" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition mt-4 hidden">Sonraki Mevsim</button>
+             </div>
+           </div>
+         `;
+         startSeasonsGame(section.questions);
+       } else if (section.gameType === 'matterStates') {
+         container.innerHTML = `
+           <div class="text-center mb-6">
+             <p class="text-gray-700 mb-4">Aşağıdaki madde hangi haldedir?</p>
+             <div id="gameContainer" class="mb-4">
+               <div class="text-4xl font-bold text-purple-600 mb-4" id="matterText">taş</div>
+               <div class="grid grid-cols-3 gap-3 max-w-xs mx-auto mb-4">
+                 <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-lg" data-state="katı">Katı</button>
+                 <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-lg" data-state="sıvı">Sıvı</button>
+                 <button class="game-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-lg" data-state="gaz">Gaz</button>
+               </div>
+               <div id="gameResult" class="mt-4 font-bold text-lg"></div>
+               <button id="nextQuestion" onclick="nextGameQuestion()" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition mt-4 hidden">Sonraki Madde</button>
+             </div>
+           </div>
+         `;
+         startMatterStatesGame(section.questions);
+       }
+    }
+
+    // Test render et
+    function renderTest(section, container) {
+      let testHTML = '<div id="testContainer">';
+      
+      section.questions.forEach((q, index) => {
+        testHTML += `
+          <div id="question${index + 1}" class="mb-6">
+            <p class="text-lg font-medium text-gray-800 mb-4">${q.question}</p>
+            <div class="space-y-2">
+        `;
+        
+        q.options.forEach((option, optIndex) => {
+          const letter = String.fromCharCode(65 + optIndex); // A, B, C, D
+          testHTML += `
+            <label class="flex items-center">
+              <input type="radio" name="q${index + 1}" value="${letter}" class="mr-2">
+              <span>${option}</span>
+            </label>
+          `;
+        });
+        
+        testHTML += `
+            </div>
+          </div>
+        `;
+      });
+      
+      testHTML += `
+        <button onclick="checkTest()" class="bg-${currentLesson.color}-600 text-white px-6 py-2 rounded hover:bg-${currentLesson.color}-700 transition">Testi Bitir</button>
+      </div>
+      <div id="testResult" class="mt-4 p-4 rounded hidden"></div>
+      <button onclick="completeSection(3)" class="bg-${currentLesson.color}-600 text-white px-6 py-2 rounded hover:bg-${currentLesson.color}-700 transition mt-4 hidden" id="completeTestBtn">Bu Bölümü Tamamladım</button>
+      `;
+      
+      container.innerHTML = testHTML;
+    }
+
+    // Oyun fonksiyonları
+    function startCountingGame(questions) {
+      window.gameQuestions = questions;
+      window.gameType = 'counting';
+      nextGameQuestion();
+    }
+
+    function startAdditionGame(questions) {
+      window.gameQuestions = questions;
+      window.gameType = 'addition';
+      nextGameQuestion();
+    }
+
+    function startLetterGame(questions) {
+      window.gameQuestions = questions;
+      window.gameType = 'letters';
+      nextGameQuestion();
+    }
+
+    function startSubtractionGame(questions) {
+      window.gameQuestions = questions;
+      window.gameType = 'subtraction';
+      nextGameQuestion();
+    }
+
+    function startMultiplicationGame(questions) {
+      window.gameQuestions = questions;
+      window.gameType = 'multiplication';
+      nextGameQuestion();
+    }
+
+    function startMultiplicationGame(questions) {
+      window.gameQuestions = questions;
+      window.gameType = 'multiplication';
+      nextGameQuestion();
+    }
+
+    function startMultiplicationGame(questions) {
+      window.gameQuestions = questions;
+      window.gameType = 'multiplication';
+      nextGameQuestion();
+    }
+
+    function startWordProblemGame(questions) {
+      window.gameQuestions = questions;
+      window.gameType = 'wordProblems';
+      nextGameQuestion();
+    }
+
+    function startDivisionGame(questions) {
+      window.gameQuestions = questions;
+      window.gameType = 'division';
+      nextGameQuestion();
+    }
+
+    function startSyllablesGame(questions) {
+      window.gameQuestions = questions;
+      window.gameType = 'syllables';
+      nextGameQuestion();
+    }
+
+    function startWordTypesGame(questions) {
+      window.gameQuestions = questions;
+      window.gameType = 'wordTypes';
+      nextGameQuestion();
+    }
+
+    function startAnimalsGame(questions) {
+      window.gameQuestions = questions;
+      window.gameType = 'animals';
+      nextGameQuestion();
+    }
+
+    function startPlantsGame(questions) {
+      window.gameQuestions = questions;
+      window.gameType = 'plants';
+      nextGameQuestion();
+    }
+
+    function startFamilyGame(questions) {
+      window.gameQuestions = questions;
+      window.gameType = 'family';
+      nextGameQuestion();
+    }
+
+    function startRulesGame(questions) {
+      window.gameQuestions = questions;
+      window.gameType = 'rules';
+      nextGameQuestion();
+    }
+
+    function startBodyPartsGame(questions) {
+      window.gameQuestions = questions;
+      window.gameType = 'bodyParts';
+      nextGameQuestion();
+    }
+
+    function startCleanlinessGame(questions) {
+      window.gameQuestions = questions;
+      window.gameType = 'cleanliness';
+      nextGameQuestion();
+    }
+
+    function startRecyclingGame(questions) {
+      window.gameQuestions = questions;
+      window.gameType = 'recycling';
+      nextGameQuestion();
+    }
+
+    function startWeatherGame(questions) {
+      window.gameQuestions = questions;
+      window.gameType = 'weather';
+      nextGameQuestion();
+    }
+
+    function startSeasonsGame(questions) {
+      window.gameQuestions = questions;
+      window.gameType = 'seasons';
+      nextGameQuestion();
+    }
+
+    function startMatterStatesGame(questions) {
+      window.gameQuestions = questions;
+      window.gameType = 'matterStates';
+      nextGameQuestion();
+    }
+
+    function nextGameQuestion() {
+      if (currentGameQuestion >= window.gameQuestions.length) {
+        currentGameQuestion = 0;
+      }
+      
+      const question = window.gameQuestions[currentGameQuestion];
+      
+      if (window.gameType === 'counting') {
+        const objectsContainer = document.getElementById('objects');
+        objectsContainer.innerHTML = '';
+        
+        for (let i = 0; i < question.count; i++) {
+          const object = document.createElement('div');
+          object.className = 'w-8 h-8 bg-red-500 rounded-full';
+          objectsContainer.appendChild(object);
+        }
+      } else if (window.gameType === 'addition') {
+        document.getElementById('num1').textContent = question.num1;
+        document.getElementById('num2').textContent = question.num2;
+      } else if (window.gameType === 'letters') {
+        document.getElementById('currentLetter').textContent = question.letter;
+      } else if (window.gameType === 'subtraction') {
+        document.getElementById('num1').textContent = question.num1;
+        document.getElementById('num2').textContent = question.num2;
+      } else if (window.gameType === 'multiplication') {
+        document.getElementById('multiplier').textContent = question.multiplier;
+      } else if (window.gameType === 'multiplication3') {
+        document.getElementById('multiplier').textContent = question.multiplier;
+      } else if (window.gameType === 'wordProblems') {
+        document.getElementById('problem').textContent = question.problem;
+      } else if (window.gameType === 'division') {
+        document.getElementById('dividend').textContent = question.dividend;
+        document.getElementById('divisor').textContent = question.divisor;
+      } else if (window.gameType === 'syllables') {
+        document.getElementById('currentWord').textContent = question.word;
+      } else if (window.gameType === 'wordTypes') {
+        document.getElementById('currentWord').textContent = question.word;
+      } else if (window.gameType === 'animals') {
+        document.getElementById('animalText').textContent = question.animal;
+      } else if (window.gameType === 'plants') {
+        document.getElementById('plantText').textContent = question.plant;
+      } else if (window.gameType === 'family') {
+        document.getElementById('familyText').textContent = question.member;
+      } else if (window.gameType === 'rules') {
+        document.getElementById('ruleText').textContent = question.rule;
+      } else if (window.gameType === 'bodyParts') {
+        document.getElementById('bodyPartText').textContent = question.part;
+      } else if (window.gameType === 'cleanliness') {
+        document.getElementById('cleanlinessText').textContent = question.action;
+      } else if (window.gameType === 'recycling') {
+        document.getElementById('recyclingText').textContent = question.item;
+      } else if (window.gameType === 'weather') {
+        document.getElementById('weatherText').textContent = question.weather;
+      } else if (window.gameType === 'seasons') {
+        document.getElementById('seasonText').textContent = question.season;
+      } else if (window.gameType === 'matterStates') {
+        document.getElementById('matterText').textContent = question.substance;
+      } else if (window.gameType === 'multiplication3') {
+        document.getElementById('multiplier').textContent = question.multiplier;
+      } else if (window.gameType === 'wordProblems') {
+        document.getElementById('problem').textContent = question.problem;
+      } else if (window.gameType === 'division') {
+        document.getElementById('dividend').textContent = question.dividend;
+        document.getElementById('divisor').textContent = question.divisor;
+      } else if (window.gameType === 'syllables') {
+        document.getElementById('currentWord').textContent = question.word;
+      } else if (window.gameType === 'wordTypes') {
+        document.getElementById('currentWord').textContent = question.word;
+      } else if (window.gameType === 'animals') {
+        document.getElementById('currentAnimal').textContent = question.animal;
+      } else if (window.gameType === 'plants') {
+        document.getElementById('currentPlant').textContent = question.plant;
+      } else if (window.gameType === 'family') {
+        document.getElementById('currentMember').textContent = question.member;
+      } else if (window.gameType === 'rules') {
+        document.getElementById('currentRule').textContent = question.rule;
+      }
+      
+      // Butonları sıfırla
+      document.querySelectorAll('.game-btn').forEach(btn => {
+        btn.classList.remove('bg-green-500', 'bg-red-500');
+        btn.classList.add('bg-gray-200');
+        btn.disabled = false;
+      });
+      
+      document.getElementById('gameResult').textContent = '';
+      document.getElementById('nextQuestion').classList.add('hidden');
+      
+      // Buton tıklama olayları
+      document.querySelectorAll('.game-btn').forEach(btn => {
+        btn.onclick = function() {
+          let isCorrect = false;
+          
+          if (window.gameType === 'counting') {
+            const selectedNumber = parseInt(this.dataset.number);
+            isCorrect = selectedNumber === question.answer;
+          } else if (window.gameType === 'addition') {
+            const selectedAnswer = parseInt(this.dataset.answer);
+            isCorrect = selectedAnswer === question.answer;
+          } else if (window.gameType === 'letters') {
+            const selectedLetter = this.dataset.letter;
+            isCorrect = selectedLetter === question.answer;
+          } else if (window.gameType === 'subtraction') {
+            const selectedAnswer = parseInt(this.dataset.answer);
+            isCorrect = selectedAnswer === question.answer;
+          } else if (window.gameType === 'multiplication') {
+            const selectedAnswer = parseInt(this.dataset.answer);
+            isCorrect = selectedAnswer === question.answer;
+          } else if (window.gameType === 'multiplication3') {
+            const selectedAnswer = parseInt(this.dataset.answer);
+            isCorrect = selectedAnswer === question.answer;
+          } else if (window.gameType === 'wordProblems') {
+            const selectedAnswer = parseInt(this.dataset.answer);
+            isCorrect = selectedAnswer === question.answer;
+          } else if (window.gameType === 'division') {
+            const selectedAnswer = parseInt(this.dataset.answer);
+            isCorrect = selectedAnswer === question.answer;
+          } else if (window.gameType === 'syllables') {
+            const selectedAnswer = parseInt(this.dataset.answer);
+            isCorrect = selectedAnswer === question.answer;
+          } else if (window.gameType === 'wordTypes') {
+            const selectedType = this.dataset.type;
+            isCorrect = selectedType === question.answer;
+          } else if (window.gameType === 'animals') {
+            const selectedHabitat = this.dataset.habitat;
+            isCorrect = selectedHabitat === question.answer;
+          } else if (window.gameType === 'plants') {
+            const selectedType = this.dataset.type;
+            isCorrect = selectedType === question.answer;
+          } else if (window.gameType === 'family') {
+            const selectedSide = this.dataset.side;
+            isCorrect = selectedSide === question.answer;
+          } else if (window.gameType === 'rules') {
+            const selectedPlace = this.dataset.place;
+            isCorrect = selectedPlace === question.answer;
+          } else if (window.gameType === 'bodyParts') {
+            const selectedFunction = this.dataset.function;
+            isCorrect = selectedFunction === question.answer;
+          } else if (window.gameType === 'cleanliness') {
+            const selectedTime = this.dataset.time;
+            isCorrect = selectedTime === question.answer;
+          } else if (window.gameType === 'recycling') {
+            const selectedType = this.dataset.type;
+            isCorrect = selectedType === question.answer;
+          } else if (window.gameType === 'weather') {
+            const selectedActivity = this.dataset.activity;
+            isCorrect = selectedActivity === question.answer;
+          } else if (window.gameType === 'seasons') {
+            const selectedActivity = this.dataset.activity;
+            isCorrect = selectedActivity === question.answer;
+          } else if (window.gameType === 'matterStates') {
+            const selectedState = this.dataset.state;
+            isCorrect = selectedState === question.answer;
+          } else if (window.gameType === 'multiplication3') {
+            const selectedAnswer = parseInt(this.dataset.answer);
+            isCorrect = selectedAnswer === question.answer;
+          } else if (window.gameType === 'wordProblems') {
+            const selectedAnswer = parseInt(this.dataset.answer);
+            isCorrect = selectedAnswer === question.answer;
+          } else if (window.gameType === 'division') {
+            const selectedAnswer = parseInt(this.dataset.answer);
+            isCorrect = selectedAnswer === question.answer;
+          } else if (window.gameType === 'syllables') {
+            const selectedAnswer = parseInt(this.dataset.answer);
+            isCorrect = selectedAnswer === question.answer;
+          } else if (window.gameType === 'wordTypes') {
+            const selectedAnswer = this.dataset.type;
+            isCorrect = selectedAnswer === question.answer;
+          } else if (window.gameType === 'animals') {
+            const selectedAnswer = this.dataset.animal;
+            isCorrect = selectedAnswer === question.answer;
+          } else if (window.gameType === 'plants') {
+            const selectedAnswer = this.dataset.plant;
+            isCorrect = selectedAnswer === question.answer;
+          } else if (window.gameType === 'family') {
+            const selectedAnswer = this.dataset.member;
+            isCorrect = selectedAnswer === question.answer;
+          } else if (window.gameType === 'rules') {
+            const selectedAnswer = this.dataset.rule;
+            isCorrect = selectedAnswer === question.answer;
+          }
+          
+          if (isCorrect) {
+            this.classList.remove('bg-gray-200');
+            this.classList.add('bg-green-500');
+            document.getElementById('gameResult').textContent = '✅ Doğru! Tebrikler!';
+            document.getElementById('gameResult').className = 'mt-4 font-bold text-lg text-green-600';
+          } else {
+            this.classList.remove('bg-gray-200');
+            this.classList.add('bg-red-500');
+            const correctAnswer = question.answer;
+            document.getElementById('gameResult').textContent = `❌ Yanlış! Doğru cevap: ${correctAnswer}`;
+            document.getElementById('gameResult').className = 'mt-4 font-bold text-lg text-red-600';
+          }
+          
+          // Diğer butonları devre dışı bırak
+          document.querySelectorAll('.game-btn').forEach(b => b.disabled = true);
+          document.getElementById('nextQuestion').classList.remove('hidden');
+        };
+      });
+      
+      currentGameQuestion++;
+    }
+
+    // Test kontrolü
+    function checkTest() {
+      const lessonKey = getLessonFromURL();
+      const lesson = lessonsDatabase[lessonKey];
+      const testSection = lesson.sections.find(s => s.type === 'test');
+      
+      let correct = 0;
+      let total = testSection.questions.length;
+      
+      testSection.questions.forEach((q, index) => {
+        const selected = document.querySelector(`input[name="q${index + 1}"]:checked`);
+        if (selected && selected.value === q.correct) {
+          correct++;
+        }
+      });
+      
+      const percentage = Math.round((correct / total) * 100);
+      const resultDiv = document.getElementById('testResult');
+      resultDiv.classList.remove('hidden');
+      
+      if (percentage >= 70) {
+        resultDiv.className = 'mt-4 p-4 rounded bg-green-100 text-green-800';
+        resultDiv.innerHTML = `🎉 Tebrikler! ${correct}/${total} doğru cevap (%${percentage})`;
+        document.getElementById('completeTestBtn').classList.remove('hidden');
+      } else {
+        resultDiv.className = 'mt-4 p-4 rounded bg-red-100 text-red-800';
+        resultDiv.innerHTML = `😔 ${correct}/${total} doğru cevap (%${percentage}). Tekrar deneyin!`;
+      }
+    }
+
+    // Bölüm tamamlama
+    function completeSection(sectionNumber) {
+      if (!document.getElementById(`section${sectionNumber}`).classList.contains('completed')) {
+        completedSections++;
+        document.getElementById(`section${sectionNumber}`).classList.add('completed');
+        document.getElementById(`section${sectionNumber}`).style.opacity = '0.7';
+        updateProgress();
+      }
+    }
+
+    // İlerleme güncelleme
+    function updateProgress() {
+      const progress = Math.round((completedSections / currentLesson.sections.length) * 100);
+      document.getElementById('progressBar').style.width = progress + '%';
+      document.getElementById('progressText').textContent = `${completedSections}/${currentLesson.sections.length} tamamlandı`;
+      
+      if (completedSections === currentLesson.sections.length) {
+        document.getElementById('completeLesson').classList.remove('hidden');
+      }
+    }
+
+    // Dersi tamamlama
+    function completeLesson() {
+      const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+      const userProgress = JSON.parse(localStorage.getItem('userProgress') || '{}');
+      
+      // Bu dersin ilerlemesini kaydet
+      const lessonKey = getLessonFromURL();
+      userProgress[lessonKey] = 1;
+      localStorage.setItem('userProgress', JSON.stringify(userProgress));
+      
+      // İstatistikleri güncelle
+      const userStats = currentUser.stats || { lessons: 0, books: 0, animations: 0 };
+      userStats.lessons += 1;
+      currentUser.stats = userStats;
+      localStorage.setItem('currentUser', JSON.stringify(currentUser));
+      
+      window.notifications.show(`🎉 Tebrikler! "${currentLesson.title}" dersini başarıyla tamamladın!`, 'success');
+      setTimeout(() => {
+        window.location.href = 'derslerim.html';
+      }, 2000);
+    }
+
+    // Sayfa yüklendiğinde
+    document.addEventListener('DOMContentLoaded', function() {
+      const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+      
+      if (!currentUser) {
+        window.notifications.show('Giriş yapmamışsın! Lütfen önce giriş yap.', 'warning');
+        setTimeout(() => {
+          window.location.href = 'ogrenci-giris.html';
+        }, 3000);
+        return;
+      }
+
+      // Çıkış yapma
+      document.getElementById('logoutBtn').addEventListener('click', function() {
+        localStorage.removeItem('currentUser');
+        window.location.href = 'index.html';
+      });
+
+      // Dersi yükle
+      loadLesson();
+    });
+  </script>
+</body>
+</html> 

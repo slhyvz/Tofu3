@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🔬 Bilim Deneyleri - Tofu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <!-- GSAP CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <style>
+    .experiment-card {
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: 3px solid #e5e7eb;
+      background: linear-gradient(135deg, #fff, #f8fafc);
+    }
+    
+    .experiment-card:hover {
+      transform: translateY(-8px) scale(1.03);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+      border-color: #8b5cf6;
+    }
+    
+    .experiment-card.selected {
+      border-color: #8b5cf6;
+      background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
+      box-shadow: 0 10px 25px rgba(139, 92, 246, 0.3);
+    }
+    
+    .experiment-card.selected::before {
+      content: '🔬';
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      background: #8b5cf6;
+      color: white;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+    
+    .reading-area {
+      background: linear-gradient(135deg, #f4f1eb, #e8e4d9);
+      border: 3px solid #8b4513;
+      border-radius: 15px;
+      min-height: 700px;
+      position: relative;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      padding: 20px;
+    }
+    
+    .book-spine {
+      position: absolute;
+      left: -15px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 30px;
+      height: 80%;
+      background: linear-gradient(90deg, #8b4513, #a0522d);
+      border-radius: 5px 0 0 5px;
+      box-shadow: inset -2px 0 5px rgba(0, 0, 0, 0.3);
+    }
+    
+    .book-spine::after {
+      content: '';
+      position: absolute;
+      top: 20%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 20px;
+      height: 60%;
+      background: linear-gradient(90deg, #d2691e, #cd853f);
+      border-radius: 3px;
+    }
+    
+    .page {
+      background: linear-gradient(135deg, #fffef7, #faf9f0);
+      border-radius: 8px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      padding: 50px;
+      margin: 20px;
+      min-height: 600px;
+      position: relative;
+      border: 1px solid #e6e0d1;
+      font-family: 'Crimson Text', 'Georgia', serif;
+    }
+    
+    .page::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #8b4513, #a0522d);
+      border-radius: 8px 8px 0 0;
+    }
+    
+    .page-content {
+      position: relative;
+      z-index: 2;
+    }
+    
+    .page-title {
+      font-size: 32px;
+      font-weight: bold;
+      color: #2c1810;
+      text-align: center;
+      margin-bottom: 40px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+      font-family: 'Crimson Text', 'Georgia', serif;
+      letter-spacing: 1px;
+    }
+    
+    .page-text {
+      font-size: 20px;
+      line-height: 2.0;
+      color: #1a0f0a;
+      text-align: justify;
+      margin-bottom: 40px;
+      font-family: 'Crimson Text', 'Georgia', serif;
+      text-indent: 30px;
+      letter-spacing: 0.5px;
+      font-weight: 400;
+    }
+    
+    .page-illustration {
+      text-align: center;
+      font-size: 48px;
+      margin: 20px 0;
+      filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.2));
+    }
+    
+    .page-number {
+      position: absolute;
+      bottom: 20px;
+      right: 30px;
+      font-size: 16px;
+      color: #8b4513;
+      font-weight: bold;
+      font-family: 'Crimson Text', 'Georgia', serif;
+      background: rgba(255, 255, 255, 0.8);
+      padding: 5px 10px;
+      border-radius: 15px;
+      border: 1px solid #e6e0d1;
+    }
+    
+    .page-footer {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 40px;
+      background: linear-gradient(90deg, #8b4513, #a0522d);
+      border-radius: 0 0 8px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 12px;
+      font-weight: bold;
+      font-family: 'Crimson Text', 'Georgia', serif;
+    }
+    
+    .bookmark {
+      position: absolute;
+      top: -10px;
+      right: 20px;
+      width: 30px;
+      height: 50px;
+      background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+      border-radius: 0 0 15px 15px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+      z-index: 10;
+    }
+    
+    .bookmark::after {
+      content: '';
+      position: absolute;
+      top: 5px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 8px solid transparent;
+      border-right: 8px solid transparent;
+      border-bottom: 12px solid #fff;
+    }
+    
+    .materials-list {
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      border: 3px solid #f59e0b;
+      border-radius: 15px;
+      padding: 20px;
+      margin: 15px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .materials-list::before {
+      content: '🧪';
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      font-size: 60px;
+      opacity: 0.1;
+      animation: rotate 4s linear infinite;
+    }
+    
+    @keyframes rotate {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    .materials-list h3 {
+      font-size: 20px;
+      font-weight: bold;
+      color: #92400e;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+    
+    .materials-list ul {
+      list-style: none;
+      padding: 0;
+    }
+    
+    .materials-list li {
+      padding: 8px 0;
+      border-bottom: 1px solid #fbbf24;
+      font-size: 16px;
+      color: #78350f;
+    }
+    
+    .materials-list li:last-child {
+      border-bottom: none;
+    }
+    
+    .materials-list li::before {
+      content: '🧪';
+      margin-right: 10px;
+    }
+    
+    .steps-list {
+      background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+      border: 3px solid #10b981;
+      border-radius: 15px;
+      padding: 20px;
+      margin: 15px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .steps-list::before {
+      content: '📋';
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      font-size: 60px;
+      opacity: 0.1;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.1; }
+      50% { transform: scale(1.1); opacity: 0.2; }
+    }
+    
+    .steps-list h3 {
+      font-size: 20px;
+      font-weight: bold;
+      color: #065f46;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+    
+    .steps-list ol {
+      padding-left: 20px;
+    }
+    
+    .steps-list li {
+      padding: 10px 0;
+      font-size: 16px;
+      color: #064e3b;
+      line-height: 1.6;
+    }
+    
+    .safety-warning {
+      background: linear-gradient(135deg, #fef2f2, #fee2e2);
+      border: 3px solid #ef4444;
+      border-radius: 15px;
+      padding: 20px;
+      margin: 15px 0;
+      position: relative;
+      overflow: hidden;
+      animation: shake 3s ease-in-out infinite;
+    }
+    
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      10%, 30%, 50%, 70%, 90% { transform: translateX(-2px); }
+      20%, 40%, 60%, 80% { transform: translateX(2px); }
+    }
+    
+    .safety-warning h3 {
+      font-size: 20px;
+      font-weight: bold;
+      color: #991b1b;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+    
+    .safety-warning p {
+      font-size: 16px;
+      color: #7f1d1d;
+      line-height: 1.6;
+    }
+    
+    .experiment-result {
+      background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+      border: 3px solid #0ea5e9;
+      border-radius: 15px;
+      padding: 20px;
+      margin: 15px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .experiment-result::before {
+      content: '🔬';
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      font-size: 60px;
+      opacity: 0.1;
+      animation: float 3s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    .experiment-result h3 {
+      font-size: 20px;
+      font-weight: bold;
+      color: #0c4a6e;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+    
+    .experiment-result p {
+      font-size: 16px;
+      color: #0f172a;
+      line-height: 1.6;
+    }
+    
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: #e5e7eb;
+      border-radius: 4px;
+      overflow: hidden;
+      margin: 10px 0;
+    }
+    
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #3b82f6, #1d4ed8);
+      border-radius: 4px;
+      transition: width 0.3s ease;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 min-h-screen">
+
+  <!-- Navbar -->
+  <nav class="w-full bg-white sticky top-0 z-50 shadow-sm">
+    <div class="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
+      <a href="index.html" class="flex items-center space-x-3 hover:opacity-80 transition">
+        <div class="relative">
+          <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center">
+            <span class="text-2xl">🦉</span>
+          </div>
+          <div class="absolute -top-1 -right-1 w-6 h-6 bg-yellow-400 rounded-full flex items-center justify-center text-xs font-bold">
+            4
+          </div>
+        </div>
+        <span class="text-2xl font-bold text-green-600">Tofu</span>
+      </a>
+      
+      <div class="flex items-center space-x-6">
+        <a href="index.html" class="text-gray-700 hover:text-green-600 font-medium transition">Ana Sayfa</a>
+        <a href="veli-dashboard.html" class="text-gray-700 hover:text-green-600 font-medium transition">Veli Paneli</a>
+        <a href="story-library.html" class="text-gray-700 hover:text-green-600 font-medium transition">Hikaye Kitaplığı</a>
+        <a href="drawing-game.html" class="text-gray-700 hover:text-green-600 font-medium transition">Çizim Oyunu</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="py-16 bg-gradient-to-r from-blue-600 to-purple-600 text-white">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+      <h1 class="text-5xl md:text-7xl font-bold mb-8">
+        🔬 Bilim Deneyleri
+      </h1>
+      <p class="text-2xl mb-8 text-blue-100">
+        Evde yapabileceğiniz eğlenceli ve güvenli deneyler!
+      </p>
+      <div class="flex flex-wrap justify-center gap-4 text-lg">
+        <span class="bg-white bg-opacity-20 px-4 py-2 rounded-full">🧪 Kimya</span>
+        <span class="bg-white bg-opacity-20 px-4 py-2 rounded-full">⚡ Fizik</span>
+        <span class="bg-white bg-opacity-20 px-4 py-2 rounded-full">🌱 Biyoloji</span>
+        <span class="bg-white bg-opacity-20 px-4 py-2 rounded-full">🌍 Yer Bilimi</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Deney Kategorileri -->
+  <section class="py-16 bg-white">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-4xl font-bold text-gray-900 mb-4 text-center">🔬 Deney Kategorileri</h2>
+      <p class="text-xl text-gray-600 mb-12 text-center">
+        İstediğiniz kategoriden deney seçin!
+      </p>
+      
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-12">
+        <button onclick="filterExperiments('all')" class="bg-blue-500 text-white px-6 py-4 rounded-xl font-bold hover:bg-blue-600 transition shadow-lg transform hover:scale-105">
+          🧪 Tümü
+        </button>
+        <button onclick="filterExperiments('chemistry')" class="bg-green-500 text-white px-6 py-4 rounded-xl font-bold hover:bg-green-600 transition shadow-lg transform hover:scale-105">
+          ⚗️ Kimya
+        </button>
+        <button onclick="filterExperiments('physics')" class="bg-purple-500 text-white px-6 py-4 rounded-xl font-bold hover:bg-purple-600 transition shadow-lg transform hover:scale-105">
+          ⚡ Fizik
+        </button>
+        <button onclick="filterExperiments('biology')" class="bg-yellow-500 text-white px-6 py-4 rounded-xl font-bold hover:bg-yellow-600 transition shadow-lg transform hover:scale-105">
+          🌱 Biyoloji
+        </button>
+      </div>
+      
+      <!-- Deney Kartları -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="experimentsGrid">
+        <!-- Deneyler JavaScript ile yüklenecek -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Deney Detay Modalı -->
+  <div id="experimentModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+      <!-- Modal Header -->
+      <div class="p-8 border-b border-gray-200">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center space-x-3">
+            <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center">
+              <span class="text-2xl">🔬</span>
+            </div>
+            <div>
+              <h2 class="text-2xl font-bold text-gray-900" id="modalTitle">Deney Başlığı</h2>
+              <p class="text-gray-600" id="modalCategory">Kategori</p>
+            </div>
+          </div>
+          <button id="closeModal" class="text-gray-400 hover:text-gray-600 text-2xl">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal Content -->
+      <div class="p-8">
+        <div class="reading-area" id="experimentArea">
+          <!-- Deney içeriği JavaScript ile yüklenecek -->
+        </div>
+        
+        <!-- Deney Kontrolleri -->
+        <div class="flex items-center justify-between mt-6">
+          <div class="flex items-center space-x-4">
+            <button onclick="previousStep()" class="bg-blue-600 text-white px-6 py-3 rounded-xl font-bold hover:bg-blue-700 transition shadow-lg transform hover:scale-105">
+              ← Önceki Adım
+            </button>
+            <div class="bg-blue-50 border-2 border-blue-200 rounded-xl px-4 py-2">
+              <span class="text-sm text-blue-800 font-bold">
+                Adım <span id="currentStep">1</span> / <span id="totalSteps">1</span>
+              </span>
+            </div>
+            <button onclick="nextStep()" class="bg-blue-600 text-white px-6 py-3 rounded-xl font-bold hover:bg-blue-700 transition shadow-lg transform hover:scale-105">
+              Sonraki Adım →
+            </button>
+          </div>
+          <div class="flex items-center space-x-4">
+            <button onclick="startExperiment()" class="bg-green-600 text-white px-6 py-3 rounded-xl font-bold hover:bg-green-700 transition shadow-lg transform hover:scale-105" id="startBtn">
+              🚀 Deneyi Başlat
+            </button>
+            <button onclick="resetExperiment()" class="bg-red-500 text-white px-6 py-3 rounded-xl font-bold hover:bg-red-600 transition shadow-lg transform hover:scale-105">
+              🔄 Sıfırla
+            </button>
+          </div>
+        </div>
+        
+        <!-- İlerleme Çubuğu -->
+        <div class="mt-6">
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- API Service -->
+  <script src="static/js/api.js"></script>
+
+  <script>
+    // Deney verileri
+    const experiments = [
+      {
+        id: 1,
+        title: "Renkli Süt Deneyi",
+        category: "chemistry",
+        difficulty: "Kolay",
+        duration: "10 dakika",
+        age: "5-10",
+        icon: "🥛",
+        description: "Süt ve gıda boyası ile renkli desenler oluşturun!",
+        materials: [
+          "1 bardak süt",
+          "Gıda boyası (3-4 farklı renk)",
+          "Sıvı bulaşık deterjanı",
+          "Pamuklu çubuk",
+          "Düz tabak"
+        ],
+        steps: [
+          "Tabağa sütü dökün",
+          "Sütün üzerine farklı renklerde gıda boyası damlatın",
+          "Pamuklu çubuğu deterjana batırın",
+          "Çubuğu sütün ortasına dokundurun",
+          "Renklerin dans ettiğini izleyin!"
+        ],
+        safety: "Deterjanı yutmayın ve deney sonrası ellerinizi yıkayın.",
+        result: "Sütteki yağ molekülleri deterjanla etkileşime girerek renkli desenler oluşturur.",
+        explanation: "Sütte yağ damlacıkları vardır. Deterjan bu yağları parçalar ve renklerin hareket etmesini sağlar."
+      },
+      {
+        id: 2,
+        title: "Balon Şişirme Deneyi",
+        category: "chemistry",
+        difficulty: "Orta",
+        duration: "15 dakika",
+        age: "7-12",
+        icon: "🎈",
+        description: "Kimyasal reaksiyonla balon şişirin!",
+        materials: [
+          "1 adet balon",
+          "1 şişe su",
+          "1 paket kuru maya",
+          "2 yemek kaşığı şeker",
+          "Ilık su"
+        ],
+        steps: [
+          "Şişeye ılık su dökün",
+          "Şekeri ekleyin ve karıştırın",
+          "Kuru mayayı ekleyin",
+          "Balonu şişenin ağzına geçirin",
+          "20-30 dakika bekleyin"
+        ],
+        safety: "Maya yutmayın ve deney sonrası ellerinizi yıkayın.",
+        result: "Maya şekeri parçalayarak karbondioksit gazı üretir ve balon şişer.",
+        explanation: "Maya bir canlıdır ve şekeri yiyerek karbondioksit gazı üretir."
+      },
+      {
+        id: 3,
+        title: "Mıknatıs Deneyi",
+        category: "physics",
+        difficulty: "Kolay",
+        duration: "5 dakika",
+        age: "4-8",
+        icon: "🧲",
+        description: "Mıknatısın gücünü keşfedin!",
+        materials: [
+          "2 adet mıknatıs",
+          "Çeşitli metal eşyalar",
+          "Kağıt",
+          "Plastik eşyalar"
+        ],
+        steps: [
+          "Mıknatısları birbirine yaklaştırın",
+          "Farklı eşyaları mıknatısa yaklaştırın",
+          "Hangi eşyaların çekildiğini gözlemleyin",
+          "Mıknatısların hangi kısımlarının çektiğini test edin"
+        ],
+        safety: "Mıknatısları elektronik cihazlardan uzak tutun.",
+        result: "Mıknatıslar demir, nikel ve kobalt gibi metalleri çeker.",
+        explanation: "Mıknatıslar manyetik alan oluşturur ve ferromanyetik metalleri çeker."
+      },
+      {
+        id: 4,
+        title: "Bitki Büyütme",
+        category: "biology",
+        difficulty: "Kolay",
+        duration: "1 hafta",
+        age: "5-10",
+        icon: "🌱",
+        description: "Tohumdan bitki yetiştirin!",
+        materials: [
+          "Fasulye tohumu",
+          "Pamuk",
+          "Şeffaf kavanoz",
+          "Su",
+          "Güneş ışığı"
+        ],
+        steps: [
+          "Kavanozun dibine pamuk koyun",
+          "Pamukları ıslatın",
+          "Tohumu pamuğun üzerine koyun",
+          "Kavanozu güneşli bir yere koyun",
+          "Her gün su ekleyin"
+        ],
+        safety: "Tohumları yutmayın.",
+        result: "Tohum çimlenir ve küçük bir bitki haline gelir.",
+        explanation: "Tohum su ve ışık alınca büyümeye başlar."
+      },
+      {
+        id: 5,
+        title: "Volkan Deneyi",
+        category: "chemistry",
+        difficulty: "Orta",
+        duration: "20 dakika",
+        age: "8-12",
+        icon: "🌋",
+        description: "Küçük bir volkan yapın!",
+        materials: [
+          "Küçük şişe",
+          "Sirke",
+          "Karbonat",
+          "Gıda boyası",
+          "Deterjan"
+        ],
+        steps: [
+          "Şişeye sirke dökün",
+          "Gıda boyası ve deterjan ekleyin",
+          "Karbonatı ekleyin",
+          "Köpüğün çıktığını izleyin"
+        ],
+        safety: "Sirke gözlerinize gelmesin ve deney sonrası ellerinizi yıkayın.",
+        result: "Karbonat ve sirke tepkimeye girerek karbondioksit gazı üretir.",
+        explanation: "Asit-baz tepkimesi sonucu gaz çıkar ve köpük oluşur."
+      },
+      {
+        id: 6,
+        title: "Ses Dalgaları",
+        category: "physics",
+        difficulty: "Kolay",
+        duration: "10 dakika",
+        age: "6-10",
+        icon: "🔊",
+        description: "Ses dalgalarını görünür hale getirin!",
+        materials: [
+          "Hoparlör",
+          "Plastik torba",
+          "Tuz",
+          "Müzik çalar"
+        ],
+        steps: [
+          "Hoparlörün üzerine plastik torba koyun",
+          "Torbaya tuz serpin",
+          "Müziği açın",
+          "Tuzun dans ettiğini izleyin"
+        ],
+        safety: "Sesi çok yüksek açmayın.",
+        result: "Ses dalgaları tuzu hareket ettirir.",
+        explanation: "Ses dalgaları hava moleküllerini titreştirir ve tuzu hareket ettirir."
+      }
+    ];
+
+    let currentExperiment = null;
+    let currentStep = 0;
+    let isExperimentStarted = false;
+
+    // Sayfa yüklendiğinde
+    document.addEventListener('DOMContentLoaded', function() {
+      loadExperiments();
+      setupModal();
+    });
+
+    // Deneyleri yükle
+    function loadExperiments(filter = 'all') {
+      const grid = document.getElementById('experimentsGrid');
+      grid.innerHTML = '';
+
+      const filteredExperiments = filter === 'all' 
+        ? experiments 
+        : experiments.filter(exp => exp.category === filter);
+
+      filteredExperiments.forEach((experiment, index) => {
+        const card = document.createElement('div');
+        card.className = 'experiment-card relative rounded-xl p-6 hover:shadow-lg';
+        card.onclick = () => selectExperiment(experiment);
+
+        card.innerHTML = `
+          <div class="text-center mb-4">
+            <div class="text-5xl mb-3 animate-bounce">${experiment.icon}</div>
+            <h3 class="text-xl font-bold text-gray-900 mb-2">${experiment.title}</h3>
+            <p class="text-sm text-gray-600 mb-3">${experiment.description}</p>
+          </div>
+          <div class="space-y-2 text-sm">
+            <div class="flex justify-between items-center">
+              <span class="text-gray-600">Zorluk:</span>
+              <span class="font-bold text-blue-600 bg-blue-100 px-2 py-1 rounded-full text-xs">${experiment.difficulty}</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-gray-600">Süre:</span>
+              <span class="font-bold text-green-600 bg-green-100 px-2 py-1 rounded-full text-xs">${experiment.duration}</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-gray-600">Yaş:</span>
+              <span class="font-bold text-purple-600 bg-purple-100 px-2 py-1 rounded-full text-xs">${experiment.age}</span>
+            </div>
+          </div>
+        `;
+
+        grid.appendChild(card);
+        
+        // Kart animasyonu
+        gsap.from(card, {
+          duration: 0.6,
+          y: 50,
+          opacity: 0,
+          delay: index * 0.1,
+          ease: 'power2.out'
+        });
+      });
+    }
+
+    // Kategori filtreleme
+    function filterExperiments(category) {
+      // Tüm butonlardan active class'ını kaldır
+      document.querySelectorAll('.category-btn').forEach(btn => {
+        btn.classList.remove('bg-blue-600', 'bg-green-600', 'bg-purple-600', 'bg-yellow-600');
+        btn.classList.add('bg-blue-500', 'bg-green-500', 'bg-purple-500', 'bg-yellow-500');
+      });
+
+      // Tıklanan butona active class'ı ekle
+      event.target.classList.remove('bg-blue-500', 'bg-green-500', 'bg-purple-500', 'bg-yellow-500');
+      event.target.classList.add('bg-blue-600', 'bg-green-600', 'bg-purple-600', 'bg-yellow-600');
+
+      loadExperiments(category);
+    }
+
+    // Deney seç
+    function selectExperiment(experiment) {
+      currentExperiment = experiment;
+      currentStep = 0;
+      isExperimentStarted = false;
+
+      document.getElementById('modalTitle').textContent = experiment.title;
+      document.getElementById('modalCategory').textContent = getCategoryName(experiment.category);
+      
+      // Seçim animasyonu
+      gsap.to(event.target, {
+        scale: 0.95,
+        duration: 0.1,
+        yoyo: true,
+        repeat: 1,
+        onComplete: () => {
+          loadExperimentContent();
+          showModal();
+        }
+      });
+    }
+
+    // Kategori adını al
+    function getCategoryName(category) {
+      const names = {
+        'chemistry': '⚗️ Kimya',
+        'physics': '⚡ Fizik',
+        'biology': '🌱 Biyoloji'
+      };
+      return names[category] || category;
+    }
+
+    // Deney içeriğini yükle
+    function loadExperimentContent() {
+      const area = document.getElementById('experimentArea');
+      
+      area.innerHTML = `
+        <div class="book-spine"></div>
+        <div class="page">
+          <div class="bookmark"></div>
+          <div class="page-content">
+            <div class="page-title">${currentExperiment.title}</div>
+            <div class="page-illustration">${currentExperiment.icon}</div>
+            
+            <div class="materials-list">
+              <h3>🧪 Malzemeler</h3>
+              <ul>
+                ${currentExperiment.materials.map(material => `<li>${material}</li>`).join('')}
+              </ul>
+            </div>
+            
+            <div class="steps-list">
+              <h3>📋 Adımlar</h3>
+              <ol>
+                ${currentExperiment.steps.map((step, index) => 
+                  `<li class="${index === currentStep ? 'font-bold text-green-700 bg-green-100 p-2 rounded-lg' : ''}">${step}</li>`
+                ).join('')}
+              </ol>
+            </div>
+            
+            <div class="safety-warning">
+              <h3>⚠️ Güvenlik</h3>
+              <p>${currentExperiment.safety}</p>
+            </div>
+            
+            <div class="experiment-result">
+              <h3>🔬 Ne Olacak?</h3>
+              <p>${currentExperiment.result}</p>
+            </div>
+          </div>
+          <div class="page-number">${currentStep + 1}</div>
+          <div class="page-footer">
+            ${currentExperiment.title} - Sayfa ${currentStep + 1} / ${currentExperiment.steps.length}
+          </div>
+        </div>
+      `;
+
+      updateStepDisplay();
+      
+      // Animasyonları başlat
+      animateContent();
+    }
+    
+    // İçerik animasyonları
+    function animateContent() {
+      gsap.from('.materials-list', {
+        duration: 0.8,
+        x: -50,
+        opacity: 0,
+        delay: 0.2
+      });
+      
+      gsap.from('.steps-list', {
+        duration: 0.8,
+        x: 50,
+        opacity: 0,
+        delay: 0.4
+      });
+      
+      gsap.from('.safety-warning', {
+        duration: 0.8,
+        y: 30,
+        opacity: 0,
+        delay: 0.6
+      });
+      
+      gsap.from('.experiment-result', {
+        duration: 0.8,
+        y: 30,
+        opacity: 0,
+        delay: 0.8
+      });
+    }
+
+    // Modal işlevleri
+    function setupModal() {
+      const modal = document.getElementById('experimentModal');
+      const closeBtn = document.getElementById('closeModal');
+
+      closeBtn.addEventListener('click', hideModal);
+      modal.addEventListener('click', function(e) {
+        if (e.target === modal) {
+          hideModal();
+        }
+      });
+    }
+
+    function showModal() {
+      const modal = document.getElementById('experimentModal');
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      
+      // Modal açılış animasyonu
+      gsap.fromTo(modal.querySelector('.bg-white'), {
+        scale: 0.8,
+        opacity: 0,
+        y: 50
+      }, {
+        scale: 1,
+        opacity: 1,
+        y: 0,
+        duration: 0.5,
+        ease: 'back.out(1.7)'
+      });
+    }
+
+    function hideModal() {
+      document.getElementById('experimentModal').classList.add('hidden');
+      document.body.style.overflow = 'auto';
+    }
+
+    // Adım kontrolleri
+    function nextStep() {
+      if (currentStep < currentExperiment.steps.length - 1) {
+        currentStep++;
+        updateStepDisplay();
+        loadExperimentContent();
+      }
+    }
+
+    function previousStep() {
+      if (currentStep > 0) {
+        currentStep--;
+        updateStepDisplay();
+        loadExperimentContent();
+      }
+    }
+
+    function updateStepDisplay() {
+      document.getElementById('currentStep').textContent = currentStep + 1;
+      document.getElementById('totalSteps').textContent = currentExperiment.steps.length;
+      
+      const progress = ((currentStep + 1) / currentExperiment.steps.length) * 100;
+      document.getElementById('progressFill').style.width = progress + '%';
+    }
+
+    // Deney kontrolleri
+    function startExperiment() {
+      isExperimentStarted = true;
+      document.getElementById('startBtn').textContent = '⏸️ Duraklat';
+      document.getElementById('startBtn').onclick = pauseExperiment;
+      
+      // Animasyon efekti
+      gsap.to('.reading-area', {
+        scale: 1.02,
+        duration: 0.3,
+        yoyo: true,
+        repeat: 1
+      });
+    }
+
+    function pauseExperiment() {
+      isExperimentStarted = false;
+      document.getElementById('startBtn').textContent = '🚀 Deneyi Başlat';
+      document.getElementById('startBtn').onclick = startExperiment;
+    }
+
+    function resetExperiment() {
+      currentStep = 0;
+      isExperimentStarted = false;
+      document.getElementById('startBtn').textContent = '🚀 Deneyi Başlat';
+      document.getElementById('startBtn').onclick = startExperiment;
+      loadExperimentContent();
+    }
+
+    // GSAP animasyonları
+    gsap.from('.experiment-card', {
+      duration: 0.8,
+      y: 50,
+      opacity: 0,
+      stagger: 0.1,
+      ease: 'power2.out'
+    });
+  </script>
+</body>
+</html> 

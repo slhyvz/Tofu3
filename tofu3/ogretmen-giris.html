@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Öğretmen Giriş - Tofu</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lottie CDN -->
+  <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+  <!-- Supabase CDN -->
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  <!-- Supabase Config -->
+  <script src="supabase-config.js"></script>
+  <!-- API Service -->
+  <script src="static/js/api.js"></script>
+</head>
+<body class="bg-gradient-to-br from-blue-50 via-purple-50 to-green-50 min-h-screen flex items-center justify-center p-4">
+  <div class="max-w-md w-full">
+    <!-- Logo ve Başlık -->
+    <div class="text-center mb-8">
+      <div class="flex justify-center mb-6">
+        <div class="relative">
+          <!-- Tofu Logo - JPEG -->
+          <img src="logo/tofutr.jpeg" alt="Tofu Logo" class="w-16 h-16 object-contain rounded-full" style="filter: brightness(1.1) contrast(1.2);">
+        </div>
+      </div>
+      <h1 class="text-3xl font-bold text-gray-900 mb-2">Hoş Geldiniz!</h1>
+      <p class="text-gray-600">Öğretmen hesabınıza giriş yapın</p>
+    </div>
+
+    <!-- Giriş Formu -->
+    <div class="bg-white rounded-2xl shadow-xl p-8">
+      <form id="loginForm" class="space-y-6">
+        <!-- E-posta -->
+        <div>
+          <label for="email" class="block text-sm font-medium text-gray-700 mb-2">
+            E-posta Adresi
+          </label>
+          <input 
+            type="email" 
+            id="email" 
+            name="email" 
+            required
+            class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
+            placeholder="ornek@email.com"
+          >
+        </div>
+
+        <!-- Şifre -->
+        <div>
+          <label for="password" class="block text-sm font-medium text-gray-700 mb-2">
+            Şifre
+          </label>
+          <input 
+            type="password" 
+            id="password" 
+            name="password" 
+            required
+            class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
+            placeholder="••••••••"
+          >
+        </div>
+
+        <!-- Beni Hatırla -->
+        <div class="flex items-center justify-between">
+          <div class="flex items-center">
+            <input 
+              type="checkbox" 
+              id="remember" 
+              name="remember"
+              class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+            >
+            <label for="remember" class="ml-2 block text-sm text-gray-700">
+              Beni hatırla
+            </label>
+          </div>
+          <a href="#" class="text-sm text-blue-600 hover:text-blue-700 font-medium">
+            Şifremi unuttum
+          </a>
+        </div>
+
+        <!-- Giriş Butonu -->
+        <button 
+          type="submit"
+          class="w-full bg-blue-500 text-white font-bold py-3 px-4 rounded-xl hover:bg-blue-600 transition shadow-lg transform hover:scale-105"
+        >
+          Giriş Yap
+        </button>
+      </form>
+
+      <!-- Sosyal Giriş -->
+      <div class="mt-6">
+        <div class="relative">
+          <div class="absolute inset-0 flex items-center">
+            <div class="w-full border-t border-gray-300"></div>
+          </div>
+          <div class="relative flex justify-center text-sm">
+            <span class="px-2 bg-white text-gray-500">veya</span>
+          </div>
+        </div>
+
+        <div class="mt-6 grid grid-cols-2 gap-3">
+          <button class="w-full inline-flex justify-center py-2 px-4 border border-gray-300 rounded-xl shadow-sm bg-white text-sm font-medium text-gray-500 hover:bg-gray-50 transition">
+            <span class="text-xl mr-2">📘</span>
+            Google
+          </button>
+          <button class="w-full inline-flex justify-center py-2 px-4 border border-gray-300 rounded-xl shadow-sm bg-white text-sm font-medium text-gray-500 hover:bg-gray-50 transition">
+            <span class="text-xl mr-2">📱</span>
+            Apple
+          </button>
+        </div>
+      </div>
+
+      <!-- Kayıt Ol Linki -->
+      <div class="mt-8 text-center">
+        <p class="text-gray-600">
+          Hesabınız yok mu? 
+          <a href="ogretmen-kayit.html" class="text-blue-600 hover:text-blue-700 font-medium">
+            Ücretsiz kayıt olun
+          </a>
+        </p>
+      </div>
+    </div>
+
+    <!-- Geri Dön -->
+    <div class="text-center mt-6">
+      <a href="index.html" class="text-gray-500 hover:text-gray-700 text-sm">
+        ← Ana sayfaya dön
+      </a>
+    </div>
+  </div>
+
+  <!-- Notification System -->
+  <link rel="stylesheet" href="static/css/notifications.css">
+  <script src="static/js/notifications.js"></script>
+  
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      const remember = document.getElementById('remember').checked;
+      
+      try {
+        // Loading göster
+        const submitBtn = e.target.querySelector('button[type="submit"]');
+        const originalText = submitBtn.textContent;
+        submitBtn.textContent = 'Giriş yapılıyor...';
+        submitBtn.disabled = true;
+        
+        // API'ye giriş isteği gönder
+        const response = await api.login(email, password, 'teacher');
+        
+        if (response.success) {
+          // Başarılı giriş
+          showNotification('success', 'Hoş geldiniz! Başarıyla giriş yaptınız.');
+          
+          // Kısa bir süre sonra dashboard'a yönlendir
+          setTimeout(() => {
+            window.location.href = 'ogretmen-dashboard.html';
+          }, 1500);
+        } else {
+          // Hata mesajı göster
+          showNotification('error', response.message || 'Giriş başarısız. Lütfen bilgilerinizi kontrol edin.');
+        }
+      } catch (error) {
+        console.error('Giriş hatası:', error);
+        showNotification('error', 'Bir hata oluştu. Lütfen tekrar deneyin.');
+      } finally {
+        // Butonu eski haline getir
+        const submitBtn = e.target.querySelector('button[type="submit"]');
+        submitBtn.textContent = originalText;
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html> 

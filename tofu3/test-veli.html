@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Veli Dashboard Test</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Notification System -->
+  <link rel="stylesheet" href="static/css/notifications.css">
+  <script src="static/js/notifications.js"></script>
+</head>
+<body class="bg-gray-100 p-8">
+  <div class="max-w-4xl mx-auto">
+    <h1 class="text-3xl font-bold mb-8">Veli Dashboard Test</h1>
+    
+    <!-- API Service -->
+    <script src="static/js/api.js"></script>
+    
+    <div class="bg-white p-6 rounded-lg shadow">
+      <h2 class="text-xl font-bold mb-4">Durum Kontrolü</h2>
+      
+      <div id="status" class="space-y-4">
+        <div>
+          <strong>API Durumu:</strong> <span id="apiStatus">Kontrol ediliyor...</span>
+        </div>
+        <div>
+          <strong>Kullanıcı:</strong> <span id="userStatus">Kontrol ediliyor...</span>
+        </div>
+        <div>
+          <strong>Kullanıcı Tipi:</strong> <span id="userType">Kontrol ediliyor...</span>
+        </div>
+      </div>
+      
+      <div class="mt-6 space-y-4">
+        <button onclick="testLogin()" class="bg-blue-500 text-white px-4 py-2 rounded">
+          Demo Veli ile Giriş
+        </button>
+        <button onclick="testDashboard()" class="bg-green-500 text-white px-4 py-2 rounded">
+          Dashboard Test
+        </button>
+        <button onclick="clearData()" class="bg-red-500 text-white px-4 py-2 rounded">
+          Verileri Temizle
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Sayfa yüklendiğinde
+    document.addEventListener('DOMContentLoaded', function() {
+      console.log('Test sayfası yüklendi');
+      checkStatus();
+    });
+
+    // Durum kontrolü
+    function checkStatus() {
+      const apiStatus = document.getElementById('apiStatus');
+      const userStatus = document.getElementById('userStatus');
+      const userType = document.getElementById('userType');
+      
+      // API kontrolü
+      if (typeof api !== 'undefined') {
+        apiStatus.textContent = '✅ API Yüklendi';
+        apiStatus.className = 'text-green-600';
+      } else {
+        apiStatus.textContent = '❌ API Yüklenmedi';
+        apiStatus.className = 'text-red-600';
+        return;
+      }
+      
+      // Kullanıcı kontrolü
+      const currentUser = api.getCurrentUser();
+      if (currentUser) {
+        userStatus.textContent = `✅ ${currentUser.first_name} ${currentUser.last_name}`;
+        userStatus.className = 'text-green-600';
+        userType.textContent = `✅ ${currentUser.user_type}`;
+        userType.className = 'text-green-600';
+      } else {
+        userStatus.textContent = '❌ Giriş yapılmamış';
+        userStatus.className = 'text-red-600';
+        userType.textContent = '❌ Bilinmiyor';
+        userType.className = 'text-red-600';
+      }
+    }
+
+    // Demo veli ile giriş
+    function testLogin() {
+      const demoParent = {
+        id: 3,
+        email: 'parent@example.com',
+        first_name: 'Test',
+        last_name: 'Veli',
+        user_type: 'parent',
+        password: 'test123',
+        children_count: 2,
+        created_at: new Date().toISOString()
+      };
+      
+      api.currentUser = demoParent;
+      localStorage.setItem('currentUser', JSON.stringify(demoParent));
+      
+      console.log('Demo veli ile giriş yapıldı');
+      checkStatus();
+    }
+
+    // Dashboard test
+    function testDashboard() {
+      const currentUser = api.getCurrentUser();
+      
+      if (!currentUser) {
+        window.notifications.show('Önce giriş yapın!', 'warning');
+        return;
+      }
+      
+      if (currentUser.user_type !== 'parent') {
+        window.notifications.show('Bu sayfa sadece veliler için!', 'error');
+        return;
+      }
+      
+      window.notifications.show('Dashboard test başarılı! Veli dashboard\'una yönlendiriliyorsunuz...', 'success');
+      window.location.href = 'veli-dashboard.html';
+    }
+
+    // Verileri temizle
+    function clearData() {
+      localStorage.removeItem('currentUser');
+      localStorage.removeItem('users');
+      localStorage.removeItem('parentConnections');
+      localStorage.removeItem('messages');
+      
+      api.currentUser = null;
+      
+      console.log('Veriler temizlendi');
+      checkStatus();
+    }
+  </script>
+</body>
+</html> 

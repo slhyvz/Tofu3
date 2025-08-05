@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Öğrenciler - Tofu</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Notification System -->
+  <link rel="stylesheet" href="static/css/notifications.css">
+  <script src="static/js/notifications.js"></script>
+  <!-- Panda Logo System -->
+  <script src="static/js/panda-logo.js"></script>
+  <!-- GSAP CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body class="bg-gradient-to-br from-green-50 via-blue-50 to-purple-50">
+  <!-- Navbar - Duolingo Tarzı -->
+  <nav class="w-full bg-white sticky top-0 z-50 shadow-sm">
+    <div class="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
+      <!-- Sol: Logo + Kaplumbağa Maskot -->
+      <a href="index.html" class="flex items-center space-x-3 hover:opacity-80 transition">
+        <div class="relative">
+          <!-- Tofu Logo - JPEG -->
+          <img src="logo/tofutr.jpeg" alt="Tofu Logo" class="w-16 h-16 object-contain rounded-full" style="filter: brightness(1.1) contrast(1.2);">
+        </div>
+        <span class="text-2xl font-bold text-green-600">Tofu</span>
+      </a>
+      
+      <!-- Orta: Menü -->
+      <div class="hidden md:flex items-center space-x-6">
+        <a href="javascript:void(0)" onclick="checkAuthAndNavigate('derslerim.html')" class="text-gray-700 hover:text-green-600 font-medium transition">📚 Dersler</a>
+        <a href="javascript:void(0)" onclick="checkAuthAndNavigate('zeka-oyunlari.html')" class="text-gray-700 hover:text-green-600 font-medium transition">🧠 Zeka Oyunları</a>
+        <a href="javascript:void(0)" onclick="checkAuthAndNavigate('animasyonlar.html')" class="text-gray-700 hover:text-green-600 font-medium transition">🎬 Animasyonlar</a>
+        <a href="javascript:void(0)" onclick="checkAuthAndNavigate('ogrenciler.html')" class="text-gray-700 hover:text-green-600 font-medium transition">👨‍🎓 Öğrenciler</a>
+        <a href="javascript:void(0)" onclick="checkAuthAndNavigate('ogretmenler.html')" class="text-gray-700 hover:text-green-600 font-medium transition">👨‍🏫 Öğretmenler</a>
+        <a href="index.html#premium-packages" class="text-yellow-600 hover:text-yellow-700 font-bold transition">⭐ Premium</a>
+      </div>
+      
+      <!-- Sağ: Butonlar -->
+      <div class="flex items-center" id="authButtons">
+        <div class="relative group">
+          <button class="text-green-600 font-semibold hover:text-green-700 transition flex items-center">
+            Giriş Yap
+            <span class="ml-1">▼</span>
+          </button>
+          <div class="absolute right-0 mt-2 w-48 bg-white rounded-xl shadow-xl border border-gray-200 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+            <div class="py-2">
+              <a href="ogrenci-giris.html" class="block px-4 py-3 text-gray-700 hover:bg-green-50 hover:text-green-600 transition">
+                <span class="mr-2">👨‍🎓</span>
+                Öğrenci Girişi
+              </a>
+              <a href="ogretmen-giris.html" class="block px-4 py-3 text-gray-700 hover:bg-green-50 hover:text-green-600 transition">
+                <span class="mr-2">👨‍🏫</span>
+                Öğretmen Girişi
+              </a>
+              <a href="veli-giris.html" class="block px-4 py-3 text-gray-700 hover:bg-green-50 hover:text-green-600 transition">
+                <span class="mr-2">👨‍👩‍👧‍👦</span>
+                Veli Girişi
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Giriş yapılmışsa gösterilecek butonlar -->
+      <div class="flex items-center space-x-4 hidden" id="userButtons">
+        <div class="flex items-center space-x-2">
+          <span id="userType" class="text-sm text-gray-500"></span>
+          <a id="dashboardLink" href="#" class="text-green-600 font-semibold hover:text-green-700 transition">Panelim</a>
+        </div>
+        <button id="logoutBtn" class="bg-red-500 text-white font-bold px-4 py-2 rounded-full hover:bg-red-600 transition">Çıkış</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Alanı -->
+  <section class="bg-gradient-to-br from-green-50 to-blue-50 py-16">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+      <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6">🎓 Öğrenciler İçin Özel İçerikler</h1>
+      <p class="text-gray-700 mb-8 text-lg md:text-xl max-w-3xl mx-auto">Senin yaşına ve seviyene uygun, eğlenceli ve öğretici içeriklerle öğrenme yolculuğuna başla!</p>
+      <div class="flex flex-col md:flex-row gap-4 justify-center">
+        <a href="derslerim.html" class="bg-green-600 text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-green-700 transition shadow-lg">Derslerimi Keşfet</a>
+        <a href="animasyonlar.html" class="bg-blue-600 text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-blue-700 transition shadow-lg">Animasyonları İzle</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hızlı Erişim Kartları -->
+  <section class="max-w-6xl mx-auto px-6 py-16">
+    <h2 class="text-3xl font-bold text-gray-900 mb-12 text-center">🚀 Hızlı Başlangıç</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- Matematik -->
+      <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition cursor-pointer" onclick="window.location.href='derslerim.html'">
+        <div class="text-center">
+          <img src="https://cdn-icons-png.flaticon.com/512/992/992700.png" alt="Matematik" class="w-16 h-16 mx-auto mb-4">
+          <h3 class="text-xl font-bold text-gray-800 mb-2">Matematik</h3>
+          <p class="text-gray-600 text-sm mb-4">Sayılar, işlemler ve problemler</p>
+          <div class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium">Başla</div>
+        </div>
+      </div>
+
+      <!-- Türkçe -->
+      <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition cursor-pointer" onclick="window.location.href='derslerim.html'">
+        <div class="text-center">
+          <img src="https://cdn-icons-png.flaticon.com/512/3132/3132693.png" alt="Türkçe" class="w-16 h-16 mx-auto mb-4">
+          <h3 class="text-xl font-bold text-gray-800 mb-2">Türkçe</h3>
+          <p class="text-gray-600 text-sm mb-4">Okuma, yazma ve dil bilgisi</p>
+          <div class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium">Başla</div>
+        </div>
+      </div>
+
+      <!-- Fen Bilimleri -->
+      <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition cursor-pointer" onclick="window.location.href='derslerim.html'">
+        <div class="text-center">
+          <img src="https://cdn-icons-png.flaticon.com/512/287/287221.png" alt="Fen Bilimleri" class="w-16 h-16 mx-auto mb-4">
+          <h3 class="text-xl font-bold text-gray-800 mb-2">Fen Bilimleri</h3>
+          <p class="text-gray-600 text-sm mb-4">Bilim ve doğa keşfi</p>
+          <div class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium">Başla</div>
+        </div>
+      </div>
+
+      <!-- Sosyal Bilgiler -->
+      <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition cursor-pointer" onclick="window.location.href='derslerim.html'">
+        <div class="text-center">
+          <img src="https://cdn-icons-png.flaticon.com/512/3132/3132693.png" alt="Sosyal Bilgiler" class="w-16 h-16 mx-auto mb-4">
+          <h3 class="text-xl font-bold text-gray-800 mb-2">Sosyal Bilgiler</h3>
+          <p class="text-gray-600 text-sm mb-4">Tarih, coğrafya ve vatandaşlık</p>
+          <div class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium">Başla</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Özellikler -->
+  <section class="bg-white py-16">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-3xl font-bold text-gray-900 mb-12 text-center">✨ Neden Tofu?</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Özellik 1 -->
+        <div class="text-center">
+          <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-10 h-10 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-gray-800 mb-2">İnteraktif Dersler</h3>
+          <p class="text-gray-600">Oyunlar, testler ve animasyonlarla öğrenmeyi eğlenceli hale getiriyoruz.</p>
+        </div>
+
+        <!-- Özellik 2 -->
+        <div class="text-center">
+          <div class="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-10 h-10 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-gray-800 mb-2">Kişiselleştirilmiş Öğrenme</h3>
+          <p class="text-gray-600">Yaşına ve seviyene uygun içeriklerle kendi hızında öğren.</p>
+        </div>
+
+        <!-- Özellik 3 -->
+        <div class="text-center">
+          <div class="w-20 h-20 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-10 h-10 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-gray-800 mb-2">Hızlı ve Kolay</h3>
+          <p class="text-gray-600">Basit arayüz ile istediğin konuyu hemen bul ve çalışmaya başla.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popüler İçerikler -->
+  <section class="bg-gray-50 py-16">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-3xl font-bold text-gray-900 mb-12 text-center">🔥 Popüler İçerikler</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Popüler İçerik 1 -->
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition">
+          <div class="p-6">
+            <div class="flex items-center mb-4">
+              <img src="https://cdn-icons-png.flaticon.com/512/992/992700.png" alt="Matematik" class="w-8 h-8 mr-3">
+              <span class="text-sm font-medium text-gray-600">Matematik</span>
+            </div>
+            <h3 class="text-lg font-bold text-gray-800 mb-2">Toplama ve Çıkarma</h3>
+            <p class="text-gray-600 text-sm mb-4">Eğlenceli oyunlarla toplama ve çıkarma işlemlerini öğren!</p>
+            <a href="derslerim.html" class="text-green-600 font-medium hover:underline">Başla →</a>
+          </div>
+        </div>
+
+        <!-- Popüler İçerik 2 -->
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition">
+          <div class="p-6">
+            <div class="flex items-center mb-4">
+              <img src="https://cdn-icons-png.flaticon.com/512/3132/3132693.png" alt="Türkçe" class="w-8 h-8 mr-3">
+              <span class="text-sm font-medium text-gray-600">Türkçe</span>
+            </div>
+            <h3 class="text-lg font-bold text-gray-800 mb-2">Okuduğunu Anlama</h3>
+            <p class="text-gray-600 text-sm mb-4">Hikayeler okuyarak anlama becerilerini geliştir!</p>
+            <a href="derslerim.html" class="text-green-600 font-medium hover:underline">Başla →</a>
+          </div>
+        </div>
+
+        <!-- Popüler İçerik 3 -->
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition">
+          <div class="p-6">
+            <div class="flex items-center mb-4">
+              <img src="https://cdn-icons-png.flaticon.com/512/287/287221.png" alt="Fen Bilimleri" class="w-8 h-8 mr-3">
+              <span class="text-sm font-medium text-gray-600">Fen Bilimleri</span>
+            </div>
+            <h3 class="text-lg font-bold text-gray-800 mb-2">Hayvanlar Dünyası</h3>
+            <p class="text-gray-600 text-sm mb-4">Hayvanları tanı ve yaşam alanlarını keşfet!</p>
+            <a href="derslerim.html" class="text-green-600 font-medium hover:underline">Başla →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Çağrı Alanı -->
+  <section class="bg-green-600 py-16">
+    <div class="max-w-4xl mx-auto px-6 text-center">
+      <h2 class="text-3xl font-bold text-white mb-6">Hemen Başla!</h2>
+      <p class="text-green-100 mb-8 text-lg">Ücretsiz hesap oluştur ve öğrenme yolculuğuna başla.</p>
+      <div class="flex flex-col md:flex-row gap-4 justify-center">
+        <a href="uye-ol.html" class="bg-white text-green-600 px-8 py-4 rounded-lg font-semibold text-lg hover:bg-gray-100 transition shadow-lg">Ücretsiz Üye Ol</a>
+        <a href="index.html" class="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-white hover:text-green-600 transition">Anasayfaya Dön</a>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- API Service -->
+  <script src="static/js/api.js"></script>
+  
+  <script>
+    // Auth durumu kontrolü
+    function updateAuthStatus() {
+      const currentUser = api.getCurrentUser();
+      const authButtons = document.getElementById('authButtons');
+      const userButtons = document.getElementById('userButtons');
+      const userType = document.getElementById('userType');
+      
+      if (currentUser && api.isAuthenticated()) {
+        // Kullanıcı giriş yapmış
+        authButtons.classList.add('hidden');
+        userButtons.classList.remove('hidden');
+        
+        // Kullanıcı tipini göster ve dashboard linkini ayarla
+        const typeLabels = {
+          'student': '👨‍🎓 Öğrenci',
+          'teacher': '👨‍🏫 Öğretmen',
+          'parent': '👨‍👩‍👧‍👦 Veli'
+        };
+        userType.textContent = typeLabels[currentUser.user_type] || 'Kullanıcı';
+        
+        // Dashboard linkini kullanıcı tipine göre ayarla
+        const dashboardLink = document.getElementById('dashboardLink');
+        const dashboardUrls = {
+          'student': 'ogrenci-dashboard.html',
+          'teacher': 'ogretmen-dashboard.html',
+          'parent': 'veli-dashboard.html'
+        };
+        const dashboardTexts = {
+          'student': 'Panelim',
+          'teacher': 'Öğretmen Panelim',
+          'parent': 'Veli Panelim'
+        };
+        const dashboardUrl = dashboardUrls[currentUser.user_type] || 'dashboard.html';
+        const dashboardText = dashboardTexts[currentUser.user_type] || 'Panelim';
+        dashboardLink.href = dashboardUrl;
+        dashboardLink.textContent = dashboardText;
+        
+
+        
+        // Çıkış yapma işlevi
+        document.getElementById('logoutBtn').addEventListener('click', async function() {
+          try {
+            await api.logout();
+            window.location.reload();
+          } catch (error) {
+            console.error('Çıkış hatası:', error);
+            localStorage.removeItem('currentUser');
+            window.location.reload();
+          }
+        });
+      } else {
+        // Kullanıcı giriş yapmamış
+        authButtons.classList.remove('hidden');
+        userButtons.classList.add('hidden');
+      }
+    }
+
+    // Sayfa yüklendiğinde
+    document.addEventListener('DOMContentLoaded', function() {
+      updateAuthStatus();
+    });
+
+    // Giriş kontrolü ve yönlendirme fonksiyonu
+    function checkAuthAndNavigate(page) {
+      const currentUser = api.getCurrentUser();
+      
+      if (!currentUser || !api.isAuthenticated()) {
+        // Giriş yapmamış kullanıcıyı ana sayfaya yönlendir
+        window.location.href = 'index.html';
+        return;
+      }
+      
+      // Giriş yapmış kullanıcı için sayfaya yönlendir
+      window.location.href = page;
+    }
+  </script>
+</body>
+</html> 

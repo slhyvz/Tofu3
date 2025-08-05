@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Çıkarma İşlemi - Tofu</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Notification System -->
+  <link rel="stylesheet" href="../../../static/css/notifications.css">
+  <script src="../../../static/js/notifications.js"></script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+  <!-- Navbar -->
+  <nav class="w-full border-b bg-white sticky top-0 z-10">
+    <div class="max-w-7xl mx-auto flex items-center justify-between px-6 py-3">
+      <!-- Sol: Logo + Baykuş Maskot -->
+      <div class="flex items-center space-x-2">
+        <span class="inline-block w-10 h-10 align-middle">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="32" cy="40" rx="20" ry="18" fill="#F9D29D"/>
+            <ellipse cx="22" cy="28" rx="8" ry="10" fill="#8D5524"/>
+            <ellipse cx="42" cy="28" rx="8" ry="10" fill="#8D5524"/>
+            <ellipse cx="22" cy="30" rx="4" ry="5" fill="#fff"/>
+            <ellipse cx="42" cy="30" rx="4" ry="5" fill="#fff"/>
+            <circle cx="22" cy="31" r="2" fill="#222"/>
+            <circle cx="42" cy="31" r="2" fill="#222"/>
+            <ellipse cx="32" cy="44" rx="4" ry="2" fill="#E17B2C"/>
+            <polygon points="32,36 36,40 28,40" fill="#E17B2C"/>
+            <ellipse cx="16" cy="18" rx="6" ry="3" fill="#F9D29D"/>
+            <ellipse cx="48" cy="18" rx="6" ry="3" fill="#F9D29D"/>
+          </svg>
+        </span>
+        <span class="text-xl font-bold text-green-800">Tofu</span>
+      </div>
+      <!-- Orta: Menü -->
+      <div class="flex items-center space-x-4">
+        <a href="../../../index.html" class="text-green-700 font-medium hover:underline">Ana Sayfa</a>
+        <a href="../../../derslerim.html" class="text-green-700 font-medium hover:underline">Derslerim</a>
+        <a href="../../../profil.html" class="text-green-700 font-medium hover:underline">Profilim</a>
+      </div>
+      <!-- Sağ: Çıkış -->
+      <button id="logoutBtn" class="bg-red-600 text-white font-semibold px-4 py-2 rounded hover:bg-red-700 transition">Çıkış Yap</button>
+    </div>
+  </nav>
+
+  <!-- Ders İçeriği -->
+  <div class="max-w-4xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
+    <!-- Başlık -->
+    <div class="text-center mb-8">
+      <h1 class="text-3xl font-bold text-gray-900 mb-2">Çıkarma İşlemi</h1>
+      <p class="text-gray-600">Sayıları çıkarmayı öğrenelim!</p>
+    </div>
+
+    <!-- İlerleme Çubuğu -->
+    <div class="bg-white rounded-lg shadow-md p-6 mb-8">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-sm font-medium text-gray-700">Ders İlerlemesi</span>
+        <span id="progressText" class="text-sm text-gray-600">0/3 tamamlandı</span>
+      </div>
+      <div class="w-full bg-gray-200 rounded-full h-2">
+        <div id="progressBar" class="bg-green-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <!-- Ders Bölümleri -->
+    <div class="space-y-8">
+      <!-- Bölüm 1: Çıkarma Nedir? -->
+      <div id="section1" class="bg-white rounded-lg shadow-md p-6">
+        <h2 class="text-2xl font-bold text-gray-900 mb-4">1️⃣ Çıkarma Nedir?</h2>
+        <div class="mb-6">
+          <p class="text-gray-700 mb-4">Çıkarma, sayıları azaltma işlemidir. - işareti ile gösterilir.</p>
+          
+          <!-- Görsel Örnek -->
+          <div class="bg-red-50 p-6 rounded-lg mb-4">
+            <div class="flex items-center justify-center space-x-4 mb-4">
+              <div class="text-center">
+                <div class="flex space-x-2 mb-2">
+                  <div class="w-8 h-8 bg-blue-400 rounded-full"></div>
+                  <div class="w-8 h-8 bg-blue-400 rounded-full"></div>
+                  <div class="w-8 h-8 bg-blue-400 rounded-full"></div>
+                  <div class="w-8 h-8 bg-blue-400 rounded-full"></div>
+                  <div class="w-8 h-8 bg-blue-400 rounded-full"></div>
+                </div>
+                <span class="text-lg font-bold">5</span>
+              </div>
+              <div class="text-3xl font-bold text-red-600">-</div>
+              <div class="text-center">
+                <div class="flex space-x-2 mb-2">
+                  <div class="w-8 h-8 bg-red-400 rounded-full"></div>
+                  <div class="w-8 h-8 bg-red-400 rounded-full"></div>
+                </div>
+                <span class="text-lg font-bold">2</span>
+              </div>
+              <div class="text-3xl font-bold text-red-600">=</div>
+              <div class="text-center">
+                <div class="flex space-x-2 mb-2">
+                  <div class="w-8 h-8 bg-blue-400 rounded-full"></div>
+                  <div class="w-8 h-8 bg-blue-400 rounded-full"></div>
+                  <div class="w-8 h-8 bg-blue-400 rounded-full"></div>
+                </div>
+                <span class="text-lg font-bold">3</span>
+              </div>
+            </div>
+            <p class="text-center text-gray-700">5 - 2 = 3</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-red-50 p-4 rounded-lg">
+              <h3 class="font-bold text-red-800 mb-2">Çıkarma İşaretleri:</h3>
+              <ul class="text-sm text-red-700 space-y-1">
+                <li>• - işareti: Çıkarma</li>
+                <li>• = işareti: Eşittir</li>
+                <li>• Sonuç: Fark</li>
+              </ul>
+            </div>
+            <div class="bg-purple-50 p-4 rounded-lg">
+              <h3 class="font-bold text-purple-800 mb-2">Örnekler:</h3>
+              <ul class="text-sm text-purple-700 space-y-1">
+                <li>• 5 - 2 = 3</li>
+                <li>• 7 - 3 = 4</li>
+                <li>• 6 - 1 = 5</li>
+                <li>• 8 - 4 = 4</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <button onclick="completeSection(1)" class="bg-green-600 text-white px-6 py-2 rounded hover:bg-green-700 transition">Bu Bölümü Tamamladım</button>
+      </div>
+
+      <!-- Bölüm 2: Çıkarma Oyunu -->
+      <div id="section2" class="bg-white rounded-lg shadow-md p-6">
+        <h2 class="text-2xl font-bold text-gray-900 mb-4">2️⃣ Çıkarma Oyunu</h2>
+        <div class="text-center mb-6">
+          <p class="text-gray-700 mb-4">Aşağıdaki çıkarma işlemini çöz!</p>
+          <div id="subtractionGame" class="mb-4">
+            <div class="text-4xl font-bold text-gray-800 mb-4">
+              <span id="num1">5</span> - <span id="num2">2</span> = ?
+            </div>
+            <div class="grid grid-cols-3 gap-3 max-w-xs mx-auto mb-4">
+              <button class="answer-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-xl" data-answer="2">2</button>
+              <button class="answer-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-xl" data-answer="3">3</button>
+              <button class="answer-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-xl" data-answer="4">4</button>
+              <button class="answer-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-xl" data-answer="5">5</button>
+              <button class="answer-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-xl" data-answer="6">6</button>
+              <button class="answer-btn bg-gray-200 hover:bg-gray-300 p-4 rounded font-bold text-xl" data-answer="7">7</button>
+            </div>
+            <div id="gameResult" class="mt-4 font-bold text-lg"></div>
+            <button id="nextQuestion" onclick="nextSubtractionQuestion()" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition mt-4 hidden">Sonraki Soru</button>
+          </div>
+        </div>
+        <button onclick="completeSection(2)" class="bg-green-600 text-white px-6 py-2 rounded hover:bg-green-700 transition">Bu Bölümü Tamamladım</button>
+      </div>
+
+      <!-- Bölüm 3: Test -->
+      <div id="section3" class="bg-white rounded-lg shadow-md p-6">
+        <h2 class="text-2xl font-bold text-gray-900 mb-4">3️⃣ Test</h2>
+        <div id="testContainer">
+          <div id="question1" class="mb-6">
+            <p class="text-lg font-medium text-gray-800 mb-4">1. 7 - 3 = ?</p>
+            <div class="space-y-2">
+              <label class="flex items-center">
+                <input type="radio" name="q1" value="A" class="mr-2">
+                <span>A) 3</span>
+              </label>
+              <label class="flex items-center">
+                <input type="radio" name="q1" value="B" class="mr-2">
+                <span>B) 4</span>
+              </label>
+              <label class="flex items-center">
+                <input type="radio" name="q1" value="C" class="mr-2">
+                <span>C) 5</span>
+              </label>
+              <label class="flex items-center">
+                <input type="radio" name="q1" value="D" class="mr-2">
+                <span>D) 6</span>
+              </label>
+            </div>
+          </div>
+
+          <div id="question2" class="mb-6">
+            <p class="text-lg font-medium text-gray-800 mb-4">2. 6 - 1 = ?</p>
+            <div class="space-y-2">
+              <label class="flex items-center">
+                <input type="radio" name="q2" value="A" class="mr-2">
+                <span>A) 4</span>
+              </label>
+              <label class="flex items-center">
+                <input type="radio" name="q2" value="B" class="mr-2">
+                <span>B) 5</span>
+              </label>
+              <label class="flex items-center">
+                <input type="radio" name="q2" value="C" class="mr-2">
+                <span>C) 6</span>
+              </label>
+              <label class="flex items-center">
+                <input type="radio" name="q2" value="D" class="mr-2">
+                <span>D) 7</span>
+              </label>
+            </div>
+          </div>
+
+          <div id="question3" class="mb-6">
+            <p class="text-lg font-medium text-gray-800 mb-4">3. 8 - 4 = ?</p>
+            <div class="space-y-2">
+              <label class="flex items-center">
+                <input type="radio" name="q3" value="A" class="mr-2">
+                <span>A) 2</span>
+              </label>
+              <label class="flex items-center">
+                <input type="radio" name="q3" value="B" class="mr-2">
+                <span>B) 3</span>
+              </label>
+              <label class="flex items-center">
+                <input type="radio" name="q3" value="C" class="mr-2">
+                <span>C) 4</span>
+              </label>
+              <label class="flex items-center">
+                <input type="radio" name="q3" value="D" class="mr-2">
+                <span>D) 5</span>
+              </label>
+            </div>
+          </div>
+
+          <button onclick="checkTest()" class="bg-green-600 text-white px-6 py-2 rounded hover:bg-green-700 transition">Testi Bitir</button>
+        </div>
+        <div id="testResult" class="mt-4 p-4 rounded hidden"></div>
+        <button onclick="completeSection(3)" class="bg-green-600 text-white px-6 py-2 rounded hover:bg-green-700 transition mt-4 hidden" id="completeTestBtn">Bu Bölümü Tamamladım</button>
+      </div>
+    </div>
+
+    <!-- Tamamlama Butonu -->
+    <div class="text-center mt-8">
+      <button id="completeLesson" onclick="completeLesson()" class="bg-green-600 text-white px-8 py-3 rounded-lg text-lg font-semibold hover:bg-green-700 transition hidden">
+        Dersi Tamamla
+      </button>
+    </div>
+  </div>
+
+  <script>
+    let completedSections = 0;
+    let currentQuestion = 0;
+    let correctAnswers = 0;
+    const subtractionQuestions = [
+      { num1: 5, num2: 2, answer: 3 },
+      { num1: 7, num2: 3, answer: 4 },
+      { num1: 6, num2: 1, answer: 5 },
+      { num1: 8, num2: 4, answer: 4 },
+      { num1: 9, num2: 3, answer: 6 }
+    ];
+
+    // Sayfa yüklendiğinde
+    document.addEventListener('DOMContentLoaded', function() {
+      const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+      
+      if (!currentUser) {
+        window.notifications.show('Giriş yapmamışsın! Lütfen önce giriş yap.', 'warning');
+        setTimeout(() => {
+          window.location.href = '../../../ogrenci-giris.html';
+        }, 3000);
+        return;
+      }
+
+      // Çıkış yapma
+      document.getElementById('logoutBtn').addEventListener('click', function() {
+        localStorage.removeItem('currentUser');
+        window.location.href = '../../../index.html';
+      });
+
+      // Çıkarma oyununu başlat
+      nextSubtractionQuestion();
+    });
+
+    // Bölüm tamamlama
+    function completeSection(sectionNumber) {
+      if (!document.getElementById(`section${sectionNumber}`).classList.contains('completed')) {
+        completedSections++;
+        document.getElementById(`section${sectionNumber}`).classList.add('completed');
+        document.getElementById(`section${sectionNumber}`).style.opacity = '0.7';
+        updateProgress();
+      }
+    }
+
+    // İlerleme güncelleme
+    function updateProgress() {
+      const progress = Math.round((completedSections / 3) * 100);
+      document.getElementById('progressBar').style.width = progress + '%';
+      document.getElementById('progressText').textContent = `${completedSections}/3 tamamlandı`;
+      
+      if (completedSections === 3) {
+        document.getElementById('completeLesson').classList.remove('hidden');
+      }
+    }
+
+    // Çıkarma oyunu
+    function nextSubtractionQuestion() {
+      if (currentQuestion >= subtractionQuestions.length) {
+        currentQuestion = 0;
+      }
+      
+      const question = subtractionQuestions[currentQuestion];
+      document.getElementById('num1').textContent = question.num1;
+      document.getElementById('num2').textContent = question.num2;
+      
+      // Butonları sıfırla
+      document.querySelectorAll('.answer-btn').forEach(btn => {
+        btn.classList.remove('bg-green-500', 'bg-red-500');
+        btn.classList.add('bg-gray-200');
+        btn.disabled = false;
+      });
+      
+      document.getElementById('gameResult').textContent = '';
+      document.getElementById('nextQuestion').classList.add('hidden');
+      
+      // Buton tıklama olayları
+      document.querySelectorAll('.answer-btn').forEach(btn => {
+        btn.onclick = function() {
+          const selectedAnswer = parseInt(this.dataset.answer);
+          const correctAnswer = question.answer;
+          
+          if (selectedAnswer === correctAnswer) {
+            this.classList.remove('bg-gray-200');
+            this.classList.add('bg-green-500');
+            document.getElementById('gameResult').textContent = '✅ Doğru! Tebrikler!';
+            document.getElementById('gameResult').className = 'mt-4 font-bold text-lg text-green-600';
+            correctAnswers++;
+          } else {
+            this.classList.remove('bg-gray-200');
+            this.classList.add('bg-red-500');
+            document.getElementById('gameResult').textContent = `❌ Yanlış! Doğru cevap: ${correctAnswer}`;
+            document.getElementById('gameResult').className = 'mt-4 font-bold text-lg text-red-600';
+          }
+          
+          // Diğer butonları devre dışı bırak
+          document.querySelectorAll('.answer-btn').forEach(b => b.disabled = true);
+          document.getElementById('nextQuestion').classList.remove('hidden');
+        };
+      });
+      
+      currentQuestion++;
+    }
+
+    // Test kontrolü
+    function checkTest() {
+      const answers = {
+        q1: 'B',
+        q2: 'B',
+        q3: 'C'
+      };
+      
+      let correct = 0;
+      let total = 3;
+      
+      for (let question in answers) {
+        const selected = document.querySelector(`input[name="${question}"]:checked`);
+        if (selected && selected.value === answers[question]) {
+          correct++;
+        }
+      }
+      
+      const percentage = Math.round((correct / total) * 100);
+      const resultDiv = document.getElementById('testResult');
+      resultDiv.classList.remove('hidden');
+      
+      if (percentage >= 70) {
+        resultDiv.className = 'mt-4 p-4 rounded bg-green-100 text-green-800';
+        resultDiv.innerHTML = `🎉 Tebrikler! ${correct}/${total} doğru cevap (%${percentage})`;
+        document.getElementById('completeTestBtn').classList.remove('hidden');
+      } else {
+        resultDiv.className = 'mt-4 p-4 rounded bg-red-100 text-red-800';
+        resultDiv.innerHTML = `😔 ${correct}/${total} doğru cevap (%${percentage}). Tekrar deneyin!`;
+      }
+    }
+
+    // Dersi tamamlama
+    function completeLesson() {
+      // Kullanıcı ilerlemesini güncelle
+      const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+      const userProgress = JSON.parse(localStorage.getItem('userProgress') || '{}');
+      
+      // Bu dersin ilerlemesini kaydet
+      userProgress['matematik_0'] = 3; // Çıkarma işlemi tamamlandı
+      localStorage.setItem('userProgress', JSON.stringify(userProgress));
+      
+      // İstatistikleri güncelle
+      const userStats = currentUser.stats || { lessons: 0, books: 0, animations: 0 };
+      userStats.lessons += 1;
+      currentUser.stats = userStats;
+      localStorage.setItem('currentUser', JSON.stringify(currentUser));
+      
+      window.notifications.show('🎉 Tebrikler! "Çıkarma işlemi" dersini başarıyla tamamladın!', 'success');
+      setTimeout(() => {
+        window.location.href = '../../../derslerim.html';
+      }, 2000);
+    }
+  </script>
+</body>
+</html> 

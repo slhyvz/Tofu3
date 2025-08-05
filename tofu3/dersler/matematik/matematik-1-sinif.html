@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1. Sınıf Matematik - Tofu</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Supabase CDN -->
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  <!-- Supabase Config -->
+  <script src="../../supabase-config.js"></script>
+  <!-- API Service -->
+  <script src="../../static/js/api.js"></script>
+</head>
+<body class="bg-gradient-to-br from-red-50 via-pink-50 to-orange-50 min-h-screen">
+  
+  <!-- Navbar -->
+  <nav class="w-full bg-white sticky top-0 z-50 shadow-sm">
+    <div class="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
+      <a href="../../ogrenci-dashboard.html" class="flex items-center space-x-3 hover:opacity-80 transition">
+        <div class="relative">
+          <div class="w-12 h-12 bg-red-500 rounded-full flex items-center justify-center">
+            <span class="text-2xl">🔢</span>
+          </div>
+        </div>
+        <span class="text-2xl font-bold text-red-600">1. Sınıf Matematik</span>
+      </a>
+      
+      <div class="flex items-center space-x-4">
+        <a href="../../ogrenci-dashboard.html" class="text-gray-600 hover:text-red-600 transition">
+          ← Dashboard'a Dön
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Ana İçerik -->
+  <div class="max-w-7xl mx-auto px-6 py-8">
+    
+    <!-- Hoş Geldin Mesajı -->
+    <div class="bg-gradient-to-r from-red-500 to-pink-500 text-white rounded-3xl p-8 mb-8">
+      <div class="text-center">
+        <h1 class="text-4xl font-bold mb-4">🔢 1. Sınıf Matematik</h1>
+        <p class="text-xl text-red-100">Sayıları öğrenelim ve matematik dünyasını keşfedelim!</p>
+      </div>
+    </div>
+
+    <!-- Ders Konuları -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+      
+      <!-- Sayılar -->
+      <div class="bg-white rounded-3xl p-6 shadow-lg hover:shadow-xl transition cursor-pointer" onclick="window.location.href='sayilar-1.html'">
+        <div class="text-center">
+          <div class="text-6xl mb-4">🔢</div>
+          <h3 class="text-xl font-bold text-gray-900 mb-2">Sayılar 1-10</h3>
+          <p class="text-gray-600 mb-4">1'den 10'a kadar sayıları öğrenelim</p>
+          <div class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm font-medium">
+            Başlangıç
+          </div>
+        </div>
+      </div>
+
+      <!-- Toplama -->
+      <div class="bg-white rounded-3xl p-6 shadow-lg hover:shadow-xl transition cursor-pointer" onclick="window.location.href='toplama-1.html'">
+        <div class="text-center">
+          <div class="text-6xl mb-4">➕</div>
+          <h3 class="text-xl font-bold text-gray-900 mb-2">Toplama İşlemi</h3>
+          <p class="text-gray-600 mb-4">Sayıları toplamayı öğrenelim</p>
+          <div class="bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-sm font-medium">
+            Orta
+          </div>
+        </div>
+      </div>
+
+      <!-- Çıkarma -->
+      <div class="bg-white rounded-3xl p-6 shadow-lg hover:shadow-xl transition cursor-pointer" onclick="window.location.href='cikarma-1.html'">
+        <div class="text-center">
+          <div class="text-6xl mb-4">➖</div>
+          <h3 class="text-xl font-bold text-gray-900 mb-2">Çıkarma İşlemi</h3>
+          <p class="text-gray-600 mb-4">Sayıları çıkarmayı öğrenelim</p>
+          <div class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-medium">
+            Orta
+          </div>
+        </div>
+      </div>
+
+      <!-- Geometrik Şekiller -->
+      <div class="bg-white rounded-3xl p-6 shadow-lg hover:shadow-xl transition cursor-pointer">
+        <div class="text-center">
+          <div class="text-6xl mb-4">🔷</div>
+          <h3 class="text-xl font-bold text-gray-900 mb-2">Geometrik Şekiller</h3>
+          <p class="text-gray-600 mb-4">Temel geometrik şekilleri tanıyalım</p>
+          <div class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium">
+            İleri
+          </div>
+        </div>
+      </div>
+
+      <!-- Ölçme -->
+      <div class="bg-white rounded-3xl p-6 shadow-lg hover:shadow-xl transition cursor-pointer">
+        <div class="text-center">
+          <div class="text-6xl mb-4">📏</div>
+          <h3 class="text-xl font-bold text-gray-900 mb-2">Ölçme</h3>
+          <p class="text-gray-600 mb-4">Uzunluk ve ağırlık ölçmeyi öğrenelim</p>
+          <div class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-medium">
+            İleri
+          </div>
+        </div>
+      </div>
+
+      <!-- Problem Çözme -->
+      <div class="bg-white rounded-3xl p-6 shadow-lg hover:shadow-xl transition cursor-pointer">
+        <div class="text-center">
+          <div class="text-6xl mb-4">🧩</div>
+          <h3 class="text-xl font-bold text-gray-900 mb-2">Problem Çözme</h3>
+          <p class="text-gray-600 mb-4">Günlük hayat problemlerini çözelim</p>
+          <div class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm font-medium">
+            Uzman
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- İlerleme Durumu -->
+    <div class="bg-white rounded-3xl p-8 shadow-lg">
+      <h2 class="text-2xl font-bold text-gray-900 mb-6">📊 Matematik İlerlemeniz</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="text-center">
+          <div class="text-3xl font-bold text-red-600 mb-2">0/6</div>
+          <div class="text-gray-600">Tamamlanan Ders</div>
+        </div>
+        <div class="text-center">
+          <div class="text-3xl font-bold text-green-600 mb-2">0</div>
+          <div class="text-gray-600">Kazanılan Puan</div>
+        </div>
+        <div class="text-center">
+          <div class="text-3xl font-bold text-blue-600 mb-2">%0</div>
+          <div class="text-gray-600">Genel İlerleme</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Kullanıcı kontrolü
+    document.addEventListener('DOMContentLoaded', function() {
+      const currentUser = api.getCurrentUser();
+      
+      if (!currentUser || currentUser.user_type !== 'student' || !api.isAuthenticated()) {
+        window.location.href = '../../ogrenci-giris.html';
+        return;
+      }
+    });
+  </script>
+</body>
+</html> 

@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🧠 Zeka Oyunları - Tofu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="static/css/notifications.css">
+  <script src="static/js/notifications.js"></script>
+  <script src="static/js/panda-logo.js"></script>
+  <!-- API Service -->
+  <script src="static/js/api.js"></script>
+  <style>
+    .game-card {
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .game-card:hover {
+      transform: scale(1.05) rotate(-2deg);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+    .flip-card {
+      perspective: 1000px;
+      width: 80px;
+      height: 100px;
+    }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-front, .flip-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: bold;
+    }
+    .flip-front {
+      background: white;
+      border: 3px solid #fbbf24;
+      color: #888;
+    }
+    .flip-back {
+      background: #fbbf24;
+      color: white;
+      transform: rotateY(180deg);
+    }
+    .maze-cell {
+      width: 40px;
+      height: 40px;
+      border: 1px solid #ccc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .maze-cell:hover {
+      background-color: #f0f0f0;
+    }
+    .maze-cell.wall {
+      background-color: #333;
+      color: white;
+    }
+    .maze-cell.path {
+      background-color: #e5f3ff;
+    }
+    .maze-cell.start {
+      background-color: #4ade80;
+      color: white;
+    }
+    .maze-cell.end {
+      background-color: #f59e0b;
+      color: white;
+    }
+    .maze-cell.current {
+      background-color: #3b82f6;
+      color: white;
+    }
+    .tube {
+      width: 60px;
+      height: 120px;
+      border: 3px solid #333;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .tube:hover {
+      transform: scale(1.05);
+    }
+    .liquid {
+      height: 30px;
+      transition: all 0.5s ease;
+    }
+    .liquid.red { background-color: #ef4444; }
+    .liquid.blue { background-color: #3b82f6; }
+    .liquid.green { background-color: #10b981; }
+    .liquid.yellow { background-color: #f59e0b; }
+    .liquid.purple { background-color: #8b5cf6; }
+    .confetti {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 9999;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-pink-50 via-yellow-50 to-blue-50 min-h-screen">
+  
+  <!-- Navbar - Duolingo Tarzı -->
+  <nav class="w-full bg-white sticky top-0 z-50 shadow-sm">
+    <div class="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
+      <!-- Sol: Logo + Kaplumbağa Maskot -->
+      <a href="index.html" class="flex items-center space-x-3 hover:opacity-80 transition">
+        <div class="relative">
+          <!-- Tofu Logo - JPEG -->
+          <img src="logo/tofutr.jpeg" alt="Tofu Logo" class="w-16 h-16 object-contain rounded-full" style="filter: brightness(1.1) contrast(1.2);">
+        </div>
+        <span class="text-2xl font-bold text-green-600">Tofu</span>
+      </a>
+      
+      <!-- Orta: Menü -->
+      <div class="hidden md:flex items-center space-x-6">
+        <a href="javascript:void(0)" onclick="checkAuthAndNavigate('derslerim.html')" class="text-gray-700 hover:text-green-600 font-medium transition">📚 Dersler</a>
+        <a href="javascript:void(0)" onclick="checkAuthAndNavigate('zeka-oyunlari.html')" class="text-gray-700 hover:text-green-600 font-medium transition">🧠 Zeka Oyunları</a>
+        <a href="javascript:void(0)" onclick="checkAuthAndNavigate('animasyonlar.html')" class="text-gray-700 hover:text-green-600 font-medium transition">🎬 Animasyonlar</a>
+        <a href="javascript:void(0)" onclick="checkAuthAndNavigate('ogrenciler.html')" class="text-gray-700 hover:text-green-600 font-medium transition">👨‍🎓 Öğrenciler</a>
+        <a href="javascript:void(0)" onclick="checkAuthAndNavigate('ogretmenler.html')" class="text-gray-700 hover:text-green-600 font-medium transition">👨‍🏫 Öğretmenler</a>
+        <a href="index.html#premium-packages" class="text-gray-700 hover:text-green-600 font-medium transition">⭐ Premium</a>
+      </div>
+      
+      <!-- Sağ: Butonlar -->
+      <div class="flex items-center" id="authButtons">
+        <div class="relative group" id="loginDropdown">
+          <button class="text-green-600 font-semibold hover:text-green-700 transition flex items-center">
+            Giriş Yap
+            <span class="ml-1">▼</span>
+          </button>
+          <div class="absolute right-0 mt-2 w-48 bg-white rounded-xl shadow-xl border border-gray-200 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+            <div class="py-2">
+              <a href="ogrenci-giris.html" class="block px-4 py-3 text-gray-700 hover:bg-green-50 hover:text-green-600 transition">
+                <span class="mr-2">👨‍🎓</span>
+                Öğrenci Girişi
+              </a>
+              <a href="ogretmen-giris.html" class="block px-4 py-3 text-gray-700 hover:bg-green-50 hover:text-green-600 transition">
+                <span class="mr-2">👨‍🏫</span>
+                Öğretmen Girişi
+              </a>
+              <a href="veli-giris.html" class="block px-4 py-3 text-gray-700 hover:bg-green-50 hover:text-green-600 transition">
+                <span class="mr-2">👨‍👩‍👧‍👦</span>
+                Veli Girişi
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Giriş yapılmışsa gösterilecek butonlar -->
+      <div class="flex items-center space-x-4 hidden" id="userButtons">
+        <div class="flex items-center space-x-2">
+          <span id="userType" class="text-sm text-gray-500"></span>
+          <a id="dashboardLink" href="#" class="text-green-600 font-semibold hover:text-green-700 transition">Panelim</a>
+        </div>
+        <button id="logoutBtn" class="bg-red-500 text-white font-bold px-4 py-2 rounded-full hover:bg-red-600 transition">Çıkış</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Ana Ekran -->
+  <div id="mainScreen" class="container mx-auto px-6 py-12">
+    <!-- Başlık -->
+    <div class="text-center mb-12">
+      <h1 class="text-5xl font-bold text-gray-900 mb-4">🧠 Zeka Oyunları</h1>
+      <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+        Eğlenceli oyunlarla zekanı geliştir ve eğlenmeyi unutma!
+      </p>
+    </div>
+
+    <!-- Oyun Kartları -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+      
+      <!-- Eşleştirme Oyunu -->
+      <div class="game-card bg-white rounded-2xl p-8 shadow-xl text-center" onclick="startGame('memory')">
+        <div class="text-6xl mb-4">🎴</div>
+        <h3 class="text-2xl font-bold text-gray-900 mb-4">Eşleştirme Oyunu</h3>
+        <p class="text-gray-600 mb-6">Aynı kartları bul ve eşleştir. Hafızanı test et!</p>
+        <div class="bg-gradient-to-r from-yellow-400 to-orange-500 text-white px-6 py-3 rounded-full font-bold">
+          Oyna
+        </div>
+      </div>
+
+      <!-- Labirent Oyunu -->
+      <div class="game-card bg-white rounded-2xl p-8 shadow-xl text-center" onclick="startGame('maze')">
+        <div class="text-6xl mb-4">🗺️</div>
+        <h3 class="text-2xl font-bold text-gray-900 mb-4">Labirent Oyunu</h3>
+        <p class="text-gray-600 mb-6">Yolu bul ve çıkışa ulaş. Yön duygunu geliştir!</p>
+        <div class="bg-gradient-to-r from-blue-400 to-purple-500 text-white px-6 py-3 rounded-full font-bold">
+          Oyna
+        </div>
+      </div>
+
+      <!-- Tüp Oyunu -->
+      <div class="game-card bg-white rounded-2xl p-8 shadow-xl text-center" onclick="startGame('tube')">
+        <div class="text-6xl mb-4">🧪</div>
+        <h3 class="text-2xl font-bold text-gray-900 mb-4">Tüp Oyunu</h3>
+        <p class="text-gray-600 mb-6">Aynı renkteki sıvıları bir araya getir. Mantığını kullan!</p>
+        <div class="bg-gradient-to-r from-green-400 to-teal-500 text-white px-6 py-3 rounded-full font-bold">
+          Oyna
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Oyun Ekranı -->
+  <div id="gameScreen" class="container mx-auto px-6 py-12 hidden">
+    <div id="gameContent"></div>
+  </div>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confettiCanvas" class="confetti" style="display:none;"></canvas>
+
+  <script>
+    // Oyun başlatma
+    function startGame(type) {
+      document.getElementById('mainScreen').classList.add('hidden');
+      document.getElementById('gameScreen').classList.remove('hidden');
+      
+      // URL hash'ini güncelle
+      window.location.hash = type;
+      
+      if (type === 'memory') startMemoryGame();
+      else if (type === 'maze') startMazeGame();
+      else if (type === 'tube') startTubeGame();
+    }
+
+    // Ana ekrana dön
+    function goHome() {
+      document.getElementById('mainScreen').classList.remove('hidden');
+      document.getElementById('gameScreen').classList.add('hidden');
+      document.getElementById('gameContent').innerHTML = '';
+    }
+
+    // EŞLEŞTİRME OYUNU
+    function startMemoryGame() {
+      const emojis = ['🍎', '🍌', '🍇', '🍓', '🍒', '🍉', '🍋', '🍑'];
+      let cards = [...emojis, ...emojis];
+      cards = shuffle(cards);
+      let opened = [];
+      let matched = [];
+      let moves = 0;
+
+      let html = `
+        <div class="text-center mb-8">
+          <button onclick="goHome()" class="bg-gray-300 px-4 py-2 rounded-full font-bold mb-4">&larr; Ana Ekran</button>
+          <h2 class="text-3xl font-bold text-pink-600 mb-2">Eşleştirme Oyunu</h2>
+          <p class="text-gray-600 mb-4">Hamle: <span id="moves">0</span></p>
+        </div>
+        <div class="grid grid-cols-4 gap-4 max-w-md mx-auto">
+      `;
+
+      cards.forEach((emoji, i) => {
+        html += `
+          <div class="flip-card" id="card${i}" onclick="flipCard(${i})">
+            <div class="flip-inner">
+              <div class="flip-front">?</div>
+              <div class="flip-back">${emoji}</div>
+            </div>
+          </div>
+        `;
+      });
+
+      html += '</div>';
+      document.getElementById('gameContent').innerHTML = html;
+      
+      window.memoryGame = { cards, opened, matched, moves };
+    }
+
+    function flipCard(index) {
+      const game = window.memoryGame;
+      if (game.matched.includes(index) || game.opened.includes(index)) return;
+
+      game.opened.push(index);
+      document.getElementById('card' + index).classList.add('flipped');
+
+      if (game.opened.length === 2) {
+        setTimeout(() => {
+          const [a, b] = game.opened;
+          if (game.cards[a] === game.cards[b]) {
+            game.matched.push(a, b);
+            showConfetti();
+            if (game.matched.length === game.cards.length) {
+              showWinMessage('Eşleştirme Oyunu', game.moves);
+            }
+          } else {
+            document.getElementById('card' + a).classList.remove('flipped');
+            document.getElementById('card' + b).classList.remove('flipped');
+          }
+          game.opened = [];
+          game.moves++;
+          document.getElementById('moves').textContent = game.moves;
+        }, 1000);
+      }
+    }
+
+    // LABİRENT OYUNU
+    function startMazeGame() {
+      const maze = [
+        [0,0,0,1,0,0,0,0,0,0],
+        [0,1,0,1,0,1,1,1,0,0],
+        [0,1,0,1,0,1,0,0,0,0],
+        [0,1,0,0,0,1,0,1,1,0],
+        [0,1,1,1,1,1,0,1,0,0],
+        [0,0,0,0,0,0,0,1,0,0],
+        [0,1,1,1,1,1,1,1,0,0],
+        [1,0,0,0,0,0,0,0,0,0]
+      ];
+      
+      let currentPos = [0, 0];
+      let endPos = [7, 9];
+      let moves = 0;
+
+      let html = `
+        <div class="text-center mb-8">
+          <button onclick="goHome()" class="bg-gray-300 px-4 py-2 rounded-full font-bold mb-4">&larr; Ana Ekran</button>
+          <h2 class="text-3xl font-bold text-blue-600 mb-2">Labirent Oyunu</h2>
+          <p class="text-gray-600 mb-4">Hamle: <span id="moves">0</span></p>
+          <p class="text-sm text-gray-500">Çıkışa ulaşmak için yolu bul!</p>
+        </div>
+        <div class="flex justify-center">
+          <div id="maze" class="grid grid-cols-10 gap-0 border-2 border-gray-300">
+      `;
+
+      for (let i = 0; i < maze.length; i++) {
+        for (let j = 0; j < maze[0].length; j++) {
+          let cellClass = 'maze-cell';
+          let content = '';
+          
+          if (i === currentPos[0] && j === currentPos[1]) {
+            cellClass += ' start';
+            content = '🚀';
+          } else if (i === endPos[0] && j === endPos[1]) {
+            cellClass += ' end';
+            content = '🏁';
+          } else if (maze[i][j] === 1) {
+            cellClass += ' wall';
+            content = '⬛';
+          } else {
+            cellClass += ' path';
+          }
+          
+          html += `<div class="${cellClass}" onclick="moveInMaze(${i}, ${j})">${content}</div>`;
+        }
+      }
+
+      html += '</div></div>';
+      document.getElementById('gameContent').innerHTML = html;
+      
+      window.mazeGame = { maze, currentPos, endPos, moves };
+    }
+
+    function moveInMaze(row, col) {
+      const game = window.mazeGame;
+      const [currentRow, currentCol] = game.currentPos;
+      
+      // Sadece komşu hücrelere hareket edebilir
+      const isAdjacent = Math.abs(row - currentRow) + Math.abs(col - currentCol) === 1;
+      const isPath = game.maze[row][col] === 0;
+      
+      if (isAdjacent && isPath) {
+        // Eski pozisyonu temizle
+        const oldCell = document.querySelector(`[onclick="moveInMaze(${currentRow}, ${currentCol})"]`);
+        oldCell.className = 'maze-cell path';
+        oldCell.innerHTML = '';
+        
+        // Yeni pozisyonu güncelle
+        const newCell = document.querySelector(`[onclick="moveInMaze(${row}, ${col})"]`);
+        newCell.className = 'maze-cell current';
+        newCell.innerHTML = '🚀';
+        
+        game.currentPos = [row, col];
+        game.moves++;
+        document.getElementById('moves').textContent = game.moves;
+        
+        // Çıkışa ulaştı mı?
+        if (row === game.endPos[0] && col === game.endPos[1]) {
+          showConfetti();
+          showWinMessage('Labirent Oyunu', game.moves);
+        }
+      }
+    }
+
+    // TÜP OYUNU
+    function startTubeGame() {
+      const tubes = [
+        ['red', 'blue', 'green'],
+        ['blue', 'green', 'red'],
+        ['green', 'red', 'blue'],
+        [],
+        []
+      ];
+      
+      let selectedTube = null;
+      let moves = 0;
+
+      let html = `
+        <div class="text-center mb-8">
+          <button onclick="goHome()" class="bg-gray-300 px-4 py-2 rounded-full font-bold mb-4">&larr; Ana Ekran</button>
+          <h2 class="text-3xl font-bold text-green-600 mb-2">Tüp Oyunu</h2>
+          <p class="text-gray-600 mb-4">Hamle: <span id="moves">0</span></p>
+          <p class="text-sm text-gray-500">Aynı renkteki sıvıları bir araya getir!</p>
+        </div>
+        <div class="flex justify-center space-x-4">
+      `;
+
+      tubes.forEach((tube, index) => {
+        html += `
+          <div class="text-center">
+            <div class="tube" onclick="selectTube(${index})" id="tube${index}">
+        `;
+        
+        tube.forEach(color => {
+          html += `<div class="liquid ${color}"></div>`;
+        });
+        
+        html += `
+            </div>
+            <p class="text-sm mt-2">Tüp ${index + 1}</p>
+          </div>
+        `;
+      });
+
+      html += '</div>';
+      document.getElementById('gameContent').innerHTML = html;
+      
+      window.tubeGame = { tubes: JSON.parse(JSON.stringify(tubes)), selectedTube, moves };
+    }
+
+    function selectTube(index) {
+      const game = window.tubeGame;
+      
+      if (game.selectedTube === null) {
+        // İlk tüp seçildi
+        if (game.tubes[index].length > 0) {
+          game.selectedTube = index;
+          document.getElementById(`tube${index}`).style.borderColor = '#f59e0b';
+          document.getElementById(`tube${index}`).style.borderWidth = '5px';
+        }
+      } else {
+        // İkinci tüp seçildi
+        const sourceTube = game.tubes[game.selectedTube];
+        const targetTube = game.tubes[index];
+        
+        if (game.selectedTube !== index && targetTube.length < 3) {
+          // Sıvı transfer et
+          const color = sourceTube[sourceTube.length - 1];
+          if (targetTube.length === 0 || targetTube[targetTube.length - 1] === color) {
+            sourceTube.pop();
+            targetTube.push(color);
+            game.moves++;
+            document.getElementById('moves').textContent = game.moves;
+            
+            // Görsel güncelle
+            updateTubeDisplay();
+            
+            // Oyun tamamlandı mı?
+            if (checkTubeWin()) {
+              showConfetti();
+              showWinMessage('Tüp Oyunu', game.moves);
+            }
+          }
+        }
+        
+        // Seçimi temizle
+        document.getElementById(`tube${game.selectedTube}`).style.borderColor = '#333';
+        document.getElementById(`tube${game.selectedTube}`).style.borderWidth = '3px';
+        game.selectedTube = null;
+      }
+    }
+
+    function updateTubeDisplay() {
+      const game = window.tubeGame;
+      
+      game.tubes.forEach((tube, index) => {
+        const tubeElement = document.getElementById(`tube${index}`);
+        tubeElement.innerHTML = '';
+        
+        tube.forEach(color => {
+          const liquid = document.createElement('div');
+          liquid.className = `liquid ${color}`;
+          tubeElement.appendChild(liquid);
+        });
+      });
+    }
+
+    function checkTubeWin() {
+      const game = window.tubeGame;
+      
+      return game.tubes.every(tube => {
+        return tube.length === 0 || (tube.length === 3 && tube.every(color => color === tube[0]));
+      });
+    }
+
+    // Kazanma mesajı göster
+    function showWinMessage(gameName, moves) {
+      const html = `
+        <div class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+          <div class="bg-white rounded-2xl p-8 max-w-md mx-4 text-center">
+            <div class="text-6xl mb-4">🎉</div>
+            <h3 class="text-2xl font-bold text-gray-900 mb-2">Tebrikler!</h3>
+            <p class="text-gray-600 mb-4">${gameName} tamamlandı!</p>
+            <p class="text-sm text-gray-500 mb-6">Hamle sayısı: ${moves}</p>
+            <div class="flex space-x-4">
+              <button onclick="goHome()" class="bg-gray-300 text-gray-700 px-6 py-3 rounded-full font-bold hover:bg-gray-400 transition">
+                Ana Ekran
+              </button>
+              <button onclick="restartGame()" class="bg-green-500 text-white px-6 py-3 rounded-full font-bold hover:bg-green-600 transition">
+                Tekrar Oyna
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+      
+      document.body.insertAdjacentHTML('beforeend', html);
+    }
+
+    // Oyunu yeniden başlat
+    function restartGame() {
+      // Kazanma mesajını kaldır
+      const winModal = document.querySelector('.fixed.inset-0');
+      if (winModal) {
+        winModal.remove();
+      }
+      
+      // Mevcut oyunu yeniden başlat
+      const currentGame = window.location.hash.slice(1) || 'memory';
+      if (currentGame === 'memory') startMemoryGame();
+      else if (currentGame === 'maze') startMazeGame();
+      else if (currentGame === 'tube') startTubeGame();
+    }
+
+    // Yardımcı fonksiyonlar
+    function shuffle(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+      return array;
+    }
+
+    function showConfetti() {
+      const canvas = document.getElementById('confettiCanvas');
+      canvas.style.display = 'block';
+      
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      
+      const confetti = [];
+      const colors = ['#fbbf24', '#ef4444', '#3b82f6', '#10b981', '#8b5cf6'];
+      
+      for (let i = 0; i < 100; i++) {
+        confetti.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height - canvas.height,
+          vx: Math.random() * 2 - 1,
+          vy: Math.random() * 2 + 1,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          size: Math.random() * 5 + 2
+        });
+      }
+      
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        
+        confetti.forEach((c, i) => {
+          c.x += c.vx;
+          c.y += c.vy;
+          
+          ctx.fillStyle = c.color;
+          ctx.fillRect(c.x, c.y, c.size, c.size);
+          
+          if (c.y > canvas.height) {
+            confetti.splice(i, 1);
+          }
+        });
+        
+        if (confetti.length > 0) {
+          requestAnimationFrame(animate);
+        } else {
+          canvas.style.display = 'none';
+        }
+      }
+      
+      animate();
+    }
+
+
+
+    // Kullanıcı durumunu güncelle
+    function updateAuthStatus() {
+      const currentUser = api.getCurrentUser();
+      const authButtons = document.getElementById('authButtons');
+      const userButtons = document.getElementById('userButtons');
+      const userType = document.getElementById('userType');
+      
+      if (currentUser && api.isAuthenticated()) {
+        // Kullanıcı giriş yapmış
+        authButtons.classList.add('hidden');
+        userButtons.classList.remove('hidden');
+        
+        // Kullanıcı tipini göster ve dashboard linkini ayarla
+        const typeLabels = {
+          'student': '👨‍🎓 Öğrenci',
+          'teacher': '👨‍🏫 Öğretmen',
+          'parent': '👨‍👩‍👧‍👦 Veli'
+        };
+        userType.textContent = typeLabels[currentUser.user_type] || 'Kullanıcı';
+        
+        // Dashboard linkini kullanıcı tipine göre ayarla
+        const dashboardLink = document.getElementById('dashboardLink');
+        const dashboardUrls = {
+          'student': 'ogrenci-dashboard.html',
+          'teacher': 'ogretmen-dashboard.html',
+          'parent': 'veli-dashboard.html'
+        };
+        const dashboardTexts = {
+          'student': 'Panelim',
+          'teacher': 'Öğretmen Panelim',
+          'parent': 'Veli Panelim'
+        };
+        const dashboardUrl = dashboardUrls[currentUser.user_type] || 'dashboard.html';
+        const dashboardText = dashboardTexts[currentUser.user_type] || 'Panelim';
+        dashboardLink.href = dashboardUrl;
+        dashboardLink.textContent = dashboardText;
+        
+        // Çıkış yapma işlevi
+        document.getElementById('logoutBtn').addEventListener('click', async function() {
+          try {
+            await api.logout();
+            window.location.reload();
+          } catch (error) {
+            console.error('Çıkış hatası:', error);
+            localStorage.removeItem('currentUser');
+            window.location.reload();
+          }
+        });
+      } else {
+        // Kullanıcı giriş yapmamış
+        authButtons.classList.remove('hidden');
+        userButtons.classList.add('hidden');
+      }
+    }
+
+
+
+    // Auth kontrolü
+    function checkAuthAndNavigate(page) {
+      const currentUser = api.getCurrentUser();
+      
+      if (currentUser && api.isAuthenticated()) {
+        // Giriş yapmış kullanıcı için sayfaya yönlendir
+        window.location.href = page;
+      } else {
+        // Giriş yapmamış kullanıcı için modal aç
+        window.location.href = 'index.html';
+      }
+    }
+
+    // Sayfa yüklendiğinde auth durumunu kontrol et
+    document.addEventListener('DOMContentLoaded', function() {
+      updateAuthStatus();
+    });
+  </script>
+</body>
+</html> 

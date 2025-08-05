@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📖 Aile Hikaye Kitaplığı - Tofu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts - Crimson Text -->
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <!-- Notification System -->
+  <link rel="stylesheet" href="static/css/notifications.css">
+  <script src="static/js/notifications.js"></script>
+  <style>
+    .book-card {
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: 3px solid #e5e7eb;
+      background: linear-gradient(135deg, #fff, #f8fafc);
+    }
+    
+    .book-card:hover {
+      transform: translateY(-8px) scale(1.03);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+      border-color: #8b5cf6;
+    }
+    
+    .book-card.selected {
+      border-color: #8b5cf6;
+      background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
+      box-shadow: 0 10px 25px rgba(139, 92, 246, 0.3);
+    }
+    
+    .book-card.selected::before {
+      content: '📖';
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      background: #8b5cf6;
+      color: white;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+    
+    .reading-area {
+      background: linear-gradient(135deg, #f4f1eb, #e8e4d9);
+      border: 3px solid #8b4513;
+      border-radius: 15px;
+      min-height: 700px;
+      position: relative;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      padding: 20px;
+    }
+    
+    .book-spine {
+      position: absolute;
+      left: -15px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 30px;
+      height: 80%;
+      background: linear-gradient(90deg, #8b4513, #a0522d);
+      border-radius: 5px 0 0 5px;
+      box-shadow: inset -2px 0 5px rgba(0, 0, 0, 0.3);
+    }
+    
+    .book-spine::after {
+      content: '';
+      position: absolute;
+      top: 20%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 20px;
+      height: 60%;
+      background: linear-gradient(90deg, #d2691e, #cd853f);
+      border-radius: 3px;
+    }
+    
+    .page {
+      background: linear-gradient(135deg, #fffef7, #faf9f0);
+      border-radius: 8px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      padding: 50px;
+      margin: 20px;
+      min-height: 600px;
+      position: relative;
+      border: 1px solid #e6e0d1;
+      font-family: 'Crimson Text', 'Georgia', serif;
+    }
+    
+    .page::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #8b4513, #a0522d);
+      border-radius: 8px 8px 0 0;
+    }
+    
+    .page-content {
+      position: relative;
+      z-index: 2;
+    }
+    
+    .page-title {
+      font-size: 32px;
+      font-weight: bold;
+      color: #2c1810;
+      text-align: center;
+      margin-bottom: 40px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+      font-family: 'Crimson Text', 'Georgia', serif;
+      letter-spacing: 1px;
+    }
+    
+    .page-text {
+      font-size: 20px;
+      line-height: 2.0;
+      color: #1a0f0a;
+      text-align: justify;
+      margin-bottom: 40px;
+      font-family: 'Crimson Text', 'Georgia', serif;
+      text-indent: 30px;
+      letter-spacing: 0.5px;
+      font-weight: 400;
+    }
+    
+    .page-illustration {
+      text-align: center;
+      font-size: 48px;
+      margin: 20px 0;
+      filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.2));
+    }
+    
+    .page-number {
+      position: absolute;
+      bottom: 20px;
+      right: 30px;
+      font-size: 16px;
+      color: #8b4513;
+      font-weight: bold;
+      font-family: 'Crimson Text', 'Georgia', serif;
+      background: rgba(255, 255, 255, 0.8);
+      padding: 5px 10px;
+      border-radius: 15px;
+      border: 1px solid #e6e0d1;
+    }
+    
+    .page-footer {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 40px;
+      background: linear-gradient(90deg, #8b4513, #a0522d);
+      border-radius: 0 0 8px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 12px;
+      font-weight: bold;
+      font-family: 'Crimson Text', 'Georgia', serif;
+    }
+    
+    .bookmark {
+      position: absolute;
+      top: -10px;
+      right: 20px;
+      width: 30px;
+      height: 50px;
+      background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+      border-radius: 0 0 15px 15px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+      z-index: 10;
+    }
+    
+    .bookmark::after {
+      content: '';
+      position: absolute;
+      top: 5px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 8px solid transparent;
+      border-right: 8px solid transparent;
+      border-bottom: 12px solid #fff;
+    }
+    
+    .page-number {
+      position: absolute;
+      bottom: 10px;
+      right: 20px;
+      font-size: 12px;
+      color: #6b7280;
+    }
+    
+    .reading-controls {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 12px;
+      padding: 15px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+    
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: #e5e7eb;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #8b5cf6, #a855f7);
+      transition: width 0.3s ease;
+    }
+    
+    .timer {
+      font-size: 20px;
+      font-weight: bold;
+      color: #8b5cf6;
+    }
+    
+    .category-filter {
+      transition: all 0.3s ease;
+    }
+    
+    .category-filter.active {
+      background: #8b5cf6;
+      color: white;
+    }
+    
+    .book-cover {
+      width: 100%;
+      height: 200px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 48px;
+      margin-bottom: 15px;
+    }
+    
+    .reading-stats {
+      background: rgba(139, 92, 246, 0.1);
+      border-radius: 8px;
+      padding: 10px;
+      margin: 10px 0;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-purple-50 min-h-screen">
+  <!-- Header -->
+  <div class="bg-white shadow-lg border-b border-purple-200">
+    <div class="max-w-6xl mx-auto px-6 py-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center space-x-3">
+          <div class="w-10 h-10 bg-purple-500 rounded-full flex items-center justify-center">
+            <span class="text-xl">📖</span>
+          </div>
+          <div>
+            <h1 class="text-2xl font-bold text-gray-900">Aile Hikaye Kitaplığı</h1>
+            <p class="text-gray-600">Birlikte okuyun, birlikte öğrenin!</p>
+          </div>
+        </div>
+        
+        <div class="flex items-center space-x-4">
+          <div class="text-center">
+            <div class="timer" id="timer">15:00</div>
+            <div class="text-sm text-gray-600">Kalan Süre</div>
+          </div>
+          <div class="text-center">
+            <div class="text-2xl font-bold text-purple-600" id="score">0</div>
+            <div class="text-sm text-gray-600">Puan</div>
+          </div>
+          <button onclick="finishReading()" class="bg-red-500 text-white px-6 py-2 rounded-xl font-bold hover:bg-red-600 transition">
+            Bitir
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="max-w-6xl mx-auto px-6 py-8">
+    <!-- Kategori Filtreleri -->
+    <div class="bg-white rounded-2xl p-6 shadow-lg mb-8">
+      <h3 class="text-lg font-bold text-gray-900 mb-4">📚 Kategoriler</h3>
+      <div class="flex flex-wrap gap-3">
+        <button onclick="filterBooks('all')" class="category-filter active bg-purple-500 text-white px-4 py-2 rounded-full text-sm font-bold">
+          Tümü
+        </button>
+        <button onclick="filterBooks('animals')" class="category-filter bg-gray-200 text-gray-700 px-4 py-2 rounded-full text-sm font-bold">
+          🐾 Hayvanlar
+        </button>
+        <button onclick="filterBooks('adventure')" class="category-filter bg-gray-200 text-gray-700 px-4 py-2 rounded-full text-sm font-bold">
+          🗺️ Macera
+        </button>
+        <button onclick="filterBooks('friendship')" class="category-filter bg-gray-200 text-gray-700 px-4 py-2 rounded-full text-sm font-bold">
+          🤝 Arkadaşlık
+        </button>
+        <button onclick="filterBooks('nature')" class="category-filter bg-gray-200 text-gray-700 px-4 py-2 rounded-full text-sm font-bold">
+          🌿 Doğa
+        </button>
+        <button onclick="filterBooks('fantasy')" class="category-filter bg-gray-200 text-gray-700 px-4 py-2 rounded-full text-sm font-bold">
+          🧙‍♀️ Fantastik
+        </button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <!-- Sol Panel - Kitaplık -->
+      <div class="lg:col-span-1">
+        <div class="bg-white rounded-2xl p-6 shadow-lg">
+          <h3 class="text-lg font-bold text-gray-900 mb-4">📚 Kitaplık</h3>
+          <div class="space-y-4" id="booksList">
+            <!-- Kitaplar JavaScript ile yüklenecek -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Orta ve Sağ Panel - Okuma Alanı -->
+      <div class="lg:col-span-2">
+        <div class="bg-white rounded-2xl p-6 shadow-lg">
+          <div id="readingArea" class="reading-area">
+            <div class="text-center py-20">
+              <div class="text-6xl mb-4">📖</div>
+              <h3 class="text-2xl font-bold text-gray-900 mb-2">Bir Kitap Seçin</h3>
+              <p class="text-gray-600">Sol taraftan bir kitap seçerek okumaya başlayın!</p>
+            </div>
+          </div>
+          
+          <!-- Okuma Kontrolleri -->
+          <div class="reading-controls mt-6" id="readingControls" style="display: none;">
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex items-center space-x-4">
+                <button onclick="previousPage()" class="bg-amber-600 text-white px-6 py-3 rounded-xl font-bold hover:bg-amber-700 transition shadow-lg transform hover:scale-105">
+                  📖 Önceki Sayfa
+                </button>
+                <div class="bg-amber-50 border-2 border-amber-200 rounded-xl px-4 py-2">
+                  <span class="text-sm text-amber-800 font-bold">
+                    Sayfa <span id="currentPage">1</span> / <span id="totalPages">1</span>
+                  </span>
+                </div>
+                <button onclick="nextPage()" class="bg-amber-600 text-white px-6 py-3 rounded-xl font-bold hover:bg-amber-700 transition shadow-lg transform hover:scale-105">
+                  Sonraki Sayfa 📖
+                </button>
+              </div>
+              <div class="flex items-center space-x-4">
+                <button onclick="toggleReading()" class="bg-green-600 text-white px-6 py-3 rounded-xl font-bold hover:bg-green-700 transition shadow-lg transform hover:scale-105" id="readingBtn">
+                  🎧 Sesli Oku
+                </button>
+                <button onclick="addBookmark()" class="bg-red-500 text-white px-6 py-3 rounded-xl font-bold hover:bg-red-600 transition shadow-lg transform hover:scale-105">
+                  🔖 Sayfa İşaretle
+                </button>
+              </div>
+            </div>
+            
+            <!-- İlerleme Çubuğu -->
+            <div class="mb-4">
+              <div class="flex justify-between text-sm text-gray-600 mb-2">
+                <span>Okuma İlerlemesi</span>
+                <span id="readingProgress">0%</span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+              </div>
+            </div>
+            
+            <!-- Okuma İstatistikleri -->
+            <div class="grid grid-cols-3 gap-4">
+              <div class="reading-stats text-center">
+                <div class="text-lg font-bold text-purple-600" id="wordsRead">0</div>
+                <div class="text-xs text-gray-600">Kelime</div>
+              </div>
+              <div class="reading-stats text-center">
+                <div class="text-lg font-bold text-purple-600" id="pagesRead">0</div>
+                <div class="text-xs text-gray-600">Sayfa</div>
+              </div>
+              <div class="reading-stats text-center">
+                <div class="text-lg font-bold text-purple-600" id="readingTime">0 dk</div>
+                <div class="text-xs text-gray-600">Süre</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Kitap verileri
+    const books = [
+      {
+        id: 1,
+        title: "Küçük Tavşanın Macerası",
+        author: "Ayşe Yılmaz",
+        category: "animals",
+        age: "3-6",
+        pages: 8,
+        cover: "🐰",
+        description: "Küçük tavşan ormanda yeni arkadaşlar arıyor.",
+        content: [
+          "Bir varmış bir yokmuş, ormanda küçük bir tavşan yaşarmış. Bu tavşanın adı Pamuk'muş. Pamuk'un beyaz tüyleri güneş ışığında parlar, uzun kulakları rüzgârda dans edermiş. Ama Pamuk çok yalnızmış çünkü hiç arkadaşı yokmuş. Her sabah güneş doğarken uyanır, ormanda tek başına dolaşırmış. Diğer hayvanlar onu görünce kaçarmış çünkü Pamuk'un ne kadar sevimli olduğunu bilmezlermiş.",
+          
+          "Bir gün Pamuk, ormanda yürürken bir sincap görmüş. Sincap ağaçtan ağaca atlayarak çok eğleniyormuş. Pamuk sincabı izlerken çok etkilenmiş. Sincabın ne kadar hızlı ve çevik olduğunu düşünmüş. 'Keşke ben de onun gibi ağaçlara tırmanabilseydim,' diye iç geçirmiş. Ama Pamuk'un bacakları sincap gibi değilmiş, sadece hızlı koşabiliyormuş.",
+          
+          "Pamuk sincaba yaklaşmış ve 'Merhaba, benimle arkadaş olur musun?' demiş. Sincap önce şaşırmış çünkü hiç tavşanla arkadaş olmamış. Ama Pamuk'un gözlerindeki samimiyeti görmüş. Sincap ağaçtan inmiş ve Pamuk'a yaklaşmış. 'Sen kimsin?' diye sormuş. Pamuk kendini tanıtmış ve sincaba ne kadar yalnız olduğunu anlatmış.",
+          
+          "Sincap çok sevinmiş ve 'Tabii ki! Seninle arkadaş olmaya bayılırım!' demiş. Sincap Pamuk'a ağaçlara nasıl tırmanacağını öğretmeye çalışmış ama Pamuk'un bacakları buna uygun değilmiş. Bunun yerine sincap, Pamuk'a en güzel meyvelerin hangi ağaçlarda olduğunu göstermiş. Pamuk da sincaba en güzel çiçeklerin yerlerini söylemiş.",
+          
+          "O günden sonra Pamuk ve sincap her gün birlikte oyun oynamışlar. Sincap ağaçlarda saklambaç oynarken, Pamuk da sincabı bulmaya çalışırmış. Bazen sincap Pamuk'a meyve toplar, Pamuk da sincaba havuç getirirmiş. Ormandaki diğer hayvanlar da bu dostluğu görünce çok şaşırmışlar.",
+          
+          "Artık Pamuk hiç yalnız değilmiş ve çok mutluymuş. Sincap sayesinde ormandaki diğer hayvanlarla da tanışmış. Artık herkes Pamuk'un ne kadar sevimli ve iyi kalpli olduğunu biliyormuş. Pamuk ve sincapın dostluğu tüm ormana örnek olmuş. Farklı hayvanların da arkadaş olabileceğini göstermişler.",
+          
+          "Bir gün sincap Pamuk'a 'Sen benim en iyi arkadaşımsın,' demiş. Pamuk da sincaba sarılmış ve 'Sen de benim en iyi arkadaşımsın,' demiş. O günden sonra ormanda hiç kimse yalnız kalmamış. Çünkü herkes Pamuk ve sincapın örneğini takip etmiş.",
+          
+          "Artık orman daha güzel bir yer olmuş. Tüm hayvanlar birbirleriyle arkadaş olmuş. Pamuk ve sincapın başlattığı bu güzel geleneği sürdürmüşler. Ve ormanın en mutlu hayvanları olmuşlar."
+        ]
+      },
+      {
+        id: 2,
+        title: "Gökkuşağı Ormanı",
+        author: "Mehmet Demir",
+        category: "nature",
+        age: "4-7",
+        pages: 6,
+        cover: "🌈",
+        description: "Renkli bir ormanda geçen büyülü hikaye.",
+        content: [
+          "Gökkuşağı Ormanı'nda her ağacın farklı bir rengi varmış.",
+          "Kırmızı ağaçlar elma yetiştirirmiş, mavi ağaçlar üzüm.",
+          "Yeşil ağaçlar yaprak, sarı ağaçlar muz verirmiş.",
+          "Küçük kuşlar bu renkli meyveleri yemeye bayılırmış.",
+          "Bir gün yağmur yağmış ve gökkuşağı çıkmış.",
+          "O günden sonra orman daha da güzel olmuş."
+        ]
+      },
+      {
+        id: 3,
+        title: "Cesur Kedi Mırnav",
+        author: "Fatma Kaya",
+        category: "adventure",
+        age: "5-8",
+        pages: 10,
+        cover: "🐱",
+        description: "Cesur bir kedinin büyük macerası.",
+        content: [
+          "Mırnav çok cesur bir kediymiş. Hiçbir şeyden korkmazmış.",
+          "Bir gün evin arka bahçesinde büyük bir köpek görmüş.",
+          "Diğer kediler hemen kaçmış ama Mırnav korkmamış.",
+          "Köpeğe yaklaşmış ve 'Merhaba, ben Mırnav' demiş.",
+          "Köpek şaşırmış çünkü hiç kedi ondan korkmamış.",
+          "Mırnav ve köpek arkadaş olmuşlar.",
+          "Artık birlikte oyun oynuyorlar ve çok eğleniyorlar.",
+          "Diğer kediler de artık köpekten korkmuyor.",
+          "Mırnav'ın cesareti sayesinde herkes arkadaş olmuş.",
+          "Bu hikayeden sonra Mırnav'ın adı 'Cesur Mırnav' olmuş."
+        ]
+      },
+      {
+        id: 4,
+        title: "Sihirli Kalem",
+        author: "Elif Özkan",
+        category: "fantasy",
+        age: "6-9",
+        pages: 12,
+        cover: "🖊️",
+        description: "Çizdiği her şey gerçek olan sihirli kalem.",
+        content: [
+          "Ahmet'in bir sihirli kalemi varmış. Bu kalemle ne çizerse gerçek olurmuş.",
+          "İlk olarak bir elma çizmiş ve elma gerçek olmuş.",
+          "Sonra bir kuş çizmiş, kuş uçup gitmiş.",
+          "Bir ev çizmiş, ev gerçek olmuş.",
+          "Ama bir gün yanlışlıkla bir canavar çizmiş.",
+          "Canavar gerçek olmuş ve Ahmet'i korkutmuş.",
+          "Ahmet hemen bir kutu çizmiş ve canavarı kutuya kapatmış.",
+          "O günden sonra daha dikkatli çizim yapmış.",
+          "Sadece güzel şeyler çizmiş: çiçekler, kuşlar, güneş.",
+          "Artık herkes Ahmet'in sihirli kaleminden çıkan güzel şeyleri seviyor.",
+          "Ahmet de çok mutlu çünkü herkesi mutlu ediyor.",
+          "Sihirli kalem sadece iyi kalpli çocuklara verilirmiş."
+        ]
+      },
+      {
+        id: 5,
+        title: "Arkadaşlık Ağacı",
+        author: "Can Yıldız",
+        category: "friendship",
+        age: "4-7",
+        pages: 8,
+        cover: "🌳",
+        description: "Arkadaşlığın önemini anlatan sıcak hikaye.",
+        content: [
+          "Küçük ağaç çok yalnızmış. Hiç arkadaşı yokmuş.",
+          "Bir gün küçük bir kuş gelmiş ve ağacın dalına konmuş.",
+          "Kuş ağaca şarkı söylemiş ve ağaç çok mutlu olmuş.",
+          "Sonra bir sincap gelmiş ve ağacın gövdesinde oynamış.",
+          "Ardından bir kelebek gelmiş ve çiçeklerin etrafında dans etmiş.",
+          "Ağaç artık hiç yalnız değilmiş.",
+          "Her gün yeni arkadaşlar geliyormuş.",
+          "Ağaç anlamış ki arkadaşlık dünyanın en güzel şeyiymiş."
+        ]
+      },
+      {
+        id: 6,
+        title: "Uzay Macerası",
+        author: "Zeynep Arslan",
+        category: "adventure",
+        age: "7-10",
+        pages: 15,
+        cover: "🚀",
+        description: "Uzayda geçen heyecanlı bir macera.",
+        content: [
+          "Ali'nin en büyük hayali astronot olmakmış.",
+          "Bir gece rüyasında uzaya gitmiş.",
+          "Ay'da yürümüş ve yıldızlara dokunmuş.",
+          "Mars'ta kırmızı kumları görmüş.",
+          "Jüpiter'in büyük kırmızı lekesini incelemiş.",
+          "Satürn'ün halkalarının arasından geçmiş.",
+          "Venüs'te bulutların üzerinde uçmuş.",
+          "Merkür'de güneşe en yakın gezegeni görmüş.",
+          "Neptün'de mavi fırtınaları izlemiş.",
+          "Uranüs'te buzlu atmosferi keşfetmiş.",
+          "Plüton'da cüce gezegeni ziyaret etmiş.",
+          "Güneş sisteminin tüm gezegenlerini görmüş.",
+          "Dünya'ya döndüğünde herkese anlatmış.",
+          "Artık gerçekten astronot olmak istiyormuş.",
+          "Ve bir gün gerçekten astronot olmuş."
+        ]
+      }
+    ];
+
+    // Oyun değişkenleri
+    let currentBook = null;
+    let currentPage = 0;
+    let timeLeft = 900; // 15 dakika
+    let score = 0;
+    let wordsRead = 0;
+    let pagesRead = 0;
+    let readingTime = 0;
+    let isReading = false;
+    let readingInterval = null;
+    let currentCategory = 'all';
+
+    // Sayfa yüklendiğinde
+    document.addEventListener('DOMContentLoaded', function() {
+      loadBooks();
+      startTimer();
+    });
+
+    // Kitapları yükle
+    function loadBooks() {
+      const booksList = document.getElementById('booksList');
+      booksList.innerHTML = '';
+
+      const filteredBooks = currentCategory === 'all' 
+        ? books 
+        : books.filter(book => book.category === currentCategory);
+
+      filteredBooks.forEach(book => {
+        const bookCard = document.createElement('div');
+        bookCard.className = 'book-card relative rounded-xl p-4 hover:shadow-lg';
+        bookCard.onclick = () => selectBook(book);
+
+        bookCard.innerHTML = `
+          <div class="book-cover">
+            ${book.cover}
+          </div>
+          <h4 class="font-bold text-gray-900 mb-2 text-lg">${book.title}</h4>
+          <p class="text-sm text-gray-600 mb-2 italic">${book.author}</p>
+          <p class="text-xs text-gray-500 mb-3 leading-relaxed">${book.description}</p>
+          <div class="flex justify-between items-center">
+            <span class="text-xs bg-gradient-to-r from-purple-100 to-purple-200 text-purple-800 px-3 py-1 rounded-full font-bold">
+              ${book.age} yaş
+            </span>
+            <span class="text-xs bg-gradient-to-r from-blue-100 to-blue-200 text-blue-800 px-3 py-1 rounded-full font-bold">
+              ${book.pages} sayfa
+            </span>
+          </div>
+        `;
+
+        booksList.appendChild(bookCard);
+      });
+    }
+
+    // Kitap seç
+    function selectBook(book) {
+      // Önceki seçimi temizle
+      document.querySelectorAll('.book-card').forEach(card => {
+        card.classList.remove('selected');
+      });
+
+      // Yeni seçimi işaretle
+      event.currentTarget.classList.add('selected');
+
+      currentBook = book;
+      currentPage = 0;
+      pagesRead = 0;
+      wordsRead = 0;
+      readingTime = 0;
+
+      loadPage();
+      showReadingControls();
+      updateStats();
+    }
+
+    // Sayfa yükle
+    function loadPage() {
+      if (!currentBook) return;
+
+      const readingArea = document.getElementById('readingArea');
+      const pageContent = currentBook.content[currentPage];
+
+      // Kitap sırtı ve sayfa içeriği
+      readingArea.innerHTML = `
+        <div class="book-spine"></div>
+        <div class="page">
+          <div class="bookmark"></div>
+          <div class="page-content">
+            <div class="page-title">${currentBook.title}</div>
+            <div class="page-illustration">${currentBook.cover}</div>
+            <div class="page-text">${pageContent}</div>
+          </div>
+          <div class="page-number">${currentPage + 1}</div>
+          <div class="page-footer">
+            ${currentBook.title} - Sayfa ${currentPage + 1} / ${currentBook.pages}
+          </div>
+        </div>
+      `;
+
+      // Sayfa bilgilerini güncelle
+      document.getElementById('currentPage').textContent = currentPage + 1;
+      document.getElementById('totalPages').textContent = currentBook.pages;
+
+      // İlerleme hesapla
+      const progress = Math.round(((currentPage + 1) / currentBook.pages) * 100);
+      document.getElementById('readingProgress').textContent = progress + '%';
+      document.getElementById('progressFill').style.width = progress + '%';
+
+      // Kelime sayısını hesapla
+      const words = pageContent.split(' ').length;
+      wordsRead += words;
+      updateStats();
+    }
+
+    // Okuma kontrollerini göster
+    function showReadingControls() {
+      document.getElementById('readingControls').style.display = 'block';
+    }
+
+    // Önceki sayfa
+    function previousPage() {
+      if (currentPage > 0) {
+        currentPage--;
+        loadPage();
+        pagesRead++;
+      }
+    }
+
+    // Sonraki sayfa
+    function nextPage() {
+      if (currentPage < currentBook.pages - 1) {
+        currentPage++;
+        loadPage();
+        pagesRead++;
+      } else {
+        // Kitap bitti
+        finishBook();
+      }
+    }
+
+    // Kitabı bitir
+    function finishBook() {
+      const bonusPoints = Math.round((wordsRead * 0.1) + (pagesRead * 5));
+      score += bonusPoints;
+
+      window.notifications.show(`🎉 Kitap tamamlandı!\n\n${currentBook.title}\n\nKazanılan puan: ${bonusPoints}\nToplam puan: ${score}\n\nTebrikler!`, 'success');
+      
+      // Yeni kitap seç
+      currentBook = null;
+      currentPage = 0;
+      hideReadingControls();
+      resetReadingArea();
+    }
+
+    // Okuma kontrollerini gizle
+    function hideReadingControls() {
+      document.getElementById('readingControls').style.display = 'none';
+    }
+
+    // Okuma alanını sıfırla
+    function resetReadingArea() {
+      const readingArea = document.getElementById('readingArea');
+      readingArea.innerHTML = `
+        <div class="text-center py-20">
+          <div class="text-6xl mb-4">📖</div>
+          <h3 class="text-2xl font-bold text-gray-900 mb-2">Bir Kitap Seçin</h3>
+          <p class="text-gray-600">Sol taraftan bir kitap seçerek okumaya başlayın!</p>
+        </div>
+      `;
+    }
+
+    // Dinleme modunu aç/kapat
+    function toggleReading() {
+      const btn = document.getElementById('readingBtn');
+      
+      if (!isReading) {
+        // Dinlemeye başla
+        isReading = true;
+        btn.textContent = '⏸️ Duraklat';
+        btn.className = 'bg-yellow-500 text-white px-4 py-2 rounded-lg font-bold hover:bg-yellow-600 transition';
+        
+        // Sesli okuma simülasyonu
+        readingInterval = setInterval(() => {
+          readingTime++;
+          updateStats();
+        }, 1000);
+      } else {
+        // Dinlemeyi durdur
+        isReading = false;
+        btn.textContent = '🎧 Dinle';
+        btn.className = 'bg-green-500 text-white px-4 py-2 rounded-lg font-bold hover:bg-green-600 transition';
+        
+        clearInterval(readingInterval);
+      }
+    }
+
+    // Kitap işareti ekle
+    function addBookmark() {
+      if (currentBook) {
+        const bookmarks = JSON.parse(localStorage.getItem('bookmarks') || '[]');
+        const bookmark = {
+          bookId: currentBook.id,
+          bookTitle: currentBook.title,
+          page: currentPage + 1,
+          timestamp: new Date().toISOString()
+        };
+        
+        bookmarks.push(bookmark);
+        localStorage.setItem('bookmarks', JSON.stringify(bookmarks));
+        
+        window.notifications.show(`🔖 Sayfa ${currentPage + 1} işaretlendi!`, 'success');
+      }
+    }
+
+    // İstatistikleri güncelle
+    function updateStats() {
+      document.getElementById('score').textContent = score;
+      document.getElementById('wordsRead').textContent = wordsRead;
+      document.getElementById('pagesRead').textContent = pagesRead;
+      document.getElementById('readingTime').textContent = Math.floor(readingTime / 60) + ' dk';
+    }
+
+    // Kategori filtrele
+    function filterBooks(category) {
+      currentCategory = category;
+      
+      // Buton stillerini güncelle
+      document.querySelectorAll('.category-filter').forEach(btn => {
+        btn.classList.remove('active', 'bg-purple-500', 'text-white');
+        btn.classList.add('bg-gray-200', 'text-gray-700');
+      });
+      
+      event.target.classList.remove('bg-gray-200', 'text-gray-700');
+      event.target.classList.add('active', 'bg-purple-500', 'text-white');
+      
+      loadBooks();
+    }
+
+    // Timer başlat
+    function startTimer() {
+      const timerElement = document.getElementById('timer');
+      
+      const timer = setInterval(() => {
+        timeLeft--;
+        
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        
+        timerElement.textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+        
+        if (timeLeft <= 0) {
+          clearInterval(timer);
+          finishReading();
+        }
+      }, 1000);
+    }
+
+    // Okumayı bitir
+    function finishReading() {
+      const finalScore = score + Math.round(readingTime * 0.1);
+      
+      // Aile puanlarını kaydet
+      const currentPoints = parseInt(localStorage.getItem('familyPoints') || '0');
+      const newPoints = currentPoints + finalScore;
+      localStorage.setItem('familyPoints', newPoints.toString());
+      
+      // Okuma verilerini kaydet
+      const readingData = {
+        booksRead: pagesRead > 0 ? 1 : 0,
+        wordsRead: wordsRead,
+        readingTime: readingTime,
+        score: finalScore,
+        timestamp: new Date().toISOString()
+      };
+      
+      const readings = JSON.parse(localStorage.getItem('familyReadings') || '[]');
+      readings.push(readingData);
+      localStorage.setItem('familyReadings', JSON.stringify(readings));
+      
+      // Başarı mesajı
+      window.notifications.show(`🎉 Okuma tamamlandı! Kazanılan puan: ${finalScore}, Toplam aile puanınız: ${newPoints}. Okuma verileriniz kaydedildi!`, 'celebration');
+      
+      // Veli dashboard'una geri dön
+      setTimeout(() => {
+        window.location.href = 'veli-dashboard.html';
+      }, 3000);
+    }
+  </script>
+</body>
+</html> 

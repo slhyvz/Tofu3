@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎬 Animasyonlar - Tofu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Notification System -->
+  <link rel="stylesheet" href="static/css/notifications.css">
+  <script src="static/js/notifications.js"></script>
+  <!-- Panda Logo System -->
+  <script src="static/js/panda-logo.js"></script>
+  <!-- GSAP CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <style>
+    .animation-card {
+      transition: all 0.3s ease;
+      transform-style: preserve-3d;
+      opacity: 1;
+      visibility: visible;
+    }
+    
+    .animation-card:hover {
+      transform: translateY(-8px) rotateX(5deg);
+      box-shadow: 0 20px 40px rgba(34, 197, 94, 0.2);
+    }
+    
+    .category-badge {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: white;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .play-button {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 60px;
+      height: 60px;
+      background: rgba(34, 197, 94, 0.9);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 24px;
+      opacity: 0;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+    }
+    
+    .animation-card:hover .play-button {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1.1);
+    }
+    
+    .progress-bar {
+      height: 4px;
+      background: #e5e7eb;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #22c55e, #16a34a);
+      border-radius: 2px;
+      transition: width 0.3s ease;
+    }
+    
+    .floating-elements {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    
+    .floating-element {
+      position: absolute;
+      opacity: 0.1;
+      animation: float 6s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(180deg); }
+    }
+    
+    .gradient-text {
+      background: linear-gradient(135deg, #22c55e, #3b82f6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-green-50 via-blue-50 to-purple-50 min-h-screen">
+
+  <!-- Navbar - Duolingo Tarzı -->
+  <nav class="w-full bg-white sticky top-0 z-50 shadow-sm">
+    <div class="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
+      <!-- Sol: Logo + Kaplumbağa Maskot -->
+      <a href="index.html" class="flex items-center space-x-3 hover:opacity-80 transition">
+        <div class="relative">
+          <!-- Tofu Logo - JPEG -->
+          <img src="logo/tofutr.jpeg" alt="Tofu Logo" class="w-16 h-16 object-contain rounded-full" style="filter: brightness(1.1) contrast(1.2);">
+        </div>
+        <span class="text-2xl font-bold text-green-600">Tofu</span>
+      </a>
+      
+      <!-- Orta: Menü -->
+      <div class="hidden md:flex items-center space-x-6">
+        <a href="javascript:void(0)" onclick="checkAuthAndNavigate('derslerim.html')" class="text-gray-700 hover:text-green-600 font-medium transition">📚 Dersler</a>
+        <a href="javascript:void(0)" onclick="checkAuthAndNavigate('zeka-oyunlari.html')" class="text-gray-700 hover:text-green-600 font-medium transition">🧠 Zeka Oyunları</a>
+        <a href="javascript:void(0)" onclick="checkAuthAndNavigate('animasyonlar.html')" class="text-gray-700 hover:text-green-600 font-medium transition">🎬 Animasyonlar</a>
+        <a href="javascript:void(0)" onclick="checkAuthAndNavigate('ogrenciler.html')" class="text-gray-700 hover:text-green-600 font-medium transition">👨‍🎓 Öğrenciler</a>
+        <a href="javascript:void(0)" onclick="checkAuthAndNavigate('ogretmenler.html')" class="text-gray-700 hover:text-green-600 font-medium transition">👨‍🏫 Öğretmenler</a>
+        <a href="index.html#premium-packages" class="text-yellow-600 hover:text-yellow-700 font-bold transition">⭐ Premium</a>
+      </div>
+      
+      <!-- Sağ: Butonlar -->
+      <div class="flex items-center" id="authButtons">
+        <div class="relative group">
+          <button class="text-green-600 font-semibold hover:text-green-700 transition flex items-center">
+            Giriş Yap
+            <span class="ml-1">▼</span>
+          </button>
+          <div class="absolute right-0 mt-2 w-48 bg-white rounded-xl shadow-xl border border-gray-200 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+            <div class="py-2">
+              <a href="ogrenci-giris.html" class="block px-4 py-3 text-gray-700 hover:bg-green-50 hover:text-green-600 transition">
+                <span class="mr-2">👨‍🎓</span>
+                Öğrenci Girişi
+              </a>
+              <a href="ogretmen-giris.html" class="block px-4 py-3 text-gray-700 hover:bg-green-50 hover:text-green-600 transition">
+                <span class="mr-2">👨‍🏫</span>
+                Öğretmen Girişi
+              </a>
+              <a href="veli-giris.html" class="block px-4 py-3 text-gray-700 hover:bg-green-50 hover:text-green-600 transition">
+                <span class="mr-2">👨‍👩‍👧‍👦</span>
+                Veli Girişi
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Giriş yapılmışsa gösterilecek butonlar -->
+      <div class="flex items-center space-x-4 hidden" id="userButtons">
+        <div class="flex items-center space-x-2">
+          <span id="userType" class="text-sm text-gray-500"></span>
+          <a id="dashboardLink" href="#" class="text-green-600 font-semibold hover:text-green-700 transition">Panelim</a>
+        </div>
+        <button id="logoutBtn" class="bg-red-500 text-white font-bold px-4 py-2 rounded-full hover:bg-red-600 transition">Çıkış</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="relative py-20 overflow-hidden">
+    <!-- Floating Elements -->
+    <div class="floating-elements">
+      <div class="floating-element text-6xl" style="top: 10%; left: 10%; animation-delay: 0s;">🎬</div>
+      <div class="floating-element text-4xl" style="top: 20%; right: 15%; animation-delay: 1s;">🎭</div>
+      <div class="floating-element text-5xl" style="bottom: 30%; left: 20%; animation-delay: 2s;">🎪</div>
+      <div class="floating-element text-3xl" style="bottom: 20%; right: 10%; animation-delay: 3s;">🎨</div>
+    </div>
+    
+    <div class="max-w-6xl mx-auto px-6 relative z-10">
+      <div class="text-center">
+        <div class="inline-flex items-center bg-green-100 text-green-800 px-6 py-3 rounded-full text-lg font-bold mb-8 shadow-lg">
+          <span class="mr-3">🎬</span>
+          Eğitici Animasyonlar
+        </div>
+        
+        <h1 class="text-5xl md:text-7xl font-bold text-gray-900 mb-8 leading-tight">
+          <span class="gradient-text">Animasyonlarla</span> Öğrenin!
+      </h1>
+        
+        <p class="text-xl md:text-2xl text-gray-700 mb-10 leading-relaxed max-w-4xl mx-auto">
+          <strong>Tofu</strong> ile eğlenceli animasyonlar sayesinde öğrenmek hiç bu kadar kolay olmamıştı! 
+          <br>Çizgi filmler, eğitici videolar ve interaktif içeriklerle bilgiyi görselleştirin.
+        </p>
+        
+        <!-- İstatistikler -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
+          <div class="bg-white rounded-2xl p-6 shadow-lg">
+            <div class="text-3xl font-bold text-green-600 mb-2">500+</div>
+            <div class="text-gray-600">Animasyon</div>
+          </div>
+          <div class="bg-white rounded-2xl p-6 shadow-lg">
+            <div class="text-3xl font-bold text-blue-600 mb-2">50+</div>
+            <div class="text-gray-600">Kategori</div>
+          </div>
+          <div class="bg-white rounded-2xl p-6 shadow-lg">
+            <div class="text-3xl font-bold text-purple-600 mb-2">1M+</div>
+            <div class="text-gray-600">İzlenme</div>
+          </div>
+          <div class="bg-white rounded-2xl p-6 shadow-lg">
+            <div class="text-3xl font-bold text-yellow-600 mb-2">4.9</div>
+            <div class="text-gray-600">Puan</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kategoriler -->
+  <section class="py-16 bg-white">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-4xl font-bold text-gray-900 mb-4 text-center">📂 Kategoriler</h2>
+      <p class="text-xl text-gray-600 mb-12 text-center max-w-3xl mx-auto">
+        İlgi alanınıza göre animasyonları keşfedin
+      </p>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Matematik Animasyonları -->
+        <div class="bg-gradient-to-br from-red-50 to-red-100 rounded-2xl p-6 hover:shadow-xl transition-all duration-300 cursor-pointer">
+          <div class="w-16 h-16 bg-red-500 rounded-full flex items-center justify-center text-3xl mx-auto mb-4">
+            🔢
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-2 text-center">Matematik</h3>
+          <p class="text-gray-600 text-center text-sm mb-4">Sayılar, geometri ve problemler</p>
+          <div class="text-center">
+            <span class="category-badge">25 Video</span>
+          </div>
+        </div>
+
+        <!-- Fen Bilimleri -->
+        <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-6 hover:shadow-xl transition-all duration-300 cursor-pointer">
+          <div class="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center text-3xl mx-auto mb-4">
+            🔬
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-2 text-center">Fen Bilimleri</h3>
+          <p class="text-gray-600 text-center text-sm mb-4">Bilim ve doğa keşfi</p>
+          <div class="text-center">
+            <span class="category-badge">30 Video</span>
+      </div>
+    </div>
+
+        <!-- Türkçe -->
+        <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-2xl p-6 hover:shadow-xl transition-all duration-300 cursor-pointer">
+          <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center text-3xl mx-auto mb-4">
+            📖
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-2 text-center">Türkçe</h3>
+          <p class="text-gray-600 text-center text-sm mb-4">Dil bilgisi ve okuma</p>
+          <div class="text-center">
+            <span class="category-badge">20 Video</span>
+      </div>
+    </div>
+
+        <!-- Sosyal Bilgiler -->
+        <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-2xl p-6 hover:shadow-xl transition-all duration-300 cursor-pointer">
+          <div class="w-16 h-16 bg-purple-500 rounded-full flex items-center justify-center text-3xl mx-auto mb-4">
+            🌍
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-2 text-center">Sosyal Bilgiler</h3>
+          <p class="text-gray-600 text-center text-sm mb-4">Tarih ve coğrafya</p>
+          <div class="text-center">
+            <span class="category-badge">15 Video</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+    <!-- Popüler Animasyonlar -->
+  <section class="py-16 bg-gradient-to-br from-green-50 to-blue-50">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-4xl font-bold text-gray-900 mb-4 text-center">🔥 Popüler Animasyonlar</h2>
+      <p class="text-xl text-gray-600 mb-12 text-center max-w-3xl mx-auto">
+        En çok izlenen ve beğenilen animasyonlar
+      </p>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 lg:grid-cols-3 gap-6">
+        <!-- Animasyon 1 -->
+        <div class="animation-card bg-white rounded-2xl shadow-lg overflow-hidden cursor-pointer" onclick="openVideoModal('Toplama İşlemi', 'Sayıları toplamayı eğlenceli animasyonlarla öğrenin', 'videolar/toplama.mp4')">
+          <div class="relative h-48 bg-gradient-to-br from-green-400 to-blue-500">
+            <div class="play-button">▶️</div>
+            <div class="absolute top-4 left-4">
+              <span class="category-badge">Matematik</span>
+            </div>
+            <div class="absolute bottom-4 right-4 bg-white bg-opacity-20 rounded-full px-3 py-1 text-white text-sm">
+              12:34
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-gray-900 mb-2">Toplama İşlemi</h3>
+            <p class="text-gray-600 text-sm mb-4">Sayıları toplamayı eğlenceli animasyonlarla öğrenin</p>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center text-sm text-gray-500">
+                <span>👁️ 1.2K</span>
+                <span class="ml-4">❤️ 89</span>
+              </div>
+              <div class="progress-bar w-20">
+                <div class="progress-fill" style="width: 75%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Animasyon 2 -->
+        <div class="animation-card bg-white rounded-2xl shadow-lg overflow-hidden cursor-pointer" onclick="openVideoModal('Güneş Sistemi', 'Gezegenleri ve uzayı keşfedin', 'videolar/gunes-sistemi.mp4')">
+          <div class="relative h-48 bg-gradient-to-br from-purple-400 to-pink-500">
+            <div class="play-button">▶️</div>
+            <div class="absolute top-4 left-4">
+              <span class="category-badge">Fen</span>
+            </div>
+            <div class="absolute bottom-4 right-4 bg-white bg-opacity-20 rounded-full px-3 py-1 text-white text-sm">
+              8:45
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-gray-900 mb-2">Güneş Sistemi</h3>
+            <p class="text-gray-600 text-sm mb-4">Gezegenleri ve uzayı keşfedin</p>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center text-sm text-gray-500">
+                <span>👁️ 2.1K</span>
+                <span class="ml-4">❤️ 156</span>
+              </div>
+              <div class="progress-bar w-20">
+                <div class="progress-fill" style="width: 90%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Animasyon 3 -->
+        <div class="animation-card bg-white rounded-2xl shadow-lg overflow-hidden cursor-pointer" onclick="openVideoModal('Harfler ve Sesler', 'Alfabeyi eğlenceli şarkılarla öğrenin', 'videolar/harfler.mp4')">
+          <div class="relative h-48 bg-gradient-to-br from-yellow-400 to-orange-500">
+            <div class="play-button">▶️</div>
+            <div class="absolute top-4 left-4">
+              <span class="category-badge">Türkçe</span>
+            </div>
+            <div class="absolute bottom-4 right-4 bg-white bg-opacity-20 rounded-full px-3 py-1 text-white text-sm">
+              15:22
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-gray-900 mb-2">Harfler ve Sesler</h3>
+            <p class="text-gray-600 text-sm mb-4">Alfabeyi eğlenceli şarkılarla öğrenin</p>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center text-sm text-gray-500">
+                <span>👁️ 3.4K</span>
+                <span class="ml-4">❤️ 234</span>
+              </div>
+              <div class="progress-bar w-20">
+                <div class="progress-fill" style="width: 60%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Animasyon 4 - İyilik Videosu -->
+        <div class="animation-card bg-white rounded-2xl shadow-lg overflow-hidden cursor-pointer" onclick="openVideoModal('İyilik Yapmak', 'İyilik yapmanın önemini öğrenin', 'videolar/iyilik.mp4')">
+          <div class="relative h-48 bg-gradient-to-br from-pink-400 to-red-500">
+            <div class="play-button">▶️</div>
+            <div class="absolute top-4 left-4">
+              <span class="category-badge">Değerler</span>
+            </div>
+            <div class="absolute bottom-4 right-4 bg-white bg-opacity-20 rounded-full px-3 py-1 text-white text-sm">
+              2:18
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-gray-900 mb-2">İyilik Yapmak</h3>
+            <p class="text-gray-600 text-sm mb-4">İyilik yapmanın önemini öğrenin</p>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center text-sm text-gray-500">
+                <span>👁️ 856</span>
+                <span class="ml-4">❤️ 67</span>
+              </div>
+              <div class="progress-bar w-20">
+                <div class="progress-fill" style="width: 45%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Yeni Eklenenler -->
+  <section class="py-16 bg-white">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-4xl font-bold text-gray-900 mb-4 text-center">🆕 Yeni Eklenenler</h2>
+      <p class="text-xl text-gray-600 mb-12 text-center max-w-3xl mx-auto">
+        En son eklenen animasyonları kaçırmayın
+      </p>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 lg:grid-cols-3 gap-6">
+        <!-- Yeni Animasyon 1 -->
+        <div class="animation-card bg-white rounded-2xl shadow-lg overflow-hidden cursor-pointer" onclick="openVideoModal('Çarpma Tablosu', 'Çarpma işlemini eğlenceli animasyonlarla öğrenin', 'videolar/carpma.mp4')">
+          <div class="relative h-32 bg-gradient-to-br from-green-400 to-teal-500">
+            <div class="play-button text-lg">▶️</div>
+            <div class="absolute top-2 left-2">
+              <span class="bg-red-500 text-white text-xs px-2 py-1 rounded-full">YENİ</span>
+            </div>
+          </div>
+          <div class="p-4">
+            <h3 class="font-bold text-gray-900 mb-1">Çarpma Tablosu</h3>
+            <p class="text-gray-600 text-xs">5:30</p>
+          </div>
+        </div>
+
+        <!-- Yeni Animasyon 2 -->
+        <div class="animation-card bg-white rounded-2xl shadow-lg overflow-hidden cursor-pointer" onclick="openVideoModal('Su Döngüsü', 'Su döngüsünü keşfedin', 'videolar/su-dongusu.mp4')">
+          <div class="relative h-32 bg-gradient-to-br from-blue-400 to-indigo-500">
+            <div class="play-button text-lg">▶️</div>
+            <div class="absolute top-2 left-2">
+              <span class="bg-red-500 text-white text-xs px-2 py-1 rounded-full">YENİ</span>
+            </div>
+          </div>
+          <div class="p-4">
+            <h3 class="font-bold text-gray-900 mb-1">Su Döngüsü</h3>
+            <p class="text-gray-600 text-xs">7:15</p>
+          </div>
+        </div>
+
+        <!-- Yeni Animasyon 3 -->
+        <div class="animation-card bg-white rounded-2xl shadow-lg overflow-hidden cursor-pointer" onclick="openVideoModal('Cümle Yapısı', 'Cümle yapısını öğrenin', 'videolar/cumle-yapisi.mp4')">
+          <div class="relative h-32 bg-gradient-to-br from-purple-400 to-pink-500">
+            <div class="play-button text-lg">▶️</div>
+            <div class="absolute top-2 left-2">
+              <span class="bg-red-500 text-white text-xs px-2 py-1 rounded-full">YENİ</span>
+            </div>
+          </div>
+          <div class="p-4">
+            <h3 class="font-bold text-gray-900 mb-1">Cümle Yapısı</h3>
+            <p class="text-gray-600 text-xs">4:45</p>
+          </div>
+        </div>
+
+        <!-- Yeni Animasyon 4 -->
+        <div class="animation-card bg-white rounded-2xl shadow-lg overflow-hidden cursor-pointer" onclick="openVideoModal('Türkiye Haritası', 'Türkiye haritasını öğrenin', 'videolar/turkiye-haritasi.mp4')">
+          <div class="relative h-32 bg-gradient-to-br from-yellow-400 to-orange-500">
+            <div class="play-button text-lg">▶️</div>
+            <div class="absolute top-2 left-2">
+              <span class="bg-red-500 text-white text-xs px-2 py-1 rounded-full">YENİ</span>
+            </div>
+          </div>
+          <div class="p-4">
+            <h3 class="font-bold text-gray-900 mb-1">Türkiye Haritası</h3>
+            <p class="text-gray-600 text-xs">6:20</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Özellikler -->
+  <section class="py-16 bg-gradient-to-br from-green-50 to-blue-50">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-4xl font-bold text-gray-900 mb-4 text-center">✨ Neden Animasyonlar?</h2>
+      <p class="text-xl text-gray-600 mb-12 text-center max-w-3xl mx-auto">
+        Animasyonlarla öğrenmenin avantajları
+      </p>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="text-center">
+          <div class="w-20 h-20 bg-green-500 rounded-full flex items-center justify-center text-3xl mx-auto mb-6">
+            🧠
+          </div>
+          <h3 class="text-2xl font-bold text-gray-900 mb-4">Görsel Öğrenme</h3>
+          <p class="text-gray-600">Karmaşık konuları görsel olarak anlayın ve hafızanızda daha iyi saklayın</p>
+        </div>
+        
+        <div class="text-center">
+          <div class="w-20 h-20 bg-blue-500 rounded-full flex items-center justify-center text-3xl mx-auto mb-6">
+            🎯
+          </div>
+          <h3 class="text-2xl font-bold text-gray-900 mb-4">Odaklanma</h3>
+          <p class="text-gray-600">Eğlenceli animasyonlar sayesinde daha uzun süre odaklanabilirsiniz</p>
+        </div>
+        
+        <div class="text-center">
+          <div class="w-20 h-20 bg-purple-500 rounded-full flex items-center justify-center text-3xl mx-auto mb-6">
+            🚀
+          </div>
+          <h3 class="text-2xl font-bold text-gray-900 mb-4">Hızlı Öğrenme</h3>
+          <p class="text-gray-600">Animasyonlarla konuları daha hızlı ve etkili bir şekilde öğrenin</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Video Modal -->
+  <div id="videoModal" class="fixed inset-0 bg-black bg-opacity-75 z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-hidden">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between p-6 border-b border-gray-200">
+        <div>
+          <h2 id="modalTitle" class="text-2xl font-bold text-gray-900">Video Başlığı</h2>
+          <p id="modalDescription" class="text-gray-600">Video açıklaması</p>
+        </div>
+        <button id="closeVideoModal" class="text-gray-400 hover:text-gray-600 text-3xl font-bold">
+          ✕
+        </button>
+      </div>
+      
+      <!-- Video Player -->
+      <div class="p-6">
+        <video id="videoPlayer" class="w-full rounded-lg" controls>
+          <source id="videoSource" src="" type="video/mp4">
+          Tarayıcınız video oynatmayı desteklemiyor.
+        </video>
+      </div>
+    </div>
+  </div>
+
+  <!-- API Service -->
+  <script src="static/js/api.js"></script>
+
+  <script>
+    // Giriş durumu kontrolü
+    document.addEventListener('DOMContentLoaded', function() {
+      updateAuthStatus();
+      
+      // GSAP Animasyonları - Daha hafif animasyonlar
+      gsap.from(".animation-card", {
+        duration: 0.6,
+        y: 30,
+        opacity: 0.8,
+        stagger: 0.1,
+        ease: "power1.out",
+        delay: 0.2
+      });
+      
+      // Floating elementler varsa animasyon ekle
+      const floatingElements = document.querySelectorAll('.floating-element');
+      if (floatingElements.length > 0) {
+        gsap.from(".floating-element", {
+          duration: 1.5,
+          scale: 0.8,
+          rotation: 180,
+          stagger: 0.2,
+          ease: "back.out(1.5)"
+        });
+      }
+    });
+
+    // Kullanıcı durumunu güncelle
+    function updateAuthStatus() {
+      const currentUser = api.getCurrentUser();
+      const authButtons = document.getElementById('authButtons');
+      const userButtons = document.getElementById('userButtons');
+      const userType = document.getElementById('userType');
+      
+      if (currentUser && api.isAuthenticated()) {
+        authButtons.classList.add('hidden');
+        userButtons.classList.remove('hidden');
+        
+        // Kullanıcı tipini göster ve dashboard linkini ayarla
+        const typeLabels = {
+          'student': '👨‍🎓 Öğrenci',
+          'teacher': '👨‍🏫 Öğretmen',
+          'parent': '👨‍👩‍👧‍👦 Veli'
+        };
+        userType.textContent = typeLabels[currentUser.user_type] || 'Kullanıcı';
+        
+        // Dashboard linkini kullanıcı tipine göre ayarla
+        const dashboardLink = document.getElementById('dashboardLink');
+        const dashboardUrls = {
+          'student': 'ogrenci-dashboard.html',
+          'teacher': 'ogretmen-dashboard.html',
+          'parent': 'veli-dashboard.html'
+        };
+        const dashboardTexts = {
+          'student': 'Panelim',
+          'teacher': 'Öğretmen Panelim',
+          'parent': 'Veli Panelim'
+        };
+        const dashboardUrl = dashboardUrls[currentUser.user_type] || 'dashboard.html';
+        const dashboardText = dashboardTexts[currentUser.user_type] || 'Panelim';
+        dashboardLink.href = dashboardUrl;
+        dashboardLink.textContent = dashboardText;
+        
+        document.getElementById('logoutBtn').addEventListener('click', async function() {
+          try {
+            await api.logout();
+            window.location.reload();
+          } catch (error) {
+            console.error('Çıkış hatası:', error);
+            localStorage.removeItem('currentUser');
+            window.location.reload();
+          }
+        });
+      } else {
+        authButtons.classList.remove('hidden');
+        userButtons.classList.add('hidden');
+      }
+    }
+
+    // Video Modal Fonksiyonları
+    const videoModal = document.getElementById('videoModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDescription = document.getElementById('modalDescription');
+    const videoPlayer = document.getElementById('videoPlayer');
+    const videoSource = document.getElementById('videoSource');
+    const closeVideoModal = document.getElementById('closeVideoModal');
+
+    // Video modalını aç
+    function openVideoModal(title, description, videoPath) {
+      modalTitle.textContent = title;
+      modalDescription.textContent = description;
+      videoSource.src = videoPath;
+      videoPlayer.load();
+      videoModal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    // Video modalını kapat
+    function closeVideoModalFunc() {
+      videoModal.classList.add('hidden');
+      document.body.style.overflow = 'auto';
+      videoPlayer.pause();
+      videoPlayer.currentTime = 0;
+    }
+
+    // Modal kapatma butonuna tıklama
+    closeVideoModal.addEventListener('click', closeVideoModalFunc);
+
+    // Modal dışına tıklayarak kapatma
+    videoModal.addEventListener('click', function(e) {
+      if (e.target === videoModal) {
+        closeVideoModalFunc();
+      }
+    });
+
+    // ESC tuşu ile kapatma
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && !videoModal.classList.contains('hidden')) {
+        closeVideoModalFunc();
+      }
+    });
+
+    // Animasyon kartlarına tıklama efekti
+    document.querySelectorAll('.animation-card').forEach(card => {
+      card.addEventListener('click', function() {
+        // Tıklama animasyonu
+        gsap.to(this, {
+          duration: 0.1,
+          scale: 0.95,
+          yoyo: true,
+          repeat: 1
+        });
+      });
+    });
+
+    // Giriş kontrolü ve yönlendirme fonksiyonu
+    function checkAuthAndNavigate(page) {
+      const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+      
+      if (!currentUser) {
+        // Giriş yapmamış kullanıcıyı ana sayfaya yönlendir
+        window.location.href = 'index.html';
+        return;
+      }
+      
+      // Giriş yapmış kullanıcı için sayfaya yönlendir
+      window.location.href = page;
+    }
+  </script>
+</body>
+</html> 

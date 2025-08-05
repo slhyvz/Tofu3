@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ders Planları - Tofu Eğitim Materyalleri</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Notification System -->
+  <link rel="stylesheet" href="static/css/notifications.css">
+  <script src="static/js/notifications.js"></script>
+</head>
+<body class="bg-gray-50">
+  <!-- Navbar -->
+  <nav class="w-full border-b bg-white sticky top-0 z-10">
+    <div class="max-w-7xl mx-auto flex items-center justify-between px-6 py-3">
+      <!-- Sol: Logo + Baykuş Maskot -->
+      <a href="index.html" class="flex items-center space-x-2 hover:opacity-80 transition">
+        <span class="inline-block w-10 h-10 align-middle">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="32" cy="40" rx="20" ry="18" fill="#F9D29D"/>
+            <ellipse cx="22" cy="28" rx="8" ry="10" fill="#8D5524"/>
+            <ellipse cx="42" cy="28" rx="8" ry="10" fill="#8D5524"/>
+            <ellipse cx="22" cy="30" rx="4" ry="5" fill="#fff"/>
+            <ellipse cx="42" cy="30" rx="4" ry="5" fill="#fff"/>
+            <circle cx="22" cy="31" r="2" fill="#222"/>
+            <circle cx="42" cy="31" r="2" fill="#222"/>
+            <ellipse cx="32" cy="44" rx="4" ry="2" fill="#E17B2C"/>
+            <polygon points="32,36 36,40 28,40" fill="#E17B2C"/>
+            <ellipse cx="16" cy="18" rx="6" ry="3" fill="#F9D29D"/>
+            <ellipse cx="48" cy="18" rx="6" ry="3" fill="#F9D29D"/>
+          </svg>
+        </span>
+        <span class="text-xl font-bold text-green-800">Tofu</span>
+      </a>
+      <!-- Orta: Menü ve Arama -->
+      <div class="flex items-center space-x-4">
+        <div class="relative group">
+          <button class="text-green-700 font-medium px-3 py-2 rounded hover:bg-green-50 transition flex items-center">Keşfet <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></button>
+          
+          <!-- Dropdown Menu -->
+          <div class="absolute top-full left-0 mt-2 w-80 bg-white rounded-xl shadow-2xl border border-gray-200 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform origin-top scale-95 group-hover:scale-100 z-50">
+            
+            <!-- Popüler Kategoriler -->
+            <div class="p-4 border-b border-gray-100">
+              <h3 class="text-sm font-semibold text-gray-900 mb-3">🔥 Popüler Kategoriler</h3>
+              <div class="grid grid-cols-2 gap-2">
+                <a href="derslerim.html" class="flex items-center p-2 rounded-lg hover:bg-green-50 transition group/item">
+                  <span class="text-lg mr-2">📚</span>
+                  <div>
+                    <div class="text-sm font-medium text-gray-900 group-hover/item:text-green-700">Derslerim</div>
+                    <div class="text-xs text-gray-500">Tüm dersler</div>
+                  </div>
+                </a>
+                <a href="animasyonlar.html" class="flex items-center p-2 rounded-lg hover:bg-blue-50 transition group/item">
+                  <span class="text-lg mr-2">🎬</span>
+                  <div>
+                    <div class="text-sm font-medium text-gray-900 group-hover/item:text-blue-700">Animasyonlar</div>
+                    <div class="text-xs text-gray-500">Eğitici videolar</div>
+                  </div>
+                </a>
+                <a href="ogrenciler.html" class="flex items-center p-2 rounded-lg hover:bg-purple-50 transition group/item">
+                  <span class="text-lg mr-2">👨‍🎓</span>
+                  <div>
+                    <div class="text-sm font-medium text-gray-900 group-hover/item:text-purple-700">Öğrenciler</div>
+                    <div class="text-xs text-gray-500">Öğrenci sayfası</div>
+                  </div>
+                </a>
+                <a href="ogretmenler.html" class="flex items-center p-2 rounded-lg hover:bg-orange-50 transition group/item">
+                  <span class="text-lg mr-2">👨‍🏫</span>
+                  <div>
+                    <div class="text-sm font-medium text-gray-900 group-hover/item:text-orange-700">Öğretmenler</div>
+                    <div class="text-xs text-gray-500">Öğretmen araçları</div>
+                  </div>
+                </a>
+              </div>
+            </div>
+
+            <!-- Hızlı Erişim -->
+            <div class="p-4 border-b border-gray-100">
+              <h3 class="text-sm font-semibold text-gray-900 mb-3">⚡ Hızlı Erişim</h3>
+              <div class="space-y-2">
+                <a href="ders-planlari.html" class="flex items-center p-2 rounded-lg hover:bg-yellow-50 transition group/item">
+                  <span class="text-lg mr-2">📝</span>
+                  <div>
+                    <div class="text-sm font-medium text-gray-900 group-hover/item:text-yellow-700">Ders Planları</div>
+                    <div class="text-xs text-gray-500">Öğretmenler için</div>
+                  </div>
+                </a>
+                <a href="ogretmen-materyaller.html" class="flex items-center p-2 rounded-lg hover:bg-indigo-50 transition group/item">
+                  <span class="text-lg mr-2">🎮</span>
+                  <div>
+                    <div class="text-sm font-medium text-gray-900 group-hover/item:text-indigo-700">İnteraktif Materyaller</div>
+                    <div class="text-xs text-gray-500">Oyunlar & testler</div>
+                  </div>
+                </a>
+                <a href="degerlendirme-araclari.html" class="flex items-center p-2 rounded-lg hover:bg-red-50 transition group/item">
+                  <span class="text-lg mr-2">📊</span>
+                  <div>
+                    <div class="text-sm font-medium text-gray-900 group-hover/item:text-red-700">Değerlendirme Araçları</div>
+                    <div class="text-xs text-gray-500">Quiz & raporlar</div>
+                  </div>
+                </a>
+              </div>
+            </div>
+
+            <!-- Öne Çıkanlar -->
+            <div class="p-4">
+              <h3 class="text-sm font-semibold text-gray-900 mb-3">⭐ Öne Çıkanlar</h3>
+              <div class="space-y-2">
+                <a href="veliler.html" class="flex items-center p-2 rounded-lg hover:bg-pink-50 transition group/item">
+                  <span class="text-lg mr-2">👨‍👩‍👧‍👦</span>
+                  <div>
+                    <div class="text-sm font-medium text-gray-900 group-hover/item:text-pink-700">Veliler İçin</div>
+                    <div class="text-xs text-gray-500">Paketler & fiyatlar</div>
+                  </div>
+                </a>
+                <div class="flex items-center p-2 rounded-lg bg-gradient-to-r from-green-50 to-blue-50 border border-green-200">
+                  <span class="text-lg mr-2">🎁</span>
+                  <div>
+                    <div class="text-sm font-medium text-green-800">Yeni Üyeler İçin</div>
+                    <div class="text-xs text-green-600">%50 İndirim!</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Arama Çubuğu -->
+            <div class="p-4 bg-gray-50 rounded-b-xl">
+              <div class="relative">
+                <input type="text" placeholder="Ne arıyorsunuz?" class="w-full px-3 py-2 pl-10 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent text-sm">
+                <svg class="absolute left-3 top-2.5 w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="hidden md:block">
+          <input type="text" placeholder="Ara" class="border rounded px-3 py-1 focus:outline-none focus:ring-2 focus:ring-green-200" />
+        </div>
+      </div>
+      <!-- Sağ: Butonlar -->
+      <div class="flex items-center space-x-8" id="authButtons">
+        <a href="ogretmen-giris.html" class="text-green-700 font-medium hover:underline">Giriş yapın</a>
+        <a href="uye-ol.html" class="bg-green-600 text-white font-semibold px-4 py-2 rounded hover:bg-green-700 transition">Üye olun</a>
+      </div>
+      <!-- Giriş yapılmışsa gösterilecek butonlar -->
+      <div class="flex items-center space-x-8 hidden" id="userButtons">
+        <a href="derslerim.html" class="text-green-700 font-medium hover:underline">Derslerim</a>
+        <a href="profil.html" class="text-green-700 font-medium hover:underline">Profilim</a>
+        <button id="logoutBtn" class="bg-red-600 text-white font-semibold px-4 py-2 rounded hover:bg-red-700 transition">Çıkış Yap</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Alanı -->
+  <section class="bg-gradient-to-br from-blue-50 to-indigo-50 py-16">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+      <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6">📋 Ders Planları ve Etkinlikler</h1>
+      <p class="text-gray-700 mb-8 text-lg md:text-xl max-w-3xl mx-auto">Hazırlanmış ders planları, etkinlik önerileri ve değerlendirme araçları ile derslerinizi zenginleştirin!</p>
+      <div class="flex flex-col md:flex-row gap-4 justify-center">
+        <a href="#planlar" class="bg-blue-600 text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-blue-700 transition shadow-lg">Planları İncele</a>
+        <a href="ogretmenler.html" class="border-2 border-blue-600 text-blue-600 px-8 py-4 rounded-lg font-semibold text-lg hover:bg-blue-600 hover:text-white transition">Öğretmenler Sayfası</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filtreler -->
+  <section class="bg-white py-8 border-b">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="flex flex-wrap gap-4 justify-center">
+        <button class="filter-btn active bg-blue-600 text-white px-6 py-2 rounded-lg font-medium hover:bg-blue-700 transition" data-filter="all">Tümü</button>
+        <button class="filter-btn bg-gray-200 text-gray-700 px-6 py-2 rounded-lg font-medium hover:bg-gray-300 transition" data-filter="matematik">Matematik</button>
+        <button class="filter-btn bg-gray-200 text-gray-700 px-6 py-2 rounded-lg font-medium hover:bg-gray-300 transition" data-filter="turkce">Türkçe</button>
+        <button class="filter-btn bg-gray-200 text-gray-700 px-6 py-2 rounded-lg font-medium hover:bg-gray-300 transition" data-filter="fen">Fen Bilimleri</button>
+        <button class="filter-btn bg-gray-200 text-gray-700 px-6 py-2 rounded-lg font-medium hover:bg-gray-300 transition" data-filter="sosyal">Sosyal Bilgiler</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ders Planları -->
+  <section id="planlar" class="max-w-6xl mx-auto px-6 py-16">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      
+      <!-- Matematik Ders Planı 1 -->
+      <div class="plan-card bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition" data-category="matematik">
+        <div class="p-6">
+          <div class="flex items-center mb-4">
+            <img src="https://cdn-icons-png.flaticon.com/512/992/992700.png" alt="Matematik" class="w-8 h-8 mr-3">
+            <span class="text-sm font-medium text-blue-600">Matematik</span>
+          </div>
+          <h3 class="text-xl font-bold text-gray-800 mb-2">Toplama ve Çıkarma İşlemleri</h3>
+          <p class="text-gray-600 text-sm mb-4">1. Sınıf öğrencileri için eğlenceli toplama ve çıkarma etkinlikleri</p>
+          
+          <div class="space-y-2 mb-4">
+            <div class="flex items-center text-sm text-gray-600">
+              <span class="w-2 h-2 bg-blue-500 rounded-full mr-3"></span>
+              Süre: 40 dakika
+            </div>
+            <div class="flex items-center text-sm text-gray-600">
+              <span class="w-2 h-2 bg-blue-500 rounded-full mr-3"></span>
+              Seviye: 1. Sınıf
+            </div>
+            <div class="flex items-center text-sm text-gray-600">
+              <span class="w-2 h-2 bg-blue-500 rounded-full mr-3"></span>
+              Materyal: Sayı kartları, oyunlar
+            </div>
+          </div>
+          
+          <div class="border-t pt-4">
+            <h4 class="font-semibold text-gray-800 mb-2">Etkinlikler:</h4>
+            <ul class="text-sm text-gray-600 space-y-1">
+              <li>• Sayı sayma oyunu (10 dk)</li>
+              <li>• Toplama işlemi alıştırmaları (15 dk)</li>
+              <li>• Çıkarma işlemi oyunu (10 dk)</li>
+              <li>• Değerlendirme quizi (5 dk)</li>
+            </ul>
+          </div>
+          
+          <button class="w-full mt-6 bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition">Planı İndir</button>
+        </div>
+      </div>
+
+      <!-- Matematik Ders Planı 2 -->
+      <div class="plan-card bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition" data-category="matematik">
+        <div class="p-6">
+          <div class="flex items-center mb-4">
+            <img src="https://cdn-icons-png.flaticon.com/512/992/992700.png" alt="Matematik" class="w-8 h-8 mr-3">
+            <span class="text-sm font-medium text-blue-600">Matematik</span>
+          </div>
+          <h3 class="text-xl font-bold text-gray-800 mb-2">Geometrik Şekiller</h3>
+          <p class="text-gray-600 text-sm mb-4">2. Sınıf öğrencileri için geometrik şekilleri tanıma etkinlikleri</p>
+          
+          <div class="space-y-2 mb-4">
+            <div class="flex items-center text-sm text-gray-600">
+              <span class="w-2 h-2 bg-blue-500 rounded-full mr-3"></span>
+              Süre: 45 dakika
+            </div>
+            <div class="flex items-center text-sm text-gray-600">
+              <span class="w-2 h-2 bg-blue-500 rounded-full mr-3"></span>
+              Seviye: 2. Sınıf
+            </div>
+            <div class="flex items-center text-sm text-gray-600">
+              <span class="w-2 h-2 bg-blue-500 rounded-full mr-3"></span>
+              Materyal: Şekil kartları, çizim araçları
+            </div>
+          </div>
+          
+          <div class="border-t pt-4">
+            <h4 class="font-semibold text-gray-800 mb-2">Etkinlikler:</h4>
+            <ul class="text-sm text-gray-600 space-y-1">
+              <li>• Şekil tanıma oyunu (10 dk)</li>
+              <li>• Şekil çizme etkinliği (15 dk)</li>
+              <li>• Şekil eşleştirme (10 dk)</li>
+              <li>• Şekil bulmaca (10 dk)</li>
+            </ul>
+          </div>
+          
+          <button class="w-full mt-6 bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition">Planı İndir</button>
+        </div>
+      </div>
+
+      <!-- Türkçe Ders Planı 1 -->
+      <div class="plan-card bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition" data-category="turkce">
+        <div class="p-6">
+          <div class="flex items-center mb-4">
+            <img src="https://cdn-icons-png.flaticon.com/512/3132/3132693.png" alt="Türkçe" class="w-8 h-8 mr-3">
+            <span class="text-sm font-medium text-green-600">Türkçe</span>
+          </div>
+          <h3 class="text-xl font-bold text-gray-800 mb-2">Okuduğunu Anlama</h3>
+          <p class="text-gray-600 text-sm mb-4">3. Sınıf öğrencileri için okuma ve anlama becerilerini geliştirme</p>
+          
+          <div class="space-y-2 mb-4">
+            <div class="flex items-center text-sm text-gray-600">
+              <span class="w-2 h-2 bg-green-500 rounded-full mr-3"></span>
+              Süre: 50 dakika
+            </div>
+            <div class="flex items-center text-sm text-gray-600">
+              <span class="w-2 h-2 bg-green-500 rounded-full mr-3"></span>
+              Seviye: 3. Sınıf
+            </div>
+            <div class="flex items-center text-sm text-gray-600">
+              <span class="w-2 h-2 bg-green-500 rounded-full mr-3"></span>
+              Materyal: Hikaye kitapları, soru kartları
+            </div>
+          </div>
+          
+          <div class="border-t pt-4">
+            <h4 class="font-semibold text-gray-800 mb-2">Etkinlikler:</h4>
+            <ul class="text-sm text-gray-600 space-y-1">
+              <li>• Hikaye okuma (15 dk)</li>
+              <li>• Soru-cevap etkinliği (15 dk)</li>
+              <li>• Karakter analizi (10 dk)</li>
+              <li>• Özet yazma (10 dk)</li>
+            </ul>
+          </div>
+          
+          <button class="w-full mt-6 bg-green-600 text-white py-2 rounded-lg hover:bg-green-700 transition">Planı İndir</button>
+        </div>
+      </div>
+
+      <!-- Fen Bilimleri Ders Planı 1 -->
+      <div class="plan-card bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition" data-category="fen">
+        <div class="p-6">
+          <div class="flex items-center mb-4">
+            <img src="https://cdn-icons-png.flaticon.com/512/287/287221.png" alt="Fen Bilimleri" class="w-8 h-8 mr-3">
+            <span class="text-sm font-medium text-purple-600">Fen Bilimleri</span>
+          </div>
+          <h3 class="text-xl font-bold text-gray-800 mb-2">Hayvanlar Dünyası</h3>
+          <p class="text-gray-600 text-sm mb-4">2. Sınıf öğrencileri için hayvanları tanıma ve sınıflandırma</p>
+          
+          <div class="space-y-2 mb-4">
+            <div class="flex items-center text-sm text-gray-600">
+              <span class="w-2 h-2 bg-purple-500 rounded-full mr-3"></span>
+              Süre: 40 dakika
+            </div>
+            <div class="flex items-center text-sm text-gray-600">
+              <span class="w-2 h-2 bg-purple-500 rounded-full mr-3"></span>
+              Seviye: 2. Sınıf
+            </div>
+            <div class="flex items-center text-sm text-gray-600">
+              <span class="w-2 h-2 bg-purple-500 rounded-full mr-3"></span>
+              Materyal: Hayvan resimleri, habitat kartları
+            </div>
+          </div>
+          
+          <div class="border-t pt-4">
+            <h4 class="font-semibold text-gray-800 mb-2">Etkinlikler:</h4>
+            <ul class="text-sm text-gray-600 space-y-1">
+              <li>• Hayvan tanıma oyunu (10 dk)</li>
+              <li>• Habitat eşleştirme (15 dk)</li>
+              <li>• Hayvan sesleri (10 dk)</li>
+              <li>• Hayvan çizimi (5 dk)</li>
+            </ul>
+          </div>
+          
+          <button class="w-full mt-6 bg-purple-600 text-white py-2 rounded-lg hover:bg-purple-700 transition">Planı İndir</button>
+        </div>
+      </div>
+
+      <!-- Sosyal Bilgiler Ders Planı 1 -->
+      <div class="plan-card bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition" data-category="sosyal">
+        <div class="p-6">
+          <div class="flex items-center mb-4">
+            <img src="https://cdn-icons-png.flaticon.com/512/3132/3132693.png" alt="Sosyal Bilgiler" class="w-8 h-8 mr-3">
+            <span class="text-sm font-medium text-orange-600">Sosyal Bilgiler</span>
+          </div>
+          <h3 class="text-xl font-bold text-gray-800 mb-2">Aile ve Toplum</h3>
+          <p class="text-gray-600 text-sm mb-4">1. Sınıf öğrencileri için aile kavramı ve toplum kuralları</p>
+          
+          <div class="space-y-2 mb-4">
+            <div class="flex items-center text-sm text-gray-600">
+              <span class="w-2 h-2 bg-orange-500 rounded-full mr-3"></span>
+              Süre: 35 dakika
+            </div>
+            <div class="flex items-center text-sm text-gray-600">
+              <span class="w-2 h-2 bg-orange-500 rounded-full mr-3"></span>
+              Seviye: 1. Sınıf
+            </div>
+            <div class="flex items-center text-sm text-gray-600">
+              <span class="w-2 h-2 bg-orange-500 rounded-full mr-3"></span>
+              Materyal: Aile fotoğrafları, kural kartları
+            </div>
+          </div>
+          
+          <div class="border-t pt-4">
+            <h4 class="font-semibold text-gray-800 mb-2">Etkinlikler:</h4>
+            <ul class="text-sm text-gray-600 space-y-1">
+              <li>• Aile tanıtımı (10 dk)</li>
+              <li>• Toplum kuralları (15 dk)</li>
+              <li>• Kural oyunu (10 dk)</li>
+            </ul>
+          </div>
+          
+          <button class="w-full mt-6 bg-orange-600 text-white py-2 rounded-lg hover:bg-orange-700 transition">Planı İndir</button>
+        </div>
+      </div>
+
+      <!-- Türkçe Ders Planı 2 -->
+      <div class="plan-card bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition" data-category="turkce">
+        <div class="p-6">
+          <div class="flex items-center mb-4">
+            <img src="https://cdn-icons-png.flaticon.com/512/3132/3132693.png" alt="Türkçe" class="w-8 h-8 mr-3">
+            <span class="text-sm font-medium text-green-600">Türkçe</span>
+          </div>
+          <h3 class="text-xl font-bold text-gray-800 mb-2">Yazım Kuralları</h3>
+          <p class="text-gray-600 text-sm mb-4">4. Sınıf öğrencileri için temel yazım kuralları ve noktalama</p>
+          
+          <div class="space-y-2 mb-4">
+            <div class="flex items-center text-sm text-gray-600">
+              <span class="w-2 h-2 bg-green-500 rounded-full mr-3"></span>
+              Süre: 45 dakika
+            </div>
+            <div class="flex items-center text-sm text-gray-600">
+              <span class="w-2 h-2 bg-green-500 rounded-full mr-3"></span>
+              Seviye: 4. Sınıf
+            </div>
+            <div class="flex items-center text-sm text-gray-600">
+              <span class="w-2 h-2 bg-green-500 rounded-full mr-3"></span>
+              Materyal: Yazım kartları, cümle örnekleri
+            </div>
+          </div>
+          
+          <div class="border-t pt-4">
+            <h4 class="font-semibold text-gray-800 mb-2">Etkinlikler:</h4>
+            <ul class="text-sm text-gray-600 space-y-1">
+              <li>• Yazım kuralları sunumu (15 dk)</li>
+              <li>• Cümle düzeltme (15 dk)</li>
+              <li>• Yazım oyunu (10 dk)</li>
+              <li>• Yazım testi (5 dk)</li>
+            </ul>
+          </div>
+          
+          <button class="w-full mt-6 bg-green-600 text-white py-2 rounded-lg hover:bg-green-700 transition">Planı İndir</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Değerlendirme Araçları -->
+  <section class="bg-gray-50 py-16">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-3xl font-bold text-gray-900 mb-12 text-center">📊 Değerlendirme Araçları</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- Quiz Oluşturucu -->
+        <div class="bg-white rounded-xl shadow-lg p-6">
+          <div class="text-center mb-6">
+            <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-gray-800 mb-2">Quiz Oluşturucu</h3>
+            <p class="text-gray-600 text-sm">Kendi quizlerinizi oluşturun</p>
+          </div>
+          <button class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition">Quiz Oluştur</button>
+        </div>
+
+        <!-- İlerleme Takibi -->
+        <div class="bg-white rounded-xl shadow-lg p-6">
+          <div class="text-center mb-6">
+            <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-gray-800 mb-2">İlerleme Takibi</h3>
+            <p class="text-gray-600 text-sm">Öğrenci gelişimini izleyin</p>
+          </div>
+          <button class="w-full bg-green-600 text-white py-2 rounded-lg hover:bg-green-700 transition">Takip Et</button>
+        </div>
+
+        <!-- Performans Analizi -->
+        <div class="bg-white rounded-xl shadow-lg p-6">
+          <div class="text-center mb-6">
+            <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-gray-800 mb-2">Performans Analizi</h3>
+            <p class="text-gray-600 text-sm">Detaylı raporlar alın</p>
+          </div>
+          <button class="w-full bg-purple-600 text-white py-2 rounded-lg hover:bg-purple-700 transition">Analiz Et</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+
+  <script>
+    // Giriş durumu kontrolü
+    document.addEventListener('DOMContentLoaded', function() {
+      const currentUser = localStorage.getItem('currentUser');
+      const authButtons = document.getElementById('authButtons');
+      const userButtons = document.getElementById('userButtons');
+      
+      if (currentUser) {
+        authButtons.classList.add('hidden');
+        userButtons.classList.remove('hidden');
+      } else {
+        authButtons.classList.remove('hidden');
+        userButtons.classList.add('hidden');
+      }
+
+      // Filtreleme işlevi
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const planCards = document.querySelectorAll('.plan-card');
+
+      filterButtons.forEach(button => {
+        button.addEventListener('click', function() {
+          const filter = this.getAttribute('data-filter');
+          
+          // Aktif buton stilini güncelle
+          filterButtons.forEach(btn => {
+            btn.classList.remove('active', 'bg-blue-600', 'text-white');
+            btn.classList.add('bg-gray-200', 'text-gray-700');
+          });
+          this.classList.add('active', 'bg-blue-600', 'text-white');
+          this.classList.remove('bg-gray-200', 'text-gray-700');
+          
+          // Kartları filtrele
+          planCards.forEach(card => {
+            if (filter === 'all' || card.getAttribute('data-category') === filter) {
+              card.style.display = 'block';
+            } else {
+              card.style.display = 'none';
+            }
+          });
+        });
+      });
+
+      // Plan indirme işlevi
+      const downloadButtons = document.querySelectorAll('button');
+      downloadButtons.forEach(button => {
+        if (button.textContent === 'Planı İndir') {
+          button.addEventListener('click', function() {
+            window.notifications.show('📄 Ders planı başarıyla indirildi!\n\nPlan detayları e-posta adresinize gönderilecek.', 'success');
+          });
+        }
+      });
+    });
+
+    // Çıkış yapma
+    document.getElementById('logoutBtn').addEventListener('click', function() {
+      localStorage.removeItem('currentUser');
+      window.location.reload();
+    });
+  </script>
+</body>
+</html> 

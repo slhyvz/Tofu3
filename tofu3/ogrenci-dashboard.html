@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Öğrenci Dashboard - Tofu</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Notification System -->
+  <link rel="stylesheet" href="static/css/notifications.css">
+  <script src="static/js/notifications.js"></script>
+  <!-- Panda Logo System -->
+  <script src="static/js/panda-logo.js"></script>
+  <!-- Lottie CDN -->
+  <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Supabase CDN -->
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  <!-- Supabase Config -->
+  <script src="supabase-config.js"></script>
+  <!-- API Service -->
+  <script src="static/js/api.js"></script>
+</head>
+<body class="bg-gradient-to-br from-green-50 via-blue-50 to-purple-50 min-h-screen">
+  
+  <!-- Navbar -->
+  <nav class="w-full bg-white sticky top-0 z-50 shadow-sm">
+    <div class="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
+      <a href="index.html" class="flex items-center space-x-3 hover:opacity-80 transition">
+        <div class="relative">
+          <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center">
+            <span class="text-2xl">🦉</span>
+          </div>
+          <div class="absolute -top-1 -right-1 w-6 h-6 bg-yellow-400 rounded-full flex items-center justify-center text-xs font-bold">
+            4
+          </div>
+        </div>
+        <span class="text-2xl font-bold text-green-600">Tofu</span>
+      </a>
+      
+      <!-- Navigasyon Menüsü -->
+      <div class="hidden md:flex items-center space-x-8">
+        <a href="index.html" class="text-gray-700 hover:text-green-600 font-medium transition flex items-center space-x-2">
+          <span>🏠</span>
+          <span>Anasayfa</span>
+        </a>
+        <a href="animasyonlar.html" class="text-gray-700 hover:text-green-600 font-medium transition flex items-center space-x-2">
+          <span>🎬</span>
+          <span>Animasyonlar</span>
+        </a>
+        <a href="derslerim.html" class="text-gray-700 hover:text-green-600 font-medium transition flex items-center space-x-2">
+          <span>📚</span>
+          <span>Dersler</span>
+        </a>
+      </div>
+      
+      <!-- Mobil Menü Butonu -->
+      <button id="mobileMenuBtn" class="md:hidden text-gray-600 hover:text-green-600 transition">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+      
+      <div class="flex items-center space-x-6">
+        <div class="flex items-center space-x-2">
+          <span id="userPoints" class="bg-yellow-400 text-yellow-900 px-3 py-1 rounded-full text-sm font-bold">1250 Puan</span>
+          <span id="userLevel" class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-bold">Seviye 5</span>
+          <span id="userGrade" class="bg-blue-500 text-white px-3 py-1 rounded-full text-sm font-bold">1. Sınıf</span>
+        </div>
+        <div class="flex items-center space-x-4">
+          <button id="notificationsBtn" class="text-gray-600 hover:text-green-600 transition">
+            🔔
+          </button>
+          <div class="flex items-center space-x-2">
+            <div id="userAvatar" class="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center text-white font-bold cursor-pointer hover:opacity-80 transition" onclick="window.location.href='ogrenci-profil.html'">
+              👨‍🎓
+            </div>
+            <span id="userName" class="text-gray-700 font-medium cursor-pointer hover:text-green-600 transition" onclick="window.location.href='ogrenci-profil.html'">Öğrenci</span>
+            <button id="logoutBtn" class="text-red-500 hover:text-red-700 transition">Çıkış</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobil Menü -->
+  <div id="mobileMenu" class="md:hidden bg-white border-t border-gray-200 hidden">
+    <div class="px-6 py-4 space-y-4">
+      <a href="index.html" class="block text-gray-700 hover:text-green-600 font-medium transition flex items-center space-x-2">
+        <span>🏠</span>
+        <span>Anasayfa</span>
+      </a>
+      <a href="animasyonlar.html" class="block text-gray-700 hover:text-green-600 font-medium transition flex items-center space-x-2">
+        <span>🎬</span>
+        <span>Animasyonlar</span>
+      </a>
+      <a href="derslerim.html" class="block text-gray-700 hover:text-green-600 font-medium transition flex items-center space-x-2">
+        <span>📚</span>
+        <span>Dersler</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Ana İçerik -->
+  <div class="max-w-7xl mx-auto px-6 py-8">
+    
+    <!-- Hoş Geldin Mesajı -->
+    <div class="bg-gradient-to-r from-green-500 to-blue-500 text-white rounded-3xl p-8 mb-8">
+      <div class="flex items-center justify-between">
+        <div>
+          <h1 class="text-3xl font-bold mb-2">Hoş geldin, <span id="welcomeName">Öğrenci</span>! 👋</h1>
+          <p class="text-green-100 text-lg">Bugün öğrenmeye devam edelim!</p>
+        </div>
+        <div class="text-right">
+          <div class="text-2xl font-bold mb-1">Günlük Hedef</div>
+          <div class="text-4xl font-bold">0/5</div>
+          <div class="text-green-100">Görev Tamamlandı</div>
+          <button onclick="resetStats()" class="mt-2 bg-white bg-opacity-20 hover:bg-opacity-30 text-white px-4 py-2 rounded-lg text-sm transition">
+            İstatistikleri Sıfırla
+          </button>
+          <button onclick="testCourseProgress()" class="mt-2 bg-white bg-opacity-20 hover:bg-opacity-30 text-white px-4 py-2 rounded-lg text-sm transition">
+            Test Ders İlerlemesi
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- İstatistikler -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+      <div class="bg-white rounded-2xl p-6 shadow-lg">
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="text-2xl font-bold text-gray-900" id="totalPoints">1,250</div>
+            <div class="text-gray-600">Toplam Puan</div>
+          </div>
+          <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center text-2xl">
+            ⭐
+          </div>
+        </div>
+      </div>
+      
+      <div class="bg-white rounded-2xl p-6 shadow-lg">
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="text-2xl font-bold text-gray-900" id="currentLevel">5</div>
+            <div class="text-gray-600">Mevcut Seviye</div>
+          </div>
+          <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center text-2xl">
+            🏆
+          </div>
+        </div>
+      </div>
+      
+      <div class="bg-white rounded-2xl p-6 shadow-lg">
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="text-2xl font-bold text-gray-900" id="streakDays">7</div>
+            <div class="text-gray-600">Günlük Seri</div>
+          </div>
+          <div class="w-12 h-12 bg-yellow-500 rounded-full flex items-center justify-center text-2xl">
+            🔥
+          </div>
+        </div>
+      </div>
+      
+      <div class="bg-white rounded-2xl p-6 shadow-lg">
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="text-2xl font-bold text-gray-900" id="totalBadges">12</div>
+            <div class="text-gray-600">Toplam Rozet</div>
+          </div>
+          <div class="w-12 h-12 bg-purple-500 rounded-full flex items-center justify-center text-2xl">
+            🎖️
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ana Bölümler -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      
+      <!-- Sol: Günlük Görevler ve Dersler -->
+      <div class="lg:col-span-2 space-y-8">
+        
+        <!-- Günlük Görevler -->
+        <div class="bg-white rounded-3xl p-8 shadow-lg">
+          <h2 class="text-2xl font-bold text-gray-900 mb-6">📋 Günlük Görevler</h2>
+          <div class="space-y-4">
+            <div class="flex items-center justify-between p-4 bg-green-50 rounded-xl">
+              <div class="flex items-center space-x-4">
+                <div class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center text-white">
+                  ✅
+                </div>
+                <div>
+                  <div class="font-semibold text-gray-900">Matematik Dersi</div>
+                  <div class="text-sm text-gray-600">Toplama işlemleri</div>
+                </div>
+              </div>
+              <div class="text-green-600 font-bold">+50 Puan</div>
+            </div>
+            
+            <div class="flex items-center justify-between p-4 bg-green-50 rounded-xl">
+              <div class="flex items-center space-x-4">
+                <div class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center text-white">
+                  ✅
+                </div>
+                <div>
+                  <div class="font-semibold text-gray-900">Türkçe Dersi</div>
+                  <div class="text-sm text-gray-600">Okuma anlama</div>
+                </div>
+              </div>
+              <div class="text-green-600 font-bold">+40 Puan</div>
+            </div>
+            
+            <div class="flex items-center justify-between p-4 bg-blue-50 rounded-xl">
+              <div class="flex items-center space-x-4">
+                <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center text-white">
+                  🔄
+                </div>
+                <div>
+                  <div class="font-semibold text-gray-900">Fen Bilgisi</div>
+                  <div class="text-sm text-gray-600">Deney yapma</div>
+                </div>
+              </div>
+              <button class="bg-blue-500 text-white px-4 py-2 rounded-full text-sm font-bold hover:bg-blue-600 transition">
+                Başla
+              </button>
+            </div>
+            
+            <div class="flex items-center justify-between p-4 bg-gray-50 rounded-xl opacity-60">
+              <div class="flex items-center space-x-4">
+                <div class="w-10 h-10 bg-gray-400 rounded-full flex items-center justify-center text-white">
+                  🔒
+                </div>
+                <div>
+                  <div class="font-semibold text-gray-900">Sosyal Bilgiler</div>
+                  <div class="text-sm text-gray-600">Yarın açılacak</div>
+                </div>
+              </div>
+              <div class="text-gray-500 text-sm">Yarın</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ders Kategorileri -->
+        <div class="bg-white rounded-3xl p-8 shadow-lg">
+          <h2 class="text-2xl font-bold text-gray-900 mb-6">📚 Ders Kategorileri</h2>
+          <div id="courseCategoriesContainer" class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <!-- Ders kategorileri dinamik olarak yüklenecek -->
+          </div>
+        </div>
+
+        <!-- İlerleme Grafiği -->
+        <div class="bg-white rounded-3xl p-8 shadow-lg">
+          <h2 class="text-2xl font-bold text-gray-900 mb-6">📈 Haftalık İlerleme</h2>
+          <canvas id="progressChart" width="400" height="200"></canvas>
+        </div>
+      </div>
+
+      <!-- Sağ: Rozetler ve Arkadaşlar -->
+      <div class="space-y-8">
+        
+        <!-- Rozetler -->
+        <div class="bg-white rounded-3xl p-6 shadow-lg">
+          <h2 class="text-xl font-bold text-gray-900 mb-4">🎖️ Son Kazanılan Rozetler</h2>
+          <div id="badgesContainer" class="space-y-3">
+            <!-- Rozetler dinamik olarak yüklenecek -->
+          </div>
+        </div>
+
+        <!-- Arkadaş Listesi -->
+        <div class="bg-white rounded-3xl p-6 shadow-lg">
+          <h2 class="text-xl font-bold text-gray-900 mb-4">👥 Arkadaşlar</h2>
+          <div id="friendsContainer" class="space-y-3">
+            <!-- Arkadaşlar dinamik olarak yüklenecek -->
+          </div>
+        </div>
+
+        <!-- Veli Bağlantısı -->
+        <div class="bg-gradient-to-br from-purple-500 to-pink-500 text-white rounded-3xl p-6">
+          <h2 class="text-xl font-bold mb-4">👨‍👩‍👧‍👦 Veli Bağlantısı</h2>
+          <div class="space-y-3">
+            <div class="bg-white bg-opacity-20 rounded-xl p-3">
+              <div class="font-semibold">Bağlantı Durumu</div>
+              <div class="text-green-200">✓ Bağlı</div>
+            </div>
+            <div class="bg-white bg-opacity-20 rounded-xl p-3">
+              <div class="font-semibold">Son Güncelleme</div>
+              <div class="text-green-200">2 saat önce</div>
+            </div>
+            <button class="w-full bg-white text-purple-600 font-bold py-2 rounded-xl hover:bg-gray-100 transition">
+              Veli Paneli
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- API Service -->
+  <script src="static/js/api.js"></script>
+
+  <script>
+    // Kullanıcı bilgilerini yükle
+    document.addEventListener('DOMContentLoaded', async function() {
+      const currentUser = api.getCurrentUser();
+      
+      if (!currentUser || currentUser.user_type !== 'student' || !api.isAuthenticated()) {
+        window.location.href = 'ogrenci-giris.html';
+        return;
+      }
+      
+      // Kullanıcı bilgilerini güncelle
+      const fullName = `${currentUser.first_name || 'Öğrenci'} ${currentUser.last_name || ''}`;
+      document.getElementById('userName').textContent = fullName;
+      document.getElementById('welcomeName').textContent = fullName;
+      document.getElementById('userAvatar').textContent = currentUser.avatar || '👨‍🎓';
+      
+      // Öğrenci istatistiklerini güncelle
+      updateStudentStats(currentUser);
+      
+      // Rozetleri, arkadaşları ve ders kategorilerini yükle
+      loadBadges();
+      loadFriends();
+      loadCourseCategories();
+      
+      // Avatar güncelleme
+      updateAvatar();
+    });
+
+    // Öğrenci istatistiklerini güncelle
+    function updateStudentStats(user) {
+      const points = user.points || 0;
+      const level = user.level || 1;
+      const grade = user.grade || 1;
+      
+      document.getElementById('userPoints').textContent = `${points} Puan`;
+      document.getElementById('userLevel').textContent = `Seviye ${level}`;
+      document.getElementById('userGrade').textContent = `${grade}. Sınıf`;
+      document.getElementById('totalPoints').textContent = points.toLocaleString();
+      document.getElementById('currentLevel').textContent = level;
+      document.getElementById('streakDays').textContent = '0';
+      document.getElementById('totalBadges').textContent = '0';
+    }
+
+    // Rozetleri yükle
+    function loadBadges() {
+      const badgesContainer = document.getElementById('badgesContainer');
+      
+      // Şu anda rozet yok, boş durum göster
+      badgesContainer.innerHTML = `
+        <div class="text-center py-8">
+          <div class="text-6xl mb-4">🏆</div>
+          <div class="text-gray-600 font-medium">Henüz rozet kazanmadınız</div>
+          <div class="text-sm text-gray-500 mt-2">Dersleri tamamlayarak rozetler kazanın!</div>
+        </div>
+      `;
+    }
+
+    // Arkadaşları yükle
+    function loadFriends() {
+      const friendsContainer = document.getElementById('friendsContainer');
+      
+      // Şu anda arkadaş yok, boş durum göster
+      friendsContainer.innerHTML = `
+        <div class="text-center py-8">
+          <div class="text-6xl mb-4">👥</div>
+          <div class="text-gray-600 font-medium">Şu anda arkadaşınız yok</div>
+          <div class="text-sm text-gray-500 mt-2">Arkadaşlarınızı ekleyerek birlikte öğrenin!</div>
+        </div>
+      `;
+    }
+
+    // Avatar güncelleme
+    function updateAvatar() {
+      const avatarElement = document.getElementById('userAvatar');
+      if (avatarElement && currentUser && currentUser.avatar) {
+        avatarElement.textContent = currentUser.avatar;
+      }
+    }
+
+    // Ders kategorilerini yükle
+    function loadCourseCategories() {
+      const categoriesContainer = document.getElementById('courseCategoriesContainer');
+      
+      // Ders kategorileri (şu anda hepsi %0)
+      const categories = [
+        { name: 'Matematik', icon: '🔢', color: 'red', progress: 0, url: 'dersler/matematik/matematik-1-sinif.html' },
+        { name: 'Türkçe', icon: '📖', color: 'blue', progress: 0, url: 'dersler/turkce/turkce-1-sinif.html' },
+        { name: 'Fen Bilgisi', icon: '🔬', color: 'green', progress: 0, url: 'dersler/fen-bilgisi/fen-bilgisi-1-sinif.html' },
+        { name: 'Sosyal Bilgiler', icon: '🌍', color: 'purple', progress: 0, url: 'dersler/sosyal-bilgiler/sosyal-bilgiler-1-sinif.html' }
+      ];
+      
+      categoriesContainer.innerHTML = categories.map(category => `
+        <div class="bg-${category.color}-50 rounded-2xl p-6 text-center hover:bg-${category.color}-100 transition cursor-pointer" onclick="window.location.href='${category.url}'">
+          <div class="text-3xl mb-2">${category.icon}</div>
+          <div class="font-bold text-gray-900">${category.name}</div>
+          <div class="text-sm text-gray-600">%${category.progress} Tamamlandı</div>
+          <div class="w-full bg-gray-200 rounded-full h-2 mt-2">
+            <div class="bg-${category.color}-500 h-2 rounded-full" style="width: ${category.progress}%"></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Test ders ilerlemesi
+    async function testCourseProgress() {
+      try {
+        // Matematik dersini %25 ilerlet
+        await api.updateCourseProgress('Matematik', 25);
+        alert('Matematik dersi %25 ilerletildi!');
+        
+        // Ders kategorilerini yeniden yükle
+        loadCourseCategories();
+      } catch (error) {
+        console.error('Test hatası:', error);
+        alert('Test sırasında hata oluştu: ' + error.message);
+      }
+    }
+
+    // İstatistikleri sıfırla
+    async function resetStats() {
+      if (confirm('İstatistikleriniz sıfırlanacak:\n\n• Puanlar ve seviyeler\n\nBu işlem geri alınamaz. Devam etmek istiyor musunuz?')) {
+        try {
+          const updatedUser = await api.resetStudentStats();
+          updateStudentStats(updatedUser);
+          alert('✅ İstatistikler başarıyla sıfırlandı!\n\n• Puanlar: 0\n• Seviye: 1');
+        } catch (error) {
+          console.error('İstatistik sıfırlama hatası:', error);
+          alert('❌ İstatistikler sıfırlanırken hata oluştu: ' + error.message);
+        }
+      }
+    }
+
+    // İlerleme grafiği
+    const ctx = document.getElementById('progressChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'],
+        datasets: [{
+          label: 'Günlük Puan',
+          data: [120, 150, 180, 200, 160, 140, 180],
+          borderColor: 'rgb(34, 197, 94)',
+          backgroundColor: 'rgba(34, 197, 94, 0.1)',
+          tension: 0.4,
+          fill: true
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: {
+            display: false
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            max: 250
+          }
+        }
+      }
+    });
+
+    // Çıkış işlevi
+    document.getElementById('logoutBtn').addEventListener('click', async function() {
+      try {
+        await api.logout();
+        window.location.href = 'index.html';
+      } catch (error) {
+        console.error('Çıkış hatası:', error);
+        // Hata olsa bile local storage'ı temizle
+        api.clearTokens();
+        window.location.href = 'index.html';
+      }
+    });
+
+    // Mobil menü toggle
+    document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+      const mobileMenu = document.getElementById('mobileMenu');
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Bildirimler
+    document.getElementById('notificationsBtn').addEventListener('click', function() {
+      window.notifications.show('Yeni bildirimleriniz yok!', 'info');
+    });
+  </script>
+</body>
+</html> 

@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>İnteraktif Materyaller - Tofu Eğitim Materyalleri</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lottie CDN -->
+  <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+  <!-- Notification System -->
+  <link rel="stylesheet" href="static/css/notifications.css">
+  <script src="static/js/notifications.js"></script>
+</head>
+<body class="bg-gray-50">
+  <!-- Navbar -->
+  <nav class="w-full border-b bg-white sticky top-0 z-10">
+    <div class="max-w-7xl mx-auto flex items-center justify-between px-6 py-3">
+      <!-- Sol: Logo + Baykuş Maskot -->
+      <a href="index.html" class="flex items-center space-x-2 hover:opacity-80 transition">
+        <span class="inline-block w-10 h-10 align-middle">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="32" cy="40" rx="20" ry="18" fill="#F9D29D"/>
+            <ellipse cx="22" cy="28" rx="8" ry="10" fill="#8D5524"/>
+            <ellipse cx="42" cy="28" rx="8" ry="10" fill="#8D5524"/>
+            <ellipse cx="22" cy="30" rx="4" ry="5" fill="#fff"/>
+            <ellipse cx="42" cy="30" rx="4" ry="5" fill="#fff"/>
+            <circle cx="22" cy="31" r="2" fill="#222"/>
+            <circle cx="42" cy="31" r="2" fill="#222"/>
+            <ellipse cx="32" cy="44" rx="4" ry="2" fill="#E17B2C"/>
+            <polygon points="32,36 36,40 28,40" fill="#E17B2C"/>
+            <ellipse cx="16" cy="18" rx="6" ry="3" fill="#F9D29D"/>
+            <ellipse cx="48" cy="18" rx="6" ry="3" fill="#F9D29D"/>
+          </svg>
+        </span>
+        <span class="text-xl font-bold text-green-800">Tofu</span>
+      </a>
+      <!-- Orta: Menü ve Arama -->
+      <div class="flex items-center space-x-4">
+        <div class="relative group">
+          <button class="text-green-700 font-medium px-3 py-2 rounded hover:bg-green-50 transition flex items-center">Keşfet <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></button>
+          
+          <!-- Dropdown Menu -->
+          <div class="absolute top-full left-0 mt-2 w-80 bg-white rounded-xl shadow-2xl border border-gray-200 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform origin-top scale-95 group-hover:scale-100 z-50">
+            
+            <!-- Popüler Kategoriler -->
+            <div class="p-4 border-b border-gray-100">
+              <h3 class="text-sm font-semibold text-gray-900 mb-3">🔥 Popüler Kategoriler</h3>
+              <div class="grid grid-cols-2 gap-2">
+                <a href="derslerim.html" class="flex items-center p-2 rounded-lg hover:bg-green-50 transition group/item">
+                  <span class="text-lg mr-2">📚</span>
+                  <div>
+                    <div class="text-sm font-medium text-gray-900 group-hover/item:text-green-700">Derslerim</div>
+                    <div class="text-xs text-gray-500">Tüm dersler</div>
+                  </div>
+                </a>
+                <a href="animasyonlar.html" class="flex items-center p-2 rounded-lg hover:bg-blue-50 transition group/item">
+                  <span class="text-lg mr-2">🎬</span>
+                  <div>
+                    <div class="text-sm font-medium text-gray-900 group-hover/item:text-blue-700">Animasyonlar</div>
+                    <div class="text-xs text-gray-500">Eğitici videolar</div>
+                  </div>
+                </a>
+                <a href="ogrenciler.html" class="flex items-center p-2 rounded-lg hover:bg-purple-50 transition group/item">
+                  <span class="text-lg mr-2">👨‍🎓</span>
+                  <div>
+                    <div class="text-sm font-medium text-gray-900 group-hover/item:text-purple-700">Öğrenciler</div>
+                    <div class="text-xs text-gray-500">Öğrenci sayfası</div>
+                  </div>
+                </a>
+                <a href="ogretmenler.html" class="flex items-center p-2 rounded-lg hover:bg-orange-50 transition group/item">
+                  <span class="text-lg mr-2">👨‍🏫</span>
+                  <div>
+                    <div class="text-sm font-medium text-gray-900 group-hover/item:text-orange-700">Öğretmenler</div>
+                    <div class="text-xs text-gray-500">Öğretmen araçları</div>
+                  </div>
+                </a>
+              </div>
+            </div>
+
+            <!-- Hızlı Erişim -->
+            <div class="p-4 border-b border-gray-100">
+              <h3 class="text-sm font-semibold text-gray-900 mb-3">⚡ Hızlı Erişim</h3>
+              <div class="space-y-2">
+                <a href="ders-planlari.html" class="flex items-center p-2 rounded-lg hover:bg-yellow-50 transition group/item">
+                  <span class="text-lg mr-2">📝</span>
+                  <div>
+                    <div class="text-sm font-medium text-gray-900 group-hover/item:text-yellow-700">Ders Planları</div>
+                    <div class="text-xs text-gray-500">Öğretmenler için</div>
+                  </div>
+                </a>
+                <a href="ogretmen-materyaller.html" class="flex items-center p-2 rounded-lg hover:bg-indigo-50 transition group/item">
+                  <span class="text-lg mr-2">🎮</span>
+                  <div>
+                    <div class="text-sm font-medium text-gray-900 group-hover/item:text-indigo-700">İnteraktif Materyaller</div>
+                    <div class="text-xs text-gray-500">Oyunlar & testler</div>
+                  </div>
+                </a>
+                <a href="degerlendirme-araclari.html" class="flex items-center p-2 rounded-lg hover:bg-red-50 transition group/item">
+                  <span class="text-lg mr-2">📊</span>
+                  <div>
+                    <div class="text-sm font-medium text-gray-900 group-hover/item:text-red-700">Değerlendirme Araçları</div>
+                    <div class="text-xs text-gray-500">Quiz & raporlar</div>
+                  </div>
+                </a>
+              </div>
+            </div>
+
+            <!-- Öne Çıkanlar -->
+            <div class="p-4">
+              <h3 class="text-sm font-semibold text-gray-900 mb-3">⭐ Öne Çıkanlar</h3>
+              <div class="space-y-2">
+                <a href="veliler.html" class="flex items-center p-2 rounded-lg hover:bg-pink-50 transition group/item">
+                  <span class="text-lg mr-2">👨‍👩‍👧‍👦</span>
+                  <div>
+                    <div class="text-sm font-medium text-gray-900 group-hover/item:text-pink-700">Veliler İçin</div>
+                    <div class="text-xs text-gray-500">Paketler & fiyatlar</div>
+                  </div>
+                </a>
+                <div class="flex items-center p-2 rounded-lg bg-gradient-to-r from-green-50 to-blue-50 border border-green-200">
+                  <span class="text-lg mr-2">🎁</span>
+                  <div>
+                    <div class="text-sm font-medium text-green-800">Yeni Üyeler İçin</div>
+                    <div class="text-xs text-green-600">%50 İndirim!</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Arama Çubuğu -->
+            <div class="p-4 bg-gray-50 rounded-b-xl">
+              <div class="relative">
+                <input type="text" placeholder="Ne arıyorsunuz?" class="w-full px-3 py-2 pl-10 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent text-sm">
+                <svg class="absolute left-3 top-2.5 w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="hidden md:block">
+          <input type="text" placeholder="Ara" class="border rounded px-3 py-1 focus:outline-none focus:ring-2 focus:ring-green-200" />
+        </div>
+      </div>
+      <!-- Sağ: Butonlar -->
+      <div class="flex items-center space-x-8" id="authButtons">
+        <a href="ogretmen-giris.html" class="text-green-700 font-medium hover:underline">Giriş yapın</a>
+        <a href="uye-ol.html" class="bg-green-600 text-white font-semibold px-4 py-2 rounded hover:bg-green-700 transition">Üye olun</a>
+      </div>
+      <!-- Giriş yapılmışsa gösterilecek butonlar -->
+      <div class="flex items-center space-x-8 hidden" id="userButtons">
+        <a href="derslerim.html" class="text-green-700 font-medium hover:underline">Derslerim</a>
+        <a href="profil.html" class="text-green-700 font-medium hover:underline">Profilim</a>
+        <button id="logoutBtn" class="bg-red-600 text-white font-semibold px-4 py-2 rounded hover:bg-red-700 transition">Çıkış Yap</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Alanı -->
+  <section class="bg-gradient-to-br from-green-50 to-blue-50 py-16">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+      <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6">🎮 İnteraktif Eğitim Materyalleri</h1>
+      <p class="text-gray-700 mb-8 text-lg md:text-xl max-w-3xl mx-auto">Derslerinizi zenginleştirmek için hazırlanmış dijital oyunlar, animasyonlar ve interaktif içerikler!</p>
+      <div class="flex flex-col md:flex-row gap-4 justify-center">
+        <a href="#materyaller" class="bg-green-600 text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-green-700 transition shadow-lg">Materyalleri Keşfet</a>
+        <a href="ogretmenler.html" class="border-2 border-green-600 text-green-600 px-8 py-4 rounded-lg font-semibold text-lg hover:bg-green-600 hover:text-white transition">Öğretmenler Sayfası</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filtreler -->
+  <section class="bg-white py-8 border-b">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="flex flex-wrap gap-4 justify-center">
+        <button class="filter-btn active bg-green-600 text-white px-6 py-2 rounded-lg font-medium hover:bg-green-700 transition" data-filter="all">Tümü</button>
+        <button class="filter-btn bg-gray-200 text-gray-700 px-6 py-2 rounded-lg font-medium hover:bg-gray-300 transition" data-filter="oyunlar">Oyunlar</button>
+        <button class="filter-btn bg-gray-200 text-gray-700 px-6 py-2 rounded-lg font-medium hover:bg-gray-300 transition" data-filter="animasyonlar">Animasyonlar</button>
+        <button class="filter-btn bg-gray-200 text-gray-700 px-6 py-2 rounded-lg font-medium hover:bg-gray-300 transition" data-filter="quizler">Quiz & Testler</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Materyaller -->
+  <section id="materyaller" class="max-w-6xl mx-auto px-6 py-16">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      
+      <!-- Matematik Oyunu -->
+      <div class="materyal-card bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition" data-category="oyunlar">
+        <div class="p-6">
+          <div class="flex items-center mb-4">
+            <img src="https://cdn-icons-png.flaticon.com/512/992/992700.png" alt="Matematik" class="w-8 h-8 mr-3">
+            <span class="text-sm font-medium text-blue-600">Matematik Oyunu</span>
+          </div>
+          <h3 class="text-xl font-bold text-gray-800 mb-2">Sayı Avcısı</h3>
+          <p class="text-gray-600 text-sm mb-4">Öğrenciler sayıları bulup toplama işlemlerini yapıyor</p>
+          
+          <div class="bg-gray-100 rounded-lg p-4 mb-4">
+            <lottie-player src="https://assets2.lottiefiles.com/packages/lf20_4kx2q32n.json" background="transparent" speed="1" style="width: 100%; height: 120px;" loop autoplay></lottie-player>
+          </div>
+          
+          <div class="space-y-2 mb-4">
+            <div class="flex items-center text-sm text-gray-600">
+              <span class="w-2 h-2 bg-blue-500 rounded-full mr-3"></span>
+              Süre: 15-20 dakika
+            </div>
+            <div class="flex items-center text-sm text-gray-600">
+              <span class="w-2 h-2 bg-blue-500 rounded-full mr-3"></span>
+              Seviye: 1-2. Sınıf
+            </div>
+            <div class="flex items-center text-sm text-gray-600">
+              <span class="w-2 h-2 bg-blue-500 rounded-full mr-3"></span>
+              Konu: Toplama işlemleri
+            </div>
+          </div>
+          
+          <div class="flex gap-2">
+            <button class="flex-1 bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition text-sm">Oyna</button>
+            <button class="flex-1 bg-gray-200 text-gray-700 py-2 rounded-lg hover:bg-gray-300 transition text-sm">Detaylar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Türkçe Animasyonu -->
+      <div class="materyal-card bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition" data-category="animasyonlar">
+        <div class="p-6">
+          <div class="flex items-center mb-4">
+            <img src="https://cdn-icons-png.flaticon.com/512/3132/3132693.png" alt="Türkçe" class="w-8 h-8 mr-3">
+            <span class="text-sm font-medium text-green-600">Türkçe Animasyonu</span>
+          </div>
+          <h3 class="text-xl font-bold text-gray-800 mb-2">Hikaye Zamanı</h3>
+          <p class="text-gray-600 text-sm mb-4">İnteraktif hikaye okuma ve anlama animasyonu</p>
+          
+          <div class="bg-gray-100 rounded-lg p-4 mb-4">
+            <lottie-player src="https://assets5.lottiefiles.com/packages/lf20_4kx2q32n.json" background="transparent" speed="1" style="width: 100%; height: 120px;" loop autoplay></lottie-player>
+          </div>
+          
+          <div class="space-y-2 mb-4">
+            <div class="flex items-center text-sm text-gray-600">
+              <span class="w-2 h-2 bg-green-500 rounded-full mr-3"></span>
+              Süre: 10-15 dakika
+            </div>
+            <div class="flex items-center text-sm text-gray-600">
+              <span class="w-2 h-2 bg-green-500 rounded-full mr-3"></span>
+              Seviye: 2-3. Sınıf
+            </div>
+            <div class="flex items-center text-sm text-gray-600">
+              <span class="w-2 h-2 bg-green-500 rounded-full mr-3"></span>
+              Konu: Okuduğunu anlama
+            </div>
+          </div>
+          
+          <div class="flex gap-2">
+            <button class="flex-1 bg-green-600 text-white py-2 rounded-lg hover:bg-green-700 transition text-sm">İzle</button>
+            <button class="flex-1 bg-gray-200 text-gray-700 py-2 rounded-lg hover:bg-gray-300 transition text-sm">Detaylar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fen Bilimleri Quiz -->
+      <div class="materyal-card bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition" data-category="quizler">
+        <div class="p-6">
+          <div class="flex items-center mb-4">
+            <img src="https://cdn-icons-png.flaticon.com/512/287/287221.png" alt="Fen Bilimleri" class="w-8 h-8 mr-3">
+            <span class="text-sm font-medium text-purple-600">Fen Bilimleri Quiz</span>
+          </div>
+          <h3 class="text-xl font-bold text-gray-800 mb-2">Hayvanlar Quiz</h3>
+          <p class="text-gray-600 text-sm mb-4">Hayvanlar hakkında eğlenceli sorular</p>
+          
+          <div class="bg-gray-100 rounded-lg p-4 mb-4">
+            <lottie-player src="https://assets3.lottiefiles.com/packages/lf20_4kx2q32n.json" background="transparent" speed="1" style="width: 100%; height: 120px;" loop autoplay></lottie-player>
+          </div>
+          
+          <div class="space-y-2 mb-4">
+            <div class="flex items-center text-sm text-gray-600">
+              <span class="w-2 h-2 bg-purple-500 rounded-full mr-3"></span>
+              Süre: 8-10 dakika
+            </div>
+            <div class="flex items-center text-sm text-gray-600">
+              <span class="w-2 h-2 bg-purple-500 rounded-full mr-3"></span>
+              Seviye: 2-3. Sınıf
+            </div>
+            <div class="flex items-center text-sm text-gray-600">
+              <span class="w-2 h-2 bg-purple-500 rounded-full mr-3"></span>
+              Konu: Hayvanlar dünyası
+            </div>
+          </div>
+          
+          <div class="flex gap-2">
+            <button class="flex-1 bg-purple-600 text-white py-2 rounded-lg hover:bg-purple-700 transition text-sm">Başla</button>
+            <button class="flex-1 bg-gray-200 text-gray-700 py-2 rounded-lg hover:bg-gray-300 transition text-sm">Detaylar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Geometri Oyunu -->
+      <div class="materyal-card bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition" data-category="oyunlar">
+        <div class="p-6">
+          <div class="flex items-center mb-4">
+            <img src="https://cdn-icons-png.flaticon.com/512/992/992700.png" alt="Matematik" class="w-8 h-8 mr-3">
+            <span class="text-sm font-medium text-blue-600">Geometri Oyunu</span>
+          </div>
+          <h3 class="text-xl font-bold text-gray-800 mb-2">Şekil Eşleştir</h3>
+          <p class="text-gray-600 text-sm mb-4">Geometrik şekilleri eşleştirme oyunu</p>
+          
+          <div class="bg-gray-100 rounded-lg p-4 mb-4">
+            <lottie-player src="https://assets4.lottiefiles.com/packages/lf20_4kx2q32n.json" background="transparent" speed="1" style="width: 100%; height: 120px;" loop autoplay></lottie-player>
+          </div>
+          
+          <div class="space-y-2 mb-4">
+            <div class="flex items-center text-sm text-gray-600">
+              <span class="w-2 h-2 bg-blue-500 rounded-full mr-3"></span>
+              Süre: 12-15 dakika
+            </div>
+            <div class="flex items-center text-sm text-gray-600">
+              <span class="w-2 h-2 bg-blue-500 rounded-full mr-3"></span>
+              Seviye: 2-3. Sınıf
+            </div>
+            <div class="flex items-center text-sm text-gray-600">
+              <span class="w-2 h-2 bg-blue-500 rounded-full mr-3"></span>
+              Konu: Geometrik şekiller
+            </div>
+          </div>
+          
+          <div class="flex gap-2">
+            <button class="flex-1 bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition text-sm">Oyna</button>
+            <button class="flex-1 bg-gray-200 text-gray-700 py-2 rounded-lg hover:bg-gray-300 transition text-sm">Detaylar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Yazım Kuralları Animasyonu -->
+      <div class="materyal-card bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition" data-category="animasyonlar">
+        <div class="p-6">
+          <div class="flex items-center mb-4">
+            <img src="https://cdn-icons-png.flaticon.com/512/3132/3132693.png" alt="Türkçe" class="w-8 h-8 mr-3">
+            <span class="text-sm font-medium text-green-600">Türkçe Animasyonu</span>
+          </div>
+          <h3 class="text-xl font-bold text-gray-800 mb-2">Yazım Kuralları</h3>
+          <p class="text-gray-600 text-sm mb-4">Yazım kurallarını öğreten animasyon</p>
+          
+          <div class="bg-gray-100 rounded-lg p-4 mb-4">
+            <lottie-player src="https://assets6.lottiefiles.com/packages/lf20_4kx2q32n.json" background="transparent" speed="1" style="width: 100%; height: 120px;" loop autoplay></lottie-player>
+          </div>
+          
+          <div class="space-y-2 mb-4">
+            <div class="flex items-center text-sm text-gray-600">
+              <span class="w-2 h-2 bg-green-500 rounded-full mr-3"></span>
+              Süre: 8-12 dakika
+            </div>
+            <div class="flex items-center text-sm text-gray-600">
+              <span class="w-2 h-2 bg-green-500 rounded-full mr-3"></span>
+              Seviye: 3-4. Sınıf
+            </div>
+            <div class="flex items-center text-sm text-gray-600">
+              <span class="w-2 h-2 bg-green-500 rounded-full mr-3"></span>
+              Konu: Yazım kuralları
+            </div>
+          </div>
+          
+          <div class="flex gap-2">
+            <button class="flex-1 bg-green-600 text-white py-2 rounded-lg hover:bg-green-700 transition text-sm">İzle</button>
+            <button class="flex-1 bg-gray-200 text-gray-700 py-2 rounded-lg hover:bg-gray-300 transition text-sm">Detaylar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sosyal Bilgiler Quiz -->
+      <div class="materyal-card bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition" data-category="quizler">
+        <div class="p-6">
+          <div class="flex items-center mb-4">
+            <img src="https://cdn-icons-png.flaticon.com/512/3132/3132693.png" alt="Sosyal Bilgiler" class="w-8 h-8 mr-3">
+            <span class="text-sm font-medium text-orange-600">Sosyal Bilgiler Quiz</span>
+          </div>
+          <h3 class="text-xl font-bold text-gray-800 mb-2">Vatandaşlık Quiz</h3>
+          <p class="text-gray-600 text-sm mb-4">Vatandaşlık hakları ve sorumlulukları</p>
+          
+          <div class="bg-gray-100 rounded-lg p-4 mb-4">
+            <lottie-player src="https://assets7.lottiefiles.com/packages/lf20_4kx2q32n.json" background="transparent" speed="1" style="width: 100%; height: 120px;" loop autoplay></lottie-player>
+          </div>
+          
+          <div class="space-y-2 mb-4">
+            <div class="flex items-center text-sm text-gray-600">
+              <span class="w-2 h-2 bg-orange-500 rounded-full mr-3"></span>
+              Süre: 10-12 dakika
+            </div>
+            <div class="flex items-center text-sm text-gray-600">
+              <span class="w-2 h-2 bg-orange-500 rounded-full mr-3"></span>
+              Seviye: 3-4. Sınıf
+            </div>
+            <div class="flex items-center text-sm text-gray-600">
+              <span class="w-2 h-2 bg-orange-500 rounded-full mr-3"></span>
+              Konu: Vatandaşlık
+            </div>
+          </div>
+          
+          <div class="flex gap-2">
+            <button class="flex-1 bg-orange-600 text-white py-2 rounded-lg hover:bg-orange-700 transition text-sm">Başla</button>
+            <button class="flex-1 bg-gray-200 text-gray-700 py-2 rounded-lg hover:bg-gray-300 transition text-sm">Detaylar</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Kullanım Rehberi -->
+  <section class="bg-white py-16">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-3xl font-bold text-gray-900 mb-12 text-center">📖 Kullanım Rehberi</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- Adım 1 -->
+        <div class="text-center">
+          <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <span class="text-2xl font-bold text-blue-600">1</span>
+          </div>
+          <h3 class="text-lg font-bold text-gray-800 mb-2">Materyal Seçin</h3>
+          <p class="text-gray-600">Dersinize uygun interaktif materyali seçin ve detaylarını inceleyin.</p>
+        </div>
+
+        <!-- Adım 2 -->
+        <div class="text-center">
+          <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <span class="text-2xl font-bold text-green-600">2</span>
+          </div>
+          <h3 class="text-lg font-bold text-gray-800 mb-2">Sınıfta Kullanın</h3>
+          <p class="text-gray-600">Materyali sınıfınızda projeksiyon veya bilgisayarlarda kullanın.</p>
+        </div>
+
+        <!-- Adım 3 -->
+        <div class="text-center">
+          <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <span class="text-2xl font-bold text-purple-600">3</span>
+          </div>
+          <h3 class="text-lg font-bold text-gray-800 mb-2">Değerlendirin</h3>
+          <p class="text-gray-600">Öğrenci tepkilerini gözlemleyin ve öğrenme etkisini değerlendirin.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- İletişim -->
+  <section class="bg-green-600 py-16">
+    <div class="max-w-4xl mx-auto px-6 text-center">
+      <h2 class="text-3xl font-bold text-white mb-6">Materyal Önerisi</h2>
+      <p class="text-green-100 mb-8 text-lg">Kullanmak istediğiniz özel bir materyal var mı? Bizimle paylaşın!</p>
+      <div class="flex flex-col md:flex-row gap-4 justify-center">
+        <button class="bg-white text-green-600 px-8 py-4 rounded-lg font-semibold text-lg hover:bg-gray-100 transition shadow-lg">Öneri Gönder</button>
+        <a href="ogretmenler.html" class="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-white hover:text-green-600 transition">Öğretmenler Sayfası</a>
+      </div>
+    </div>
+  </section>
+
+
+
+  <script>
+    // Giriş durumu kontrolü
+    document.addEventListener('DOMContentLoaded', function() {
+      const currentUser = localStorage.getItem('currentUser');
+      const authButtons = document.getElementById('authButtons');
+      const userButtons = document.getElementById('userButtons');
+      
+      if (currentUser) {
+        authButtons.classList.add('hidden');
+        userButtons.classList.remove('hidden');
+      } else {
+        authButtons.classList.remove('hidden');
+        userButtons.classList.add('hidden');
+      }
+
+      // Filtreleme işlevi
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const materyalCards = document.querySelectorAll('.materyal-card');
+
+      filterButtons.forEach(button => {
+        button.addEventListener('click', function() {
+          const filter = this.getAttribute('data-filter');
+          
+          // Aktif buton stilini güncelle
+          filterButtons.forEach(btn => {
+            btn.classList.remove('active', 'bg-green-600', 'text-white');
+            btn.classList.add('bg-gray-200', 'text-gray-700');
+          });
+          this.classList.add('active', 'bg-green-600', 'text-white');
+          this.classList.remove('bg-gray-200', 'text-gray-700');
+          
+          // Kartları filtrele
+          materyalCards.forEach(card => {
+            if (filter === 'all' || card.getAttribute('data-category') === filter) {
+              card.style.display = 'block';
+            } else {
+              card.style.display = 'none';
+            }
+          });
+        });
+      });
+
+      // Materyal butonları
+      const materyalButtons = document.querySelectorAll('button');
+      materyalButtons.forEach(button => {
+        if (button.textContent === 'Oyna' || button.textContent === 'İzle' || button.textContent === 'Başla') {
+          button.addEventListener('click', function() {
+            window.notifications.show('🎮 Materyal başlatılıyor...\n\nBu materyal sınıfınızda kullanıma hazır!', 'info');
+          });
+        } else if (button.textContent === 'Detaylar') {
+          button.addEventListener('click', function() {
+            window.notifications.show('📋 Materyal detayları:\n\n• Kullanım talimatları\n• Öğrenme hedefleri\n• Değerlendirme kriterleri\n\nDetaylı bilgi için öğretmen panelini kullanın.', 'info');
+          });
+        }
+      });
+    });
+
+    // Çıkış yapma
+    document.getElementById('logoutBtn').addEventListener('click', function() {
+      localStorage.removeItem('currentUser');
+      window.location.reload();
+    });
+  </script>
+</body>
+</html> 

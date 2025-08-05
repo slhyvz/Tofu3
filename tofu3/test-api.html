@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Local Storage Test - 4Artı4</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen p-8">
+  <div class="max-w-4xl mx-auto">
+    <h1 class="text-3xl font-bold text-gray-900 mb-8">🔧 Local Storage Test Sayfası</h1>
+    
+    <!-- API Service -->
+    <script src="static/js/api.js"></script>
+    
+    <!-- Test Butonları -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+      <div class="bg-white p-6 rounded-lg shadow">
+        <h2 class="text-xl font-bold mb-4">🔐 Authentication Test</h2>
+        <div class="space-y-3">
+          <button onclick="testLogin()" class="w-full bg-blue-500 text-white py-2 rounded hover:bg-blue-600">
+            Test Login
+          </button>
+          <button onclick="testRegister()" class="w-full bg-green-500 text-white py-2 rounded hover:bg-green-600">
+            Test Register
+          </button>
+          <button onclick="testLogout()" class="w-full bg-red-500 text-white py-2 rounded hover:bg-red-600">
+            Test Logout
+          </button>
+        </div>
+      </div>
+      
+      <div class="bg-white p-6 rounded-lg shadow">
+        <h2 class="text-xl font-bold mb-4">👤 User Test</h2>
+        <div class="space-y-3">
+          <button onclick="testGetProfile()" class="w-full bg-purple-500 text-white py-2 rounded hover:bg-purple-600">
+            Get Profile
+          </button>
+          <button onclick="testGetStudents()" class="w-full bg-indigo-500 text-white py-2 rounded hover:bg-indigo-600">
+            Get Students
+          </button>
+          <button onclick="testGetTeachers()" class="w-full bg-pink-500 text-white py-2 rounded hover:bg-pink-600">
+            Get Teachers
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Sonuçlar -->
+    <div class="bg-white p-6 rounded-lg shadow">
+      <h2 class="text-xl font-bold mb-4">📊 Test Sonuçları</h2>
+      <div id="results" class="bg-gray-50 p-4 rounded text-sm font-mono overflow-auto max-h-96">
+        Test sonuçları burada görünecek...
+      </div>
+    </div>
+    
+    <!-- Durum -->
+    <div class="mt-6 bg-white p-4 rounded-lg shadow">
+      <h3 class="font-bold mb-2">🔍 Durum</h3>
+      <div id="status" class="text-sm">
+        Local Storage durumu kontrol ediliyor...
+      </div>
+    </div>
+
+    <!-- Demo Kullanıcılar -->
+    <div class="mt-6 bg-white p-4 rounded-lg shadow">
+      <h3 class="font-bold mb-2">👥 Demo Kullanıcılar</h3>
+      <div class="text-sm space-y-2">
+        <div><strong>Öğrenci:</strong> student@example.com / test123</div>
+        <div><strong>Öğretmen:</strong> teacher@example.com / test123</div>
+        <div><strong>Veli:</strong> parent@example.com / test123</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Test fonksiyonları
+    function log(message, type = 'info') {
+      const results = document.getElementById('results');
+      const timestamp = new Date().toLocaleTimeString();
+      const color = type === 'error' ? 'text-red-600' : type === 'success' ? 'text-green-600' : 'text-blue-600';
+      
+      results.innerHTML += `<div class="${color}">[${timestamp}] ${message}</div>`;
+      results.scrollTop = results.scrollHeight;
+    }
+
+    function updateStatus(message) {
+      document.getElementById('status').textContent = message;
+    }
+
+    // Test fonksiyonları
+    async function testLogin() {
+      try {
+        log('🔐 Login test başlatılıyor...');
+        const response = await api.login('student@example.com', 'test123');
+        log('✅ Login başarılı!', 'success');
+        log(`Kullanıcı: ${response.user.first_name} ${response.user.last_name}`, 'success');
+        log(`Email: ${response.user.email}`, 'success');
+        log(`User Type: ${response.user.user_type}`, 'success');
+        updateStatus('Giriş yapıldı');
+      } catch (error) {
+        log(`❌ Login hatası: ${error.message}`, 'error');
+        updateStatus('Login hatası');
+      }
+    }
+
+    async function testRegister() {
+      try {
+        log('📝 Register test başlatılıyor...');
+        const userData = {
+          user: {
+            email: `test${Date.now()}@example.com`,
+            first_name: 'Test',
+            last_name: 'User',
+            user_type: 'student',
+            password: 'testpass123',
+            password_confirm: 'testpass123'
+          },
+          grade: 5,
+          interests: ['matematik', 'fen']
+        };
+        
+        const response = await api.register(userData);
+        log('✅ Register başarılı!', 'success');
+        log(`Kullanıcı: ${response.user.first_name} ${response.user.last_name}`, 'success');
+        log(`Email: ${response.user.email}`, 'success');
+        updateStatus('Kayıt yapıldı');
+      } catch (error) {
+        log(`❌ Register hatası: ${error.message}`, 'error');
+        updateStatus('Register hatası');
+      }
+    }
+
+    async function testLogout() {
+      try {
+        log('🚪 Logout test başlatılıyor...');
+        const response = await api.logout();
+        log('✅ Logout başarılı!', 'success');
+        updateStatus('Çıkış yapıldı');
+      } catch (error) {
+        log(`❌ Logout hatası: ${error.message}`, 'error');
+        updateStatus('Logout hatası');
+      }
+    }
+
+    async function testGetProfile() {
+      try {
+        log('👤 Get Profile test başlatılıyor...');
+        const profile = await api.getProfile();
+        log('✅ Profile alındı!', 'success');
+        log(`Kullanıcı: ${profile.first_name} ${profile.last_name}`, 'success');
+        log(`Email: ${profile.email}`, 'success');
+        updateStatus('Profil alındı');
+      } catch (error) {
+        log(`❌ Get Profile hatası: ${error.message}`, 'error');
+        updateStatus('Profile hatası');
+      }
+    }
+
+    async function testGetStudents() {
+      try {
+        log('👨‍🎓 Get Students test başlatılıyor...');
+        const students = await api.getStudents();
+        log('✅ Students alındı!', 'success');
+        log(`Öğrenci sayısı: ${students.length}`, 'success');
+        students.forEach(student => {
+          log(`- ${student.first_name} ${student.last_name} (${student.email})`, 'success');
+        });
+        updateStatus('Öğrenciler alındı');
+      } catch (error) {
+        log(`❌ Get Students hatası: ${error.message}`, 'error');
+        updateStatus('Students hatası');
+      }
+    }
+
+    async function testGetTeachers() {
+      try {
+        log('👨‍🏫 Get Teachers test başlatılıyor...');
+        const teachers = await api.getTeachers();
+        log('✅ Teachers alındı!', 'success');
+        log(`Öğretmen sayısı: ${teachers.length}`, 'success');
+        teachers.forEach(teacher => {
+          log(`- ${teacher.first_name} ${teacher.last_name} (${teacher.email})`, 'success');
+        });
+        updateStatus('Öğretmenler alındı');
+      } catch (error) {
+        log(`❌ Get Teachers hatası: ${error.message}`, 'error');
+        updateStatus('Teachers hatası');
+      }
+    }
+
+    // Sayfa yüklendiğinde durumu güncelle
+    document.addEventListener('DOMContentLoaded', function() {
+      const currentUser = api.getCurrentUser();
+      if (currentUser) {
+        updateStatus(`Giriş yapılmış: ${currentUser.first_name} ${currentUser.last_name} (${currentUser.user_type})`);
+      } else {
+        updateStatus('Giriş yapılmamış');
+      }
+    });
+  </script>
+</body>
+</html> 

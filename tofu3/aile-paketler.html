@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aile Paketleri - Tofu</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Notification System -->
+  <link rel="stylesheet" href="static/css/notifications.css">
+  <script src="static/js/notifications.js"></script>
+  <!-- Panda Logo System -->
+  <script src="static/js/panda-logo.js"></script>
+  <!-- Lottie CDN -->
+  <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+  <!-- GSAP CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+</head>
+<body class="bg-white min-h-screen relative overflow-x-hidden">
+
+  <!-- Navbar - Duolingo Tarzı -->
+  <nav class="w-full bg-white sticky top-0 z-50 shadow-sm">
+    <div class="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
+      <!-- Sol: Logo + Kaplumbağa Maskot -->
+      <a href="index.html" class="flex items-center space-x-3 hover:opacity-80 transition">
+        <div class="relative">
+          <!-- Tofu Logo - JPEG -->
+          <img src="logo/tofutr.jpeg" alt="Tofu Logo" class="w-16 h-16 object-contain rounded-full" style="filter: brightness(1.1) contrast(1.2);">
+        </div>
+        <span class="text-2xl font-bold text-green-600">Tofu</span>
+      </a>
+      
+      <!-- Orta: Menü -->
+      <div class="hidden md:flex items-center space-x-6">
+        <a href="javascript:void(0)" onclick="checkAuthAndNavigate('derslerim.html')" class="text-gray-700 hover:text-green-600 font-medium transition">📚 Dersler</a>
+        <a href="javascript:void(0)" onclick="checkAuthAndNavigate('zeka-oyunlari.html')" class="text-gray-700 hover:text-green-600 font-medium transition">🧠 Zeka Oyunları</a>
+        <a href="javascript:void(0)" onclick="checkAuthAndNavigate('animasyonlar.html')" class="text-gray-700 hover:text-green-600 font-medium transition">🎬 Animasyonlar</a>
+        <a href="javascript:void(0)" onclick="checkAuthAndNavigate('ogrenciler.html')" class="text-gray-700 hover:text-green-600 font-medium transition">👨‍🎓 Öğrenciler</a>
+        <a href="javascript:void(0)" onclick="checkAuthAndNavigate('ogretmenler.html')" class="text-gray-700 hover:text-green-600 font-medium transition">👨‍🏫 Öğretmenler</a>
+        <a href="#premium-packages" class="text-yellow-600 hover:text-yellow-700 font-bold transition">⭐ Premium</a>
+      </div>
+      
+      <!-- Sağ: Butonlar -->
+      <div class="flex items-center" id="authButtons">
+        <div class="relative group">
+          <button class="text-green-600 font-semibold hover:text-green-700 transition flex items-center">
+            Giriş Yap
+            <span class="ml-1">▼</span>
+          </button>
+          <div class="absolute right-0 mt-2 w-48 bg-white rounded-xl shadow-xl border border-gray-200 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+            <div class="py-2">
+              <a href="ogrenci-giris.html" class="block px-4 py-3 text-gray-700 hover:bg-green-50 hover:text-green-600 transition">
+                <span class="mr-2">👨‍🎓</span>
+                Öğrenci Girişi
+              </a>
+              <a href="ogretmen-giris.html" class="block px-4 py-3 text-gray-700 hover:bg-green-50 hover:text-green-600 transition">
+                <span class="mr-2">👨‍🏫</span>
+                Öğretmen Girişi
+              </a>
+              <a href="veli-giris.html" class="block px-4 py-3 text-gray-700 hover:bg-green-50 hover:text-green-600 transition">
+                <span class="mr-2">👨‍👩‍👧‍👦</span>
+                Veli Girişi
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Giriş yapılmışsa gösterilecek butonlar -->
+      <div class="flex items-center space-x-4 hidden" id="userButtons">
+        <div class="flex items-center space-x-2">
+          <span id="userType" class="text-sm text-gray-500"></span>
+          <a id="dashboardLink" href="#" class="text-green-600 font-semibold hover:text-green-700 transition">Panelim</a>
+        </div>
+        <button id="logoutBtn" class="bg-red-500 text-white font-bold px-4 py-2 rounded-full hover:bg-red-600 transition">Çıkış</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="bg-gradient-to-br from-green-50 to-blue-50 py-20">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <div class="inline-flex items-center bg-green-100 text-green-800 px-6 py-3 rounded-full text-lg font-bold mb-8 shadow-lg">
+          <span class="mr-3">👨‍👩‍👧‍👦</span>
+          Aile Paketleri
+        </div>
+        
+        <h1 class="text-5xl md:text-7xl font-bold text-gray-900 mb-8 leading-tight">
+          Aile <span class="text-green-600">Premium</span> Paketleri
+        </h1>
+        
+        <p class="text-xl md:text-2xl text-gray-700 mb-10 leading-relaxed max-w-3xl mx-auto">
+          Tüm aileniz için en uygun paketi seçin ve birlikte öğrenin!
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Paket Seçimi -->
+  <section class="py-20 bg-white">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-4xl font-bold text-gray-900 mb-8 text-center">Aile Paket Seçenekleri</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12 max-w-4xl mx-auto">
+        <!-- Aylık Paket -->
+        <div class="bg-white rounded-2xl p-8 shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:scale-105 border-2 border-green-200">
+          <div class="text-center mb-6">
+            <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center text-2xl mx-auto mb-4">
+              📅
+            </div>
+            <h3 class="text-2xl font-bold text-gray-900 mb-2">Aylık Paket</h3>
+            <div class="text-3xl font-bold text-green-600 mb-2">₺29.99</div>
+            <div class="text-gray-500 line-through text-sm">₺59.99</div>
+            <div class="text-green-600 font-bold text-sm mt-2">%50 İndirim!</div>
+          </div>
+          
+          <ul class="space-y-3 mb-6">
+            <li class="flex items-center text-sm">
+              <span class="text-green-500 mr-2">✓</span>
+              <span class="text-gray-700">4 ayrı hesap</span>
+            </li>
+            <li class="flex items-center text-sm">
+              <span class="text-green-500 mr-2">✓</span>
+              <span class="text-gray-700">Reklamsız deneyim</span>
+            </li>
+            <li class="flex items-center text-sm">
+              <span class="text-green-500 mr-2">✓</span>
+              <span class="text-gray-700">Sınırsız ders erişimi</span>
+            </li>
+            <li class="flex items-center text-sm">
+              <span class="text-green-500 mr-2">✓</span>
+              <span class="text-gray-700">Aile takip sistemi</span>
+            </li>
+          </ul>
+          
+          <button onclick="selectFamilyPackage('monthly')" class="w-full bg-green-500 text-white font-bold py-3 rounded-full hover:bg-green-600 transition">
+            Aylık Paketi Seç
+          </button>
+        </div>
+
+        <!-- Yıllık Paket - Popüler -->
+        <div class="bg-gradient-to-br from-green-500 to-blue-500 text-white rounded-2xl p-8 shadow-2xl transform scale-105 relative border-2 border-green-300">
+          <div class="absolute -top-4 left-1/2 transform -translate-x-1/2">
+            <div class="bg-yellow-400 text-yellow-900 px-4 py-1 rounded-full text-sm font-bold">
+              EN AVANTAJLI
+            </div>
+          </div>
+          
+          <div class="text-center mb-6">
+            <div class="w-16 h-16 bg-white bg-opacity-20 rounded-full flex items-center justify-center text-2xl mx-auto mb-4">
+              🏆
+            </div>
+            <h3 class="text-2xl font-bold mb-2">Yıllık Paket</h3>
+            <div class="text-3xl font-bold mb-2">₺299.99</div>
+            <div class="text-white text-opacity-70 line-through text-sm">₺659.99</div>
+            <div class="text-yellow-300 font-bold text-sm mt-2">%54 İndirim + 1 Ay Bedava!</div>
+          </div>
+          
+          <ul class="space-y-3 mb-6">
+            <li class="flex items-center text-sm">
+              <span class="text-white mr-2">✓</span>
+              <span class="text-white">Tüm aylık özellikler</span>
+            </li>
+            <li class="flex items-center text-sm">
+              <span class="text-white mr-2">✓</span>
+              <span class="text-white">1 ay bedava</span>
+            </li>
+            <li class="flex items-center text-sm">
+              <span class="text-white mr-2">✓</span>
+              <span class="text-white">Aile raporları</span>
+            </li>
+            <li class="flex items-center text-sm">
+              <span class="text-white mr-2">✓</span>
+              <span class="text-white">Veli kontrol paneli</span>
+            </li>
+          </ul>
+          
+          <button onclick="selectFamilyPackage('yearly')" class="w-full bg-white text-green-600 font-bold py-3 rounded-full hover:bg-gray-100 transition">
+            Yıllık Paketi Seç
+          </button>
+        </div>
+      </div>
+      
+      <!-- Geri Dön Butonu -->
+      <div class="text-center">
+        <a href="index.html" class="inline-flex items-center text-gray-600 hover:text-gray-800 transition">
+          <span class="mr-2">←</span>
+          Ana Sayfaya Dön
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- API Service -->
+  <script src="static/js/api.js"></script>
+
+  <script>
+    // Giriş durumu kontrolü
+    document.addEventListener('DOMContentLoaded', function() {
+      updateAuthStatus();
+    });
+
+    // Kullanıcı durumunu güncelle
+    function updateAuthStatus() {
+      const currentUser = api.getCurrentUser();
+      const authButtons = document.getElementById('authButtons');
+      const userButtons = document.getElementById('userButtons');
+      const userType = document.getElementById('userType');
+      
+      if (currentUser && api.isAuthenticated()) {
+        // Kullanıcı giriş yapmış
+        authButtons.classList.add('hidden');
+        userButtons.classList.remove('hidden');
+        
+        // Kullanıcı tipini göster ve dashboard linkini ayarla
+        const typeLabels = {
+          'student': '👨‍🎓 Öğrenci',
+          'teacher': '👨‍🏫 Öğretmen',
+          'parent': '👨‍👩‍👧‍👦 Veli'
+        };
+        userType.textContent = typeLabels[currentUser.user_type] || 'Kullanıcı';
+        
+        // Dashboard linkini kullanıcı tipine göre ayarla
+        const dashboardLink = document.getElementById('dashboardLink');
+        const dashboardUrls = {
+          'student': 'ogrenci-dashboard.html',
+          'teacher': 'ogretmen-dashboard.html',
+          'parent': 'veli-dashboard.html'
+        };
+        const dashboardTexts = {
+          'student': 'Panelim',
+          'teacher': 'Öğretmen Panelim',
+          'parent': 'Veli Panelim'
+        };
+        const dashboardUrl = dashboardUrls[currentUser.user_type] || 'dashboard.html';
+        const dashboardText = dashboardTexts[currentUser.user_type] || 'Panelim';
+        dashboardLink.href = dashboardUrl;
+        dashboardLink.textContent = dashboardText;
+        
+        // Çıkış yapma işlevi
+        document.getElementById('logoutBtn').addEventListener('click', async function() {
+          try {
+            await api.logout();
+            window.location.reload();
+          } catch (error) {
+            console.error('Çıkış hatası:', error);
+            localStorage.removeItem('currentUser');
+            window.location.reload();
+          }
+        });
+      } else {
+        // Kullanıcı giriş yapmamış
+        authButtons.classList.remove('hidden');
+        userButtons.classList.add('hidden');
+      }
+    }
+
+    // Aile paket seçimi
+    function selectFamilyPackage(packageType) {
+      const selectedUserType = localStorage.getItem('selectedUserType');
+      
+      // Kullanıcı tipi seçilmemişse modal aç
+      if (!selectedUserType) {
+        // Modal açma kodu burada olacak
+        return;
+      }
+      
+      // Paket bilgilerini localStorage'a kaydet
+      const packages = {
+        'monthly': {
+          name: 'Aile Aylık Paket',
+          price: '₺29.99',
+          type: 'family-monthly'
+        },
+        'yearly': {
+          name: 'Aile Yıllık Paket',
+          price: '₺299.99',
+          type: 'family-yearly'
+        }
+      };
+      
+      localStorage.setItem('selectedPackage', JSON.stringify(packages[packageType]));
+      
+      // Paket tipine göre yönlendirme
+      switch(packageType) {
+        case 'monthly':
+          window.location.href = 'aile-aylik-paket.html';
+          break;
+        case 'yearly':
+          window.location.href = 'aile-yillik-paket.html';
+          break;
+        default:
+          window.location.href = 'odeme.html';
+      }
+    }
+
+    // Sayfa yüklendiğinde animasyon
+    document.addEventListener('DOMContentLoaded', function() {
+      // GSAP animasyonları
+      gsap.from('.bg-gradient-to-br', {
+        duration: 1,
+        opacity: 0,
+        y: 50,
+        stagger: 0.2
+      });
+    });
+  </script>
+</body>
+</html> 

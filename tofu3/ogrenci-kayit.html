@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Öğrenci Kayıt - Tofu</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lottie CDN -->
+  <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+  <!-- Supabase CDN -->
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  <!-- Supabase Config -->
+  <script src="supabase-config.js"></script>
+  <!-- API Service -->
+  <script src="static/js/api.js"></script>
+</head>
+<body class="bg-gradient-to-br from-green-50 via-blue-50 to-purple-50 min-h-screen py-8">
+  
+  <!-- Ana Container -->
+  <div class="w-full max-w-6xl mx-auto px-4">
+    <div class="bg-white rounded-3xl shadow-2xl overflow-hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-2">
+        
+        <!-- Sol: Kayıt Formu -->
+        <div class="p-8 lg:p-12">
+          <!-- Logo ve Başlık -->
+          <div class="text-center mb-8">
+            <a href="index.html" class="inline-flex items-center space-x-3 mb-6">
+              <div class="relative">
+                <!-- Tofu Logo - JPEG -->
+                <img src="logo/tofutr.jpeg" alt="Tofu Logo" class="w-12 h-12 object-contain rounded-full" style="filter: brightness(1.1) contrast(1.2);">
+              </div>
+              <span class="text-2xl font-bold text-green-600">Tofu</span>
+            </a>
+            <h1 class="text-3xl font-bold text-gray-900 mb-2">Öğrenci Kayıt</h1>
+            <p class="text-gray-600">Ücretsiz hesap oluşturun ve öğrenmeye başlayın!</p>
+          </div>
+
+          <!-- Kayıt Formu -->
+          <form id="registerForm" class="space-y-6">
+            <!-- Kişisel Bilgiler -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-gray-700 font-medium mb-2">Ad *</label>
+                <input type="text" id="firstName" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-green-500 focus:outline-none transition-colors" placeholder="Adınız">
+              </div>
+              <div>
+                <label class="block text-gray-700 font-medium mb-2">Soyad *</label>
+                <input type="text" id="lastName" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-green-500 focus:outline-none transition-colors" placeholder="Soyadınız">
+              </div>
+            </div>
+
+            <!-- E-posta -->
+            <div>
+              <label class="block text-gray-700 font-medium mb-2">E-posta Adresi *</label>
+              <input type="email" id="email" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-green-500 focus:outline-none transition-colors" placeholder="ornek@email.com">
+            </div>
+
+            <!-- Şifre -->
+            <div>
+              <label class="block text-gray-700 font-medium mb-2">Şifre *</label>
+              <div class="relative">
+                <input type="password" id="password" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-green-500 focus:outline-none transition-colors pr-12" placeholder="••••••••">
+                <button type="button" id="togglePassword" class="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600">
+                  👁️
+                </button>
+              </div>
+              <div class="mt-2 text-sm text-gray-500">
+                En az 8 karakter, büyük harf, küçük harf ve rakam içermeli
+              </div>
+            </div>
+
+            <!-- Şifre Tekrar -->
+            <div>
+              <label class="block text-gray-700 font-medium mb-2">Şifre Tekrar *</label>
+              <input type="password" id="confirmPassword" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-green-500 focus:outline-none transition-colors" placeholder="••••••••">
+            </div>
+
+            <!-- Öğrenci Bilgileri -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-gray-700 font-medium mb-2">Sınıf *</label>
+                <select id="grade" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-green-500 focus:outline-none transition-colors">
+                  <option value="">Sınıf seçin</option>
+                  <option value="1">1. Sınıf</option>
+                  <option value="2">2. Sınıf</option>
+                  <option value="3">3. Sınıf</option>
+                  <option value="4">4. Sınıf</option>
+                  <option value="5">5. Sınıf</option>
+                  <option value="6">6. Sınıf</option>
+                  <option value="7">7. Sınıf</option>
+                  <option value="8">8. Sınıf</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-gray-700 font-medium mb-2">Yaş *</label>
+                <input type="number" id="age" required min="6" max="18" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-green-500 focus:outline-none transition-colors" placeholder="Yaşınız">
+              </div>
+            </div>
+
+            <!-- İlgi Alanları -->
+            <div>
+              <label class="block text-gray-700 font-medium mb-2">İlgi Alanları</label>
+              <div class="grid grid-cols-2 gap-3">
+                <label class="flex items-center">
+                  <input type="checkbox" value="matematik" class="w-4 h-4 text-green-500 border-gray-300 rounded focus:ring-green-500">
+                  <span class="ml-2 text-gray-700">🔢 Matematik</span>
+                </label>
+                <label class="flex items-center">
+                  <input type="checkbox" value="turkce" class="w-4 h-4 text-green-500 border-gray-300 rounded focus:ring-green-500">
+                  <span class="ml-2 text-gray-700">📖 Türkçe</span>
+                </label>
+                <label class="flex items-center">
+                  <input type="checkbox" value="fen" class="w-4 h-4 text-green-500 border-gray-300 rounded focus:ring-green-500">
+                  <span class="ml-2 text-gray-700">🔬 Fen Bilgisi</span>
+                </label>
+                <label class="flex items-center">
+                  <input type="checkbox" value="sosyal" class="w-4 h-4 text-green-500 border-gray-300 rounded focus:ring-green-500">
+                  <span class="ml-2 text-gray-700">🌍 Sosyal Bilgiler</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Veli Bilgileri -->
+            <div class="border-t pt-6">
+              <h3 class="text-lg font-bold text-gray-900 mb-4">Veli Bilgileri</h3>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-gray-700 font-medium mb-2">Veli Adı</label>
+                  <input type="text" id="parentName" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-green-500 focus:outline-none transition-colors" placeholder="Veli adı">
+                </div>
+                <div>
+                  <label class="block text-gray-700 font-medium mb-2">Veli E-posta</label>
+                  <input type="email" id="parentEmail" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-green-500 focus:outline-none transition-colors" placeholder="veli@email.com">
+                </div>
+              </div>
+            </div>
+
+            <!-- Şartlar -->
+            <div class="space-y-3">
+              <label class="flex items-start">
+                <input type="checkbox" id="terms" required class="w-4 h-4 text-green-500 border-gray-300 rounded focus:ring-green-500 mt-1">
+                <span class="ml-2 text-gray-700 text-sm">
+                  <a href="#" class="text-green-600 hover:underline">Kullanım şartlarını</a> ve 
+                  <a href="#" class="text-green-600 hover:underline">gizlilik politikasını</a> kabul ediyorum *
+                </span>
+              </label>
+              <label class="flex items-start">
+                <input type="checkbox" id="newsletter" class="w-4 h-4 text-green-500 border-gray-300 rounded focus:ring-green-500 mt-1">
+                <span class="ml-2 text-gray-700 text-sm">
+                  Eğitim içerikleri ve güncellemeler hakkında e-posta almak istiyorum
+                </span>
+              </label>
+            </div>
+
+            <!-- Kayıt Butonu -->
+            <button type="submit" class="w-full bg-green-500 text-white font-bold py-4 rounded-xl hover:bg-green-600 transition shadow-lg transform hover:scale-105">
+              <span class="mr-2">🎮</span>
+              Ücretsiz Hesap Oluştur
+            </button>
+
+            <!-- Giriş Linki -->
+            <div class="text-center">
+              <p class="text-gray-600">
+                Zaten hesabınız var mı? 
+                <a href="ogrenci-giris.html" class="text-green-600 hover:text-green-700 font-bold">Giriş yapın</a>
+              </p>
+            </div>
+          </form>
+        </div>
+
+        <!-- Sağ: Görsel ve Özellikler -->
+        <div class="bg-gradient-to-br from-green-500 to-blue-600 text-white p-8 lg:p-12 flex flex-col justify-center">
+          <div class="text-center lg:text-left">
+            <h2 class="text-3xl font-bold mb-6">Öğrenmeye Başlayın!</h2>
+            <p class="text-xl mb-8 text-green-100">
+              Ücretsiz hesabınızı oluşturun ve eğlenceli öğrenme yolculuğuna başlayın!
+            </p>
+
+            <!-- Özellikler -->
+            <div class="space-y-4 mb-8">
+              <div class="flex items-center">
+                <div class="w-8 h-8 bg-white bg-opacity-20 rounded-full flex items-center justify-center mr-3">
+                  <span class="text-white">✓</span>
+                </div>
+                <span>Tamamen ücretsiz</span>
+              </div>
+              <div class="flex items-center">
+                <div class="w-8 h-8 bg-white bg-opacity-20 rounded-full flex items-center justify-center mr-3">
+                  <span class="text-white">✓</span>
+                </div>
+                <span>1000+ eğlenceli ders</span>
+              </div>
+              <div class="flex items-center">
+                <div class="w-8 h-8 bg-white bg-opacity-20 rounded-full flex items-center justify-center mr-3">
+                  <span class="text-white">✓</span>
+                </div>
+                <span>Puan ve rozet sistemi</span>
+              </div>
+              <div class="flex items-center">
+                <div class="w-8 h-8 bg-white bg-opacity-20 rounded-full flex items-center justify-center mr-3">
+                  <span class="text-white">✓</span>
+                </div>
+                <span>Arkadaşlarla yarışma</span>
+              </div>
+              <div class="flex items-center">
+                <div class="w-8 h-8 bg-white bg-opacity-20 rounded-full flex items-center justify-center mr-3">
+                  <span class="text-white">✓</span>
+                </div>
+                <span>Kişisel öğrenme yolu</span>
+              </div>
+            </div>
+
+            <!-- İstatistikler -->
+            <div class="grid grid-cols-2 gap-4 mb-8">
+              <div class="bg-white bg-opacity-20 rounded-xl p-4 text-center">
+                <div class="text-2xl font-bold">50M+</div>
+                <div class="text-sm text-green-100">Aktif Öğrenci</div>
+              </div>
+              <div class="bg-white bg-opacity-20 rounded-xl p-4 text-center">
+                <div class="text-2xl font-bold">4.9/5</div>
+                <div class="text-sm text-green-100">Puan</div>
+              </div>
+            </div>
+
+            <!-- Karakterler -->
+            <div class="flex justify-center lg:justify-start space-x-4">
+              <div class="w-16 h-16 bg-white bg-opacity-20 rounded-full flex items-center justify-center text-2xl animate-bounce">
+                🦉
+              </div>
+              <div class="w-16 h-16 bg-white bg-opacity-20 rounded-full flex items-center justify-center text-2xl animate-bounce" style="animation-delay: 0.2s;">
+                🐰
+              </div>
+              <div class="w-16 h-16 bg-white bg-opacity-20 rounded-full flex items-center justify-center text-2xl animate-bounce" style="animation-delay: 0.4s;">
+                🦊
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- API Service -->
+  <script src="static/js/api.js"></script>
+
+  <!-- Mesaj Gösterme -->
+  <div id="messageContainer" class="fixed top-4 right-4 z-50 hidden">
+    <div id="messageBox" class="px-6 py-4 rounded-lg shadow-lg text-white font-medium">
+      <span id="messageText"></span>
+    </div>
+  </div>
+
+  <script>
+    // Mesaj gösterme fonksiyonu
+    function showMessage(message, type = 'info') {
+      const container = document.getElementById('messageContainer');
+      const box = document.getElementById('messageBox');
+      const text = document.getElementById('messageText');
+      
+      const colors = {
+        success: 'bg-green-500',
+        error: 'bg-red-500',
+        warning: 'bg-yellow-500',
+        info: 'bg-blue-500'
+      };
+      
+      box.className = 'px-6 py-4 rounded-lg shadow-lg text-white font-medium';
+      box.classList.add(colors[type] || colors.info);
+      
+      text.textContent = message;
+      container.classList.remove('hidden');
+      
+      setTimeout(() => {
+        container.classList.add('hidden');
+      }, 3000);
+    }
+    // Şifre göster/gizle
+    document.getElementById('togglePassword').addEventListener('click', function() {
+      const passwordInput = document.getElementById('password');
+      const icon = this;
+      
+      if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        icon.textContent = '🙈';
+      } else {
+        passwordInput.type = 'password';
+        icon.textContent = '👁️';
+      }
+    });
+
+    // Form gönderimi
+    document.getElementById('registerForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      // Form verilerini al
+      const formData = {
+        firstName: document.getElementById('firstName').value,
+        lastName: document.getElementById('lastName').value,
+        email: document.getElementById('email').value,
+        password: document.getElementById('password').value,
+        confirmPassword: document.getElementById('confirmPassword').value,
+        grade: document.getElementById('grade').value,
+        age: document.getElementById('age').value,
+        parentName: document.getElementById('parentName').value,
+        parentEmail: document.getElementById('parentEmail').value,
+        terms: document.getElementById('terms').checked,
+        newsletter: document.getElementById('newsletter').checked
+      };
+      
+      // Doğrulama
+      if (!formData.firstName || !formData.lastName || !formData.email || !formData.password || !formData.confirmPassword || !formData.grade || !formData.age || !formData.terms) {
+        showMessage('Lütfen zorunlu alanları doldurun!', 'error');
+        return;
+      }
+      
+      if (formData.password !== formData.confirmPassword) {
+        showMessage('Şifreler eşleşmiyor!', 'error');
+        return;
+      }
+      
+      if (formData.password.length < 8) {
+        showMessage('Şifre en az 8 karakter olmalıdır!', 'error');
+        return;
+      }
+      
+      // İlgi alanlarını al
+      const interests = [];
+      document.querySelectorAll('input[type="checkbox"][value]').forEach(checkbox => {
+        if (checkbox.checked) {
+          interests.push(checkbox.value);
+        }
+      });
+      
+      // API için veri hazırla
+      const userData = {
+        user: {
+          email: formData.email,
+          first_name: formData.firstName,
+          last_name: formData.lastName,
+          user_type: 'student',
+          password: formData.password,
+          password_confirm: formData.confirmPassword
+        },
+        grade: parseInt(formData.grade),
+        interests: interests
+      };
+      
+      // Başarılı kayıt animasyonu
+      const button = e.target.querySelector('button[type="submit"]');
+      button.innerHTML = '<span class="mr-2">⏳</span>Hesap Oluşturuluyor...';
+      button.disabled = true;
+      
+      try {
+        const response = await api.register(userData);
+        
+        showMessage('Hesap başarıyla oluşturuldu! Giriş sayfasına yönlendiriliyorsunuz...', 'success');
+        
+        setTimeout(() => {
+          window.location.href = 'ogrenci-giris.html';
+        }, 2000);
+        
+      } catch (error) {
+        showMessage(api.getErrorMessage(error.message), 'error');
+        button.innerHTML = '<span class="mr-2">🎮</span>Hesap Oluştur';
+        button.disabled = false;
+      }
+    });
+
+    // Şifre gücü kontrolü
+    document.getElementById('password').addEventListener('input', function(e) {
+      const password = e.target.value;
+      const strength = {
+        length: password.length >= 8,
+        uppercase: /[A-Z]/.test(password),
+        lowercase: /[a-z]/.test(password),
+        number: /\d/.test(password)
+      };
+      
+      // Şifre gücü göstergesi eklenebilir
+    });
+  </script>
+</body>
+</html> 

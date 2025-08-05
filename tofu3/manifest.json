@@ -1,0 +1,61 @@
+{
+  "name": "Tofu - Eğitim Platformu",
+  "short_name": "Tofu",
+  "description": "İnteraktif eğitim platformu - Matematik, Türkçe, Fen ve Sosyal Bilgiler",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#22c55e",
+  "orientation": "portrait-primary",
+  "scope": "./",
+  "lang": "tr",
+  "categories": ["education", "games"],
+  "icons": [
+    {
+      "src": "logo/tofutr.jpeg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "logo/tofutr.jpeg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "logo/tofutr.jpeg",
+      "sizes": "1280x720",
+      "type": "image/jpeg",
+      "form_factor": "wide"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Dashboard",
+      "short_name": "Dashboard",
+      "description": "Öğrenci dashboard'una git",
+      "url": "/ogrenci-dashboard.html",
+      "icons": [
+        {
+          "src": "logo/tofutr.jpeg",
+          "sizes": "96x96"
+        }
+      ]
+    },
+    {
+      "name": "Matematik",
+      "short_name": "Matematik",
+      "description": "Matematik derslerine git",
+      "url": "/dersler/matematik/matematik-1-sinif.html",
+      "icons": [
+        {
+          "src": "logo/tofutr.jpeg",
+          "sizes": "96x96"
+        }
+      ]
+    }
+  ]
+} 
